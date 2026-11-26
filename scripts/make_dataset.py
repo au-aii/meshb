@@ -7,6 +7,14 @@ Each problem is independent, so the work runs in parallel processes (--workers).
 """
 from __future__ import annotations
 
+import os
+
+# Each worker process does its own single-threaded FEM. Without this, every process starts one
+# BLAS thread per core, and on Windows N processes x N threads exhausts the paging file
+# ("OpenBLAS error: Memory allocation still failed"). Must run before numpy is imported.
+for _var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_var, "1")
+
 import argparse
 import json
 import multiprocessing as mp
@@ -23,6 +31,11 @@ from meshb.geometry import sample_problem  # noqa: E402
 from meshb.raster import encode  # noqa: E402
 from meshb.sizing import domain_mask, heuristic_field, uniform_field  # noqa: E402
 
+
+
+def default_workers() -> int:
+    """Leave two cores free and cap at 12: each worker holds a Gmsh + SciPy process."""
+    return max(1, min((os.cpu_count() or 1) - 2, 12))
 
 def one(args):
     seed, family, budget, ref_budget = args
@@ -45,7 +58,7 @@ def main():
     ap.add_argument("--seed0", type=int, default=0)
     ap.add_argument("--budget", type=int, default=2000, help="element budget for teacher and scores")
     ap.add_argument("--ref-budget", type=int, default=40000)
-    ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count()))
+    ap.add_argument("--workers", type=int, default=default_workers())
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 

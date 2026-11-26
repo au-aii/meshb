@@ -7,6 +7,14 @@ AMR stays as the fixed 'amr' reference point, so GapClosed stays comparable acro
 """
 from __future__ import annotations
 
+import os
+
+# Each worker process does its own single-threaded FEM. Without this, every process starts one
+# BLAS thread per core, and on Windows N processes x N threads exhausts the paging file
+# ("OpenBLAS error: Memory allocation still failed"). Must run before numpy is imported.
+for _var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_var, "1")
+
 import argparse
 import json
 import multiprocessing as mp
@@ -21,6 +29,11 @@ from meshb.evaluator import Reference, amr, gap_closed, score  # noqa: E402
 from meshb.geometry import Problem  # noqa: E402
 
 
+
+def default_workers() -> int:
+    """Leave two cores free and cap at 12: each worker holds a Gmsh + SciPy process."""
+    return max(1, min((os.cpu_count() or 1) - 2, 12))
+
 def teach(args):
     meta, budget, weight = args
     prob, ref = Problem.from_dict(meta["problem"]), Reference(**meta["ref"])
@@ -34,7 +47,7 @@ def main():
     ap.add_argument("--feature-weight", type=float, default=0.0)
     ap.add_argument("--scan", type=float, nargs="*", default=None)
     ap.add_argument("--k", type=int, default=40)
-    ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count()))
+    ap.add_argument("--workers", type=int, default=default_workers())
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     d = np.load(a.data)

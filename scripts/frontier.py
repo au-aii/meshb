@@ -6,6 +6,14 @@ Selection of the heuristic happens on training data (tune_heuristic.py); this sc
 """
 from __future__ import annotations
 
+import os
+
+# Each worker process does its own single-threaded FEM. Without this, every process starts one
+# BLAS thread per core, and on Windows N processes x N threads exhausts the paging file
+# ("OpenBLAS error: Memory allocation still failed"). Must run before numpy is imported.
+for _var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_var, "1")
+
 import argparse
 import json
 import multiprocessing as mp
@@ -21,11 +29,16 @@ from tune_heuristic import REACHES, RATIOS, all_combos  # noqa: E402
 import itertools  # noqa: E402
 
 
+
+def default_workers() -> int:
+    """Leave two cores free and cap at 12: each worker holds a Gmsh + SciPy process."""
+    return max(1, min((os.cpu_count() or 1) - 2, 12))
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/test.npz")
     ap.add_argument("--runs", nargs="+", default=[])
-    ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count()))
+    ap.add_argument("--workers", type=int, default=default_workers())
     ap.add_argument("--out", default="runs/heuristic_tuned")
     a = ap.parse_args()
     grid = list(itertools.product(RATIOS, REACHES))

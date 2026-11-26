@@ -5,6 +5,14 @@ then score the tuned heuristic on test / ood with the evaluator. Keeps the compa
 """
 from __future__ import annotations
 
+import os
+
+# Each worker process does its own single-threaded FEM. Without this, every process starts one
+# BLAS thread per core, and on Windows N processes x N threads exhausts the paging file
+# ("OpenBLAS error: Memory allocation still failed"). Must run before numpy is imported.
+for _var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_var, "1")
+
 import argparse
 import itertools
 import json
@@ -24,6 +32,11 @@ from meshb.sizing import heuristic_field  # noqa: E402
 RATIOS = [2, 3, 4, 6, 8, 12, 16, 24]
 REACHES = [0.75, 1, 1.5, 2, 3, 5, 8]
 
+
+
+def default_workers() -> int:
+    """Leave two cores free and cap at 12: each worker holds a Gmsh + SciPy process."""
+    return max(1, min((os.cpu_count() or 1) - 2, 12))
 
 def all_combos(args):
     meta, budget, grid = args
@@ -46,7 +59,7 @@ def main():
     ap.add_argument("--train", default="data/train.npz")
     ap.add_argument("--k", type=int, default=60, help="training problems used for tuning")
     ap.add_argument("--data", nargs="+", default=["data/test.npz", "data/ood.npz"])
-    ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count()))
+    ap.add_argument("--workers", type=int, default=default_workers())
     ap.add_argument("--ratios", type=float, nargs="+", default=RATIOS)
     ap.add_argument("--reaches", type=float, nargs="+", default=REACHES)
     ap.add_argument("--out", default="runs/heuristic_tuned")

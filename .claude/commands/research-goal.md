@@ -31,9 +31,10 @@ argument-hint: "[試したい変更。省略するとLOGの「次の候補」の
    評価器を直す必要があるなら、それ自体を独立した作業として行い、全ベースラインを再採点する。
 3. **仮説を先に書く**：何を変えると、どの指標が、なぜ動くと予想するかをLOGに1行で書いてから実行する。
 4. **実行**：
-   - データ：`python scripts/make_dataset.py ...`（データを変える実験のときだけ）
-   - 訓練：`python scripts/train.py --data data/train.npz --out runs/<名前>_s<seed> --seed <seed>`
-   - 採点：`python scripts/evaluate.py --run runs/<名前>_s<seed> --data data/test.npz data/ood.npz`
+   - データ：`uv run python scripts/make_dataset.py ...`（データを変える実験のときだけ）
+   - 訓練：`uv run python scripts/train.py --data data/train.npz --out runs/<名前>_s<seed> --seed <seed>`
+   - 採点：`uv run python scripts/evaluate.py --run runs/<名前>_s<seed> --data data/test_w3.npz data/ood_w3.npz`
+   - 集計：`uv run python scripts/summarize.py <runの接頭辞> ...`（3シードの平均とヒューリスティックとの優劣）
    - 乱数シードは 0, 1, 2 の3つで回し、平均とばらつきを出す。
 5. **判定は評価器で**：検証損失は参考値。結論は `results.json` の
    `energy_err.gap_closed_model`、`qoi_err.mean_error`、`model_beats_heuristic` で出す。
@@ -47,3 +48,4 @@ argument-hint: "[試したい変更。省略するとLOGの「次の候補」の
 - 訓練データ・テストデータのシード範囲を混ぜない（train: 0〜, test: 500000〜, ood: 900000〜）。
 - 要素数は全手法で予算 ±5% に揃っていること（`results.json` の `mean_elements` で確認）。
 - GPU があれば `train.py` は自動で CUDA を使う。データ生成は CPU 並列（`--workers`）。
+- データ v0.1 が無ければ `setup_windows.ps1` が `data-v0.1` ブランチから取ってくる。

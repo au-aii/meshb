@@ -28,7 +28,7 @@
 ## 動かし方
 
 ```bash
-pip install gmsh numpy scipy matplotlib torch
+uv sync            # もしくは pip install gmsh numpy scipy matplotlib torch
 # Linux では gmsh に libglu1-mesa が要ることがある
 
 python scripts/make_dataset.py --family holes   --n 50  --seed0 500000 --out data/test.npz
@@ -43,19 +43,22 @@ RTX 4070 Ti なら訓練は数十倍速くなる。データ生成はCPU依存�
 
 Colab：このフォルダをアップロードし、上と同じコマンドを `!` 付きで実行する（GPUランタイムなら訓練が自動でCUDAを使う）。
 
-## Windows（RTX GPU）で動かす
+## Windows（RTX GPU）で動かす（uv）
 
 PowerShell でこのフォルダに入り、次の順に実行する。
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1   # .venv を作り、CUDA版PyTorchなどを入れて動作確認
-powershell -ExecutionPolicy Bypass -File .\run_e8.ps1          # 次の実験 E8（約30分の見込み、GPUならもっと短い）
+powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1   # uv sync（CUDA版PyTorch）、データ取得、動作確認
+powershell -ExecutionPolicy Bypass -File .\run_e8.ps1          # 次の実験 E8
 ```
 
-- `setup_windows.ps1` は `nvidia-smi` が示すドライバのCUDAバージョンから、PyTorchの版（cu130 / cu128 / cu126）を自動で選ぶ。
-- 最後の `check_env.py` で `GPU  NVIDIA GeForce RTX 4070 Ti ...` と出れば成功。`GPU none` と出たらCPU版が入っている。
-- 個別に動かすときは `.venv\Scripts\python.exe scripts\train.py ...` のように venv の Python を使う。
-- 結果の集計：`.venv\Scripts\python.exe scripts\summarize.py unet16_w30 unet16_w30_fl4`
+- uv が無ければ先に入れる：`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+- `pyproject.toml` で、Windows では PyTorch の CUDA 12.8 版（cu128）を取るよう指定している。ドライバが古ければ更新する。
+- データ（v0.1）は `data-v0.1` ブランチにあり、`setup_windows.ps1` が `data\` に展開する。
+- 最後の `check_env.py` で `GPU  NVIDIA GeForce RTX 4070 Ti ...` と出れば成功。
+- 個別のコマンドは `uv run python scripts\train.py ...` のように `uv run` を付ける。
+- 結果の集計：`uv run python scripts\summarize.py unet16_w30 unet16_w30_fl4`
+- conda の `(base)` が有効でも動くが、紛らわしければ `conda deactivate` してから使う。
 
 ## 研究の進め方
 

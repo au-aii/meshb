@@ -21,7 +21,8 @@ argument-hint: "[試したい変更。省略するとLOGの「次の候補」の
 
 依頼：$ARGUMENTS
 
-依頼が空なら、`experiments/LOG.md` の「次の候補」の先頭を1つ選ぶ。
+依頼が空なら、GitHub Issues の Tracking Issue（「ここから再開」）の順番で、まだ閉じていない先頭のIssueを選ぶ。
+依頼に Issue 番号（例：`#2`）があれば、そのIssueを `gh issue view <番号> --repo au-aii/meshb` で読んで進める。
 
 # 進め方（必ず守る）
 
@@ -42,6 +43,7 @@ argument-hint: "[試したい変更。省略するとLOGの「次の候補」の
 6. **記録**：`experiments/LOG.md` に、日付・変えた変数・仮説・3シードの結果・判定（採用／不採用）・
    次の候補を追記する。不採用の結果も消さない。
 7. **報告**：最後に、何を変えて何が分かったかを2〜3文で報告する。数値は LOG と一致させる。
+8. **Issue**：対応するIssueに結果の要約をコメントし、完了条件を満たしたら閉じる。Tracking Issue のチェックも更新する。
 
 # 注意
 

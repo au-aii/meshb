@@ -1,0 +1,84 @@
+{
+ "test_w3": {
+  "qoi_err": {
+   "mean_error": {
+    "uniform": 0.28098117734504885,
+    "heuristic": 0.14387079080351328,
+    "model": 0.08833876373128162,
+    "amr": 0.11338175491790664
+   },
+   "gap_closed_model": 1.1494217033922747,
+   "gap_closed_heuristic": 0.8180838845142163,
+   "median_gap_closed_model": 1.1137553119218513,
+   "median_gap_closed_heuristic": 0.7838007141294456,
+   "model_beats_heuristic": 1.0
+  },
+  "energy_err": {
+   "mean_error": {
+    "uniform": 0.11532586004580747,
+    "heuristic": 0.09188297309856513,
+    "model": 0.11152323428769481,
+    "amr": 0.07358458042194077
+   },
+   "gap_closed_model": 0.09109988463167301,
+   "gap_closed_heuristic": 0.561623581224334,
+   "median_gap_closed_model": -0.039698076398494354,
+   "median_gap_closed_heuristic": 0.5422077557257062,
+   "model_beats_heuristic": 0.04
+  },
+  "n": 50,
+  "mean_elements": {
+   "uniform": 2040.22,
+   "heuristic": 2005.94,
+   "model": 2010.34,
+   "amr": 2013.66
+  },
+  "min_angle": {
+   "uniform": 34.6488415527628,
+   "heuristic": 29.89568951935495,
+   "model": 21.424254405263262,
+   "amr": 22.05100428542519
+  }
+ },
+ "ood_w3": {
+  "qoi_err": {
+   "mean_error": {
+    "uniform": 0.26699623287986346,
+    "heuristic": 0.12254442084418135,
+    "model": 0.0580104400105315,
+    "amr": 0.0944181799240483
+   },
+   "gap_closed_model": 1.2109639046793406,
+   "gap_closed_heuristic": 0.8370230719468473,
+   "median_gap_closed_model": 1.1652958396540305,
+   "median_gap_closed_heuristic": 0.7713992678215653,
+   "model_beats_heuristic": 1.0
+  },
+  "energy_err": {
+   "mean_error": {
+    "uniform": 0.10188288451435472,
+    "heuristic": 0.08084238758481559,
+    "model": 0.09569528639120588,
+    "amr": 0.06325875930976482
+   },
+   "gap_closed_model": 0.16020034344787018,
+   "gap_closed_heuristic": 0.5447501223157486,
+   "median_gap_closed_model": 0.15263963152653592,
+   "median_gap_closed_heuristic": 0.5495160309650279,
+   "model_beats_heuristic": 0.125
+  },
+  "n": 40,
+  "mean_elements": {
+   "uniform": 2073.3,
+   "heuristic": 2008.9,
+   "model": 2012.525,
+   "amr": 2004.55
+  },
+  "min_angle": {
+   "uniform": 35.4736917531631,
+   "heuristic": 32.64300147045234,
+   "model": 20.949450985800127,
+   "amr": 27.46238208829409
+  }
+ }
+}

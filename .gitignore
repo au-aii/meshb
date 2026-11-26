@@ -1,0 +1,7 @@
+__pycache__/
+*.log
+logs/
+.venv/
+# large, regenerable: datasets and checkpoints go to GitHub Releases
+data/*.npz
+runs/**/model.pt

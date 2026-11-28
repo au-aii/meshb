@@ -9,6 +9,7 @@ dependencies = [
     "scipy",
     "matplotlib",
     "torch",
+    "scikit-fem>=12.0.2",
 ]
 
 # No build system: uv treats this as a project of scripts and installs only the dependencies.

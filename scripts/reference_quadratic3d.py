@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.metadata
 import json
 from pathlib import Path
 import sys
@@ -11,7 +12,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.reference_convergence3d import compare_levels
 from scripts.reference_ring3d import LEVELS, ring_mesh
-from scripts.benchmark_solver3d import problem, save_json
+from scripts.benchmark_solver3d import problem, save_json, source_hash
 from meshb3d.geometry import H, T, W, near_features3d
 from meshb3d.fem import E, NU, von_mises3d
 
@@ -65,6 +66,14 @@ def make_mesh(dims, quarter=True, hole=True):
 def solve_case(dims, quarter=True, hole=True, nu=NU, order=5):
     started = time.perf_counter()
     lin, mesh, xyz = make_mesh(dims, quarter, hole)
+    return solve_on_mesh(lin, mesh, xyz, problem("hole") if hole else problem("bend"),
+                         quarter=quarter, nu=nu, order=order, patch=not hole, started=started)
+
+
+def solve_on_mesh(lin, mesh, xyz, prob, *, quarter=False, nu=NU, order=5, patch=False, started=None):
+    if started is None:
+        started = time.perf_counter()
+    traction = np.array([1., 0., 0.]) if patch else np.asarray(prob.traction)
     elems = mesh.dofs.element_dofs.T
     n = len(xyz)
     mu = E / (2 * (1 + nu))
@@ -96,9 +105,9 @@ def solve_case(dims, quarter=True, hole=True, nu=NU, order=5):
     areas = np.linalg.norm(np.cross(verts[:, 1] - verts[:, 0], verts[:, 2] - verts[:, 0]), axis=1) / 2
     f = np.zeros((n, 3))
     for edge in mesh.dofs.edge_dofs[0, lin.f2e[:, right]]:
-        np.add.at(f[:, 0], edge, areas / 3)
+        np.add.at(f, edge, areas[:, None] * traction / 3)
     scale = 4 if quarter else 1
-    if not np.isclose(f.sum() * scale, H * T):
+    if not np.allclose(f.sum(axis=0) * scale, H * T * traction, atol=1e-10):
         raise ValueError("Incorrect resultant traction")
     fixed = np.broadcast_to(np.isclose(xyz[:, :1], 0), (n, 3)).copy()
     if quarter:
@@ -140,7 +149,7 @@ def solve_case(dims, quarter=True, hole=True, nu=NU, order=5):
                 if tang != normal:
                     sigma[plane, normal, tang] = sigma[plane, tang, normal] = 0
     vm = von_mises3d(sigma)
-    roi = near_features3d(problem("hole"), *xyz.T) if hole else np.ones(n, bool)
+    roi = near_features3d(prob, *xyz.T) if not patch else np.ones(n, bool)
     rnodes = np.flatnonzero(roi)
     peak = rnodes[np.argmax(vm[roi])]
     near = xyz[roi & (vm >= .995 * vm[peak]), 2]
@@ -151,7 +160,7 @@ def solve_case(dims, quarter=True, hole=True, nu=NU, order=5):
                  energy=float((f*u).sum() * scale / 2), residual=residual,
                  full_volume=float(vol.sum()*scale), seconds=time.perf_counter()-started,
                  peak_process_bytes=getattr(psutil.Process().memory_info(), "peak_wset", None))
-    if not hole:
+    if patch:
         exact = np.zeros_like(u)
         exact[:, 0] = xyz[:, 0]
         entry["patch_max_displacement_error"] = float(abs(u - exact).max())
@@ -167,7 +176,8 @@ def main():
     src = [Path(__file__), Path(__file__).with_name("reference_ring3d.py"),
            Path(__file__).with_name("reference_convergence3d.py")]
     cfg = dict(orders=[5, 6], sources=[hashlib.sha256(p.read_bytes()).hexdigest() for p in src],
-               full_equivalent_budgets=[20000, 80000, 200000], nu=NU, E=E)
+               full_equivalent_budgets=[20000, 80000, 200000], nu=NU, E=E, dependency_hash=source_hash(),
+               packages={p: importlib.metadata.version(p) for p in ("numpy", "scipy", "scikit-fem", "pyamg")})
     result = json.loads(record.read_text(encoding="utf-8")) if record.exists() else dict(config=cfg, levels={})
     if result["config"] != cfg:
         raise ValueError("Source mismatch")

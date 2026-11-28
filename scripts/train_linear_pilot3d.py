@@ -8,7 +8,7 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.linear_data3d import DEFAULT_OUT, SPLITS, digest, encode, sample_problem3d
+from scripts.linear_data3d import DEFAULT_OUT, SPLITS, digest, encode, exclusive_output, sample_problem3d
 from scripts.benchmark_solver3d import save_json
 import numpy as np
 import torch
@@ -130,5 +130,6 @@ if __name__ == "__main__":
     torch.set_num_threads(2)
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
-    for s in (0, 1, 2):
-        train(args.out, s, torch.device(args.device))
+    with exclusive_output(args.out):
+        for s in (0, 1, 2):
+            train(args.out, s, torch.device(args.device))

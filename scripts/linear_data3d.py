@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 from dataclasses import asdict
 import hashlib
 import importlib.metadata
@@ -44,6 +45,32 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+@contextmanager
+def exclusive_output(out):
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / ".writer.lock").open("a+b") as handle:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise RuntimeError(f"Pilot output already in use: {out}") from exc
+        yield
+
+
+def verified_prediction(path, seed, case, config):
+    training = json.loads((path.parent / "training.json").read_text(encoding="utf-8"))
+    actual = digest(path)
+    if (training["config"]["seed"] != seed or training["config"]["data_config"] != config
+            or training["predictions"][str(case)]["sha256"] != actual):
+        raise ValueError(f"Prediction disagrees with training manifest: {path}")
+    return actual
+
+
 def collect(out, phase):
     out.mkdir(parents=True, exist_ok=True)
     record = out / "data_results.json"
@@ -72,11 +99,13 @@ def collect(out, phase):
             for method in methods:
                 label_file = case_dir / "fields.npz"
                 pred_path = out / f"seed{method[-1]}" / f"{seed}.npy"
+                prediction_hash = (verified_prediction(pred_path, int(method[-1]), seed, config)
+                                   if method.startswith("model") else None)
                 if method in row["solves"]:
                     existing = row["solves"][method]
                     if phase == "labels" and digest(label_file) != existing["file_hash"]:
                         raise ValueError("Teacher checkpoint changed")
-                    if method.startswith("model") and digest(pred_path) != existing["prediction_hash"]:
+                    if method.startswith("model") and prediction_hash != existing["prediction_hash"]:
                         raise ValueError("Prediction checkpoint changed")
                     continue
                 try:
@@ -107,7 +136,7 @@ def collect(out, phase):
                                             label=rel.astype(np.float32))
                         summary["file_hash"] = digest(label_file)
                     elif method.startswith("model"):
-                        summary["prediction_hash"] = digest(pred_path)
+                        summary["prediction_hash"] = prediction_hash
                     if phase != "labels" and not method.startswith("ref"):
                         fine = row["solves"]["ref200000"]
                         summary["score"] = score3d(sol, Reference3D(fine["energy"], fine["qoi"], fine["elements"])).as_dict()
@@ -130,4 +159,5 @@ if __name__ == "__main__":
     parser.add_argument("phase", choices=["labels", "baselines", "score"])
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
-    collect(args.out, args.phase)
+    with exclusive_output(args.out):
+        collect(args.out, args.phase)

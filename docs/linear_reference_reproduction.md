@@ -16,7 +16,8 @@ uv run python scripts/linear_data3d.py labels --out runs/repro_l1
 uv run python scripts/train_linear_pilot3d.py --out runs/repro_l1 --device cuda
 uv run python scripts/linear_data3d.py score --out runs/repro_l1
 uv run python scripts/reference_pilot3d.py --out runs/repro_r4 --pilot runs/repro_l1/data_results.json
-uv run python scripts/summarize_linear_pilot3d.py --pilot runs/repro_l1/data_results.json --reference runs/repro_r4/results.json --out runs/repro_l1/results.json
+uv run python scripts/reference_pilot3d.py --extend-from runs/repro_r4/results.json --out runs/repro_r4b --pilot runs/repro_l1/data_results.json
+uv run python scripts/summarize_linear_pilot3d.py --pilot runs/repro_l1/data_results.json --reference runs/repro_r4b/results.json --out runs/repro_l1/results.json
 ```
 
 同じ出力先で中断した工程を再実行すると、設定・入力が一致するチェックポイントを再利用する。訓練と採点は順番に行う。新しいソースや環境で再現する場合は新規出力先を使う。GPUのない環境では学習時に `--device cpu` を選べる。CPUとGPUの学習結果・所要時間は個別に比較する。

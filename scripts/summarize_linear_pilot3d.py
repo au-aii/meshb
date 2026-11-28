@@ -1,5 +1,6 @@
 """Summarize the frozen four-case linear pilot. Keep reference decisions and failure counts visible."""
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -27,7 +28,9 @@ def summarize(pilot, reference):
             metrics[metric] = dict(mean_errors=mean,gap_closed=gc,uniform_to_amr=denom)
         out[split] = dict(case_ids=keys,reference_checks={k:reference["cases"][k]["decision"] for k in keys},
                           all_references_passed=all(c["decision"]["passed"] for c in cases),
-                          metrics=metrics,local_mesh_and_solve_seconds={
+                          metrics=metrics,failures={k:dict(pilot=len(pilot["cases"][k].get("errors", [])),
+                              reference=len(reference["cases"][k].get("failures", []))) for k in keys},
+                          local_mesh_and_solve_seconds={
                               m:float(np.mean([pilot["cases"][k]["solves"][m]["seconds"] for k in keys]))
                               for m in methods})
     return out
@@ -39,5 +42,8 @@ if __name__ == "__main__":
     parser.add_argument("--reference",type=Path,default=Path("runs/reference3d_r4/results.json"))
     parser.add_argument("--out",type=Path,default=Path("runs/linear3d_pilot_l1/results.json"))
     args=parser.parse_args()
-    save_json(args.out,summarize(json.loads(args.pilot.read_text(encoding="utf-8")),
-                                 json.loads(args.reference.read_text(encoding="utf-8"))))
+    data = args.pilot.read_bytes()
+    reference = json.loads(args.reference.read_text(encoding="utf-8"))
+    if hashlib.sha256(data).hexdigest() != reference["config"]["hashes"][args.pilot.name]:
+        raise ValueError("Pilot differs from frozen reference input")
+    save_json(args.out,summarize(json.loads(data),reference))

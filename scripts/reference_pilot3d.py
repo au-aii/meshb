@@ -40,20 +40,41 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("runs/reference3d_r4"))
     parser.add_argument("--pilot", type=Path, default=DEFAULT_OUT / "data_results.json")
+    parser.add_argument("--extend-from", type=Path, help="Frozen R4 result. Extend only failed cases at 100k.")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     record = args.out / "results.json"
     inputs = [args.pilot, Path(__file__), Path(__file__).with_name("reference_quadratic3d.py")]
-    config = dict(budgets=[8000,20000,50000], source_hash=source_hash(),
+    if args.extend_from:
+        inputs.append(args.extend_from)
+    config = dict(budgets=[100000] if args.extend_from else [8000,20000,50000], source_hash=source_hash(),
                   hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
                   versions={s:importlib.metadata.version(s) for s in ("numpy","scipy","scikit-fem","gmsh","pyamg")})
     pilot = json.loads(args.pilot.read_text(encoding="utf-8"))
-    result = json.loads(record.read_text(encoding="utf-8")) if record.exists() else dict(config=config,cases={})
+    previous = None
+    if args.extend_from:
+        if args.extend_from.resolve() == record.resolve():
+            raise ValueError("Use a fresh output directory")
+        previous = json.loads(args.extend_from.read_text(encoding="utf-8"))
+        old = previous["config"]
+        if (old["hashes"][args.pilot.name] != config["hashes"][args.pilot.name]
+                or old["hashes"]["reference_quadratic3d.py"] != config["hashes"]["reference_quadratic3d.py"]
+                or old["source_hash"] != config["source_hash"] or old["versions"] != config["versions"]
+                or old["budgets"] != [8000,20000,50000]):
+            raise ValueError("Existing R4 was generated from different inputs")
+    result = (json.loads(record.read_text(encoding="utf-8")) if record.exists()
+              else dict(config=config,cases=previous["cases"].copy() if previous else {}))
     if result["config"] != config:
         raise ValueError("Configuration or frozen inputs changed")
     for seed in (*SPLITS["test"], *SPLITS["ood"]):
         key = str(seed)
         original = pilot["cases"][key]
+        required = {"uniform","heuristic","amr","stress_amr","model0","model1","model2","ref80000","ref200000"}
+        if set(original["solves"]) != required:
+            raise ValueError(f"Incomplete set of pilot solves for {seed}")
+        if previous and previous["cases"][key]["decision"]["passed"]:
+            save_json(record,result)
+            continue
         prob = Problem3D.from_dict(original["problem"])
         row = result["cases"].setdefault(key, dict(levels={}))
         for n in config["budgets"]:
@@ -69,7 +90,7 @@ def main():
                     row.setdefault("failures", []).append(dict(budget=n,error=str(exc)))
                     save_json(record,result)
                     raise
-        a,b = (row["levels"][str(n)] for n in (20000,50000))
+        a,b = (row["levels"][str(n)] for n in ((50000,100000) if previous else (20000,50000)))
         peak_change = abs(a["peak"]/b["peak"]-1)
         energy_change = abs(a["energy"]/b["energy"]-1)
         location = float(np.linalg.norm(np.subtract(a["peak_xyz"],b["peak_xyz"])))

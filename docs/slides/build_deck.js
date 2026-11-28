@@ -25,15 +25,15 @@ function frontier(set) {
   return { grid: f.grid.map((g) => [g.energy_err, g.qoi_err]), amr: f.amr, models };
 }
 
-// Palette: ink + one vermilion accent (stress hot spot). Slate for "model", gray for heuristics.
-const HEX = { ink: "1E2430", sub: "5B6472", line: "DADDE3", tint: "F3F4F6", white: "FFFFFF", accent: "D9481F", slate: "3D5A80", gray: "A7ADB7" };
+// Palette: black and white only. Model = black, AMR = mid gray, heuristics = light gray.
+const HEX = { ink: "111111", sub: "555555", line: "DDDDDD", tint: "F2F2F2", white: "FFFFFF", accent: "111111", slate: "777777", gray: "BBBBBB" };
 const THEME = {
   name: "meshb",
   headFontFace: "Yu Gothic",
   bodyFontFace: "Yu Gothic",
   colors: {
     dk1: HEX.ink, lt1: HEX.white, dk2: HEX.sub, lt2: HEX.tint,
-    accent1: HEX.accent, accent2: HEX.slate, accent3: HEX.gray, accent4: HEX.line, accent5: "2F8F6B", accent6: "8A6D3B",
+    accent1: HEX.accent, accent2: HEX.slate, accent3: HEX.gray, accent4: HEX.line, accent5: "333333", accent6: "999999",
     hlink: HEX.slate, folHlink: HEX.sub,
   },
 };
@@ -83,7 +83,7 @@ pres.addSection({ title: "導入" });
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: "導入" });
   s.addText("形状を見て、メッシュを一発で", { placeholder: "title" });
   s.addText("FEM評価器だけで学ぶメッシュサイズ予測（meshb）\n研究概要｜2026-11", { placeholder: "body" });
-  dot(s, M, 1.25, 0.22, ACC, "motif_dot");
+  dot(s, M, 1.25, 0.22, C.background1, "motif_dot");
   s.addNotes("形状と荷重から、どこを細かく切るべきかを予測するモデルの研究。教師も採点も FEM から作る。");
 }
 
@@ -308,7 +308,7 @@ pres.addSection({ title: "結果" });
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: "結果" });
   s.addText("同じ要素数で、人のルールより正確に", { placeholder: "title" });
   s.addText("評価器だけを教師にしたモデルは、2Dの板で人のルールに両指標で負けない\n次は、鋭いサイズ場の再現と、難しい形状・3Dへ\n\nGitHub：github.com/au-aii/meshb　｜　文書：docs/research_overview.md", { placeholder: "body" });
-  dot(s, M, 1.25, 0.22, ACC, "motif_dot_end");
+  dot(s, M, 1.25, 0.22, C.background1, "motif_dot_end");
 }
 
 (async () => {

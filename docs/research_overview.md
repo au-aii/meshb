@@ -1,7 +1,7 @@
 # meshb 研究の概要：動機・嬉しさ・位置づけ
 
 最終更新：2026-11-28。数値はすべて `experiments/LOG.md` と一致させる。先行研究の詳細は `docs/related_work.md`。
-スライド：`docs/slides/meshb_overview.pptx`（Google Drive にも同じものを置く。リンクは README）。
+スライド：`docs/slides/meshb_overview.pptx`（Google Drive：https://drive.google.com/drive/folders/11PjpWEwev9IDLKNAG9vtPvXd8Qu_klT_ ）。
 
 ## 1. 一言で
 

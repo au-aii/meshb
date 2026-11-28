@@ -8,6 +8,7 @@
 - 研究の概要（動機・嬉しさ・先行研究と位置づけ・これまでの結果）：[docs/research_overview.md](docs/research_overview.md)
 - 先行研究の調査：[docs/related_work.md](docs/related_work.md)
 - 概要スライド：[docs/slides/meshb_overview.pptx](docs/slides/meshb_overview.pptx)（生成は `docs/slides/build_deck.js`）
+  - Google Drive：https://drive.google.com/drive/folders/11PjpWEwev9IDLKNAG9vtPvXd8Qu_klT_
 
 ## 何をしているか
 

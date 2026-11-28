@@ -61,15 +61,17 @@ def estimated_count3d(logh: np.ndarray, mask: np.ndarray) -> float:
 
 
 def mesh_at_budget3d(prob: Problem3D, rel_logh: np.ndarray, budget: int, tol: float = 0.05, tries: int = 5):
+    if budget < 1 or tries < 1 or not 0 < tol < 1:
+        raise ValueError("budget and tries must be positive and tol must be between 0 and 1")
     mask = domain_mask3d(prob)
     logh = rel_logh + math.log(estimated_count3d(rel_logh, mask) / budget) / 3
     for _ in range(tries):
         p, t = mesh_problem3d(prob, GridField3D(logh))
         ratio = t.shape[0] / budget
-        if abs(ratio - 1) <= tol:
-            break
+        if abs(len(t) - budget) <= tol * budget:
+            return p, t
         logh = logh + math.log(ratio) / 3
-    return p, t
+    raise RuntimeError(f"mesh budget {budget} missed after {tries} attempts: {len(t)} elements")
 
 
 def uniform_field3d(prob: Problem3D) -> np.ndarray:

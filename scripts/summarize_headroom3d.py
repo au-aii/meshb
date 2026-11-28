@@ -9,6 +9,13 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts.nonlinear_study3d import TRIALS, ANGLES, errors, save_json
 
 
+def reference_matches(path, expected):
+    # Git may convert tracked JSON between LF and CRLF on checkout.
+    lf = path.read_bytes().replace(b"\r\n", b"\n")
+    return any(hashlib.sha256(content).hexdigest() == expected
+               for content in (lf, lf.replace(b"\n", b"\r\n")))
+
+
 def summarize(out):
     cases={}
     for seed in TRIALS:
@@ -18,7 +25,7 @@ def summarize(out):
             ref_path=folder/"reference.json"
             ref=json.loads(ref_path.read_text())
             state=json.loads((folder/"teacher.json").read_text())
-            if state.get("reference_sha256")!=hashlib.sha256(ref_path.read_bytes()).hexdigest():
+            if not reference_matches(ref_path, state.get("reference_sha256")):
                 raise ValueError(f"Reference mismatch: {key}")
             if not ref["decision"]["passed"] or state["failures"]:
                 cases[key]=dict(passed=False,reference=ref["decision"],failures=state["failures"])

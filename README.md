@@ -6,6 +6,7 @@
 研究計画：https://claude.ai/artifact/Vd3Yo4u11x93B8Z7nHJEfR
 
 - 研究の概要（動機・嬉しさ・先行研究と位置づけ・これまでの結果）：[docs/research_overview.md](docs/research_overview.md)
+- [3D非線形曲げの論文草稿と再現手順](docs/paper_draft.md)。未使用の板での応力精度、設計試験の結果、学習器と比較表を再現する手順を掲載しています。
 - 先行研究の調査：[docs/related_work.md](docs/related_work.md)
 
 ## 発表資料（Googleスライド）

@@ -1,10 +1,10 @@
-// Usage: node build_transfer_report.mjs <#7 checkout> <empty build directory>.
+// Usage: node build_transfer_report.mjs <#7 checkout> <empty build directory> [D1 results.json] [D1b results.json].
 import fs from "node:fs/promises";
 import path from "node:path";
 import {createRequire} from "node:module";
 import {pathToFileURL} from "node:url";
 
-const [checkout, build] = process.argv.slice(2);
+const [checkout, build, designResults, extendedDesignResults] = process.argv.slice(2);
 if (!checkout || !build) throw new Error("Supply the experiment checkout and build directory.");
 const require = createRequire(import.meta.url);
 const {Presentation, PresentationFile} = await import(pathToFileURL(require.resolve("@oai/artifact-tool")).href);
@@ -17,6 +17,10 @@ const n3 = await read("nonlinear_n3/results.json");
 const s1 = await read("transfer_s1/results.json");
 const s2 = await optional("transfer_s2/results.json");
 const f1 = await optional("holdout_f1/results.json");
+const comparisons = await optional("holdout_f1/paper_summary.json");
+const design = designResults ? JSON.parse(await fs.readFile(designResults,"utf8")) : null;
+const extension = extendedDesignResults ? JSON.parse(await fs.readFile(extendedDesignResults,"utf8")) : null;
+if(extension && !design) throw new Error("The supplementary study requires the primary design results.");
 const paper = Presentation.create({slideSize:{width:1280,height:720}});
 const ink="#18383D", teal="#006C67", muted="#425C60", pale="#C1E5DB", font="Yu Gothic";
 const n3ref="https://github.com/au-aii/meshb/blob/1c0aae2/runs/nonlinear_n3/results.json";
@@ -63,11 +67,11 @@ function table(s,rows,widths,x,y,rowH=62) {
   text(s,"meshb　研究発表　2026年11月29日",76,610,1080,51,23,"#DCEDE9");
 }
 {
-  const s=slide("力を加える向きで、危険な場所が動く",goal+"\nhttps://github.com/au-aii/meshb/blob/dcce5b2/runs/nonlinear_n2/1101_0/reference.json");
-  await figure(s,"nonlinear_n2/load_response.png","同じ部品に二方向の荷重を加えたときの応力最大位置。上面図と側面図。",63,152,676,410);
-  text(s,"左端を固定し、右端に力を加える。板厚方向の力が逆になると、最大応力の位置は同じ穴の下面近くから上面へ移った。",758,163,446,230,30,ink,true);
-  text(s,"この位置と最大応力を、板全体のたわみも保ちながら求めたい。",759,415,440,150,28,teal);
-  text(s,"最大位置の板厚方向座標は0.008と0.400。図は同じ板・同じ大きさの荷重での解析結果。",70,604,1140,75,22,muted);
+  const s=slide("力を加える向きで、応力が集中する面も変わる",goal+"\n"+pr+"\nRegistered F1 plate 500100, both loads, model seed 0.");
+  await figure(s,"holdout_f1/registered_plate.png","同じ板の2荷重に対する参照応力と学習モデルの実メッシュ。上段は板の下面、下段は上面。",62,151,784,461);
+  text(s,"左は高精度解析。橙の十字は穴周辺で応力が最大になった位置。1つ目の荷重では板の下面、2つ目では上面に現れた。",864,155,345,265,26,ink,true);
+  text(s,"右は形状と荷重から生成したメッシュ。色の範囲は2荷重で共通。",864,442,345,130,26,teal);
+  text(s,"最終試験の先頭に登録した板500100。第1荷重は訓練角度帯内、第2荷重は範囲外。",69,618,1138,58,22,muted);
 }
 {
   const s=slide("教師は、穴の縁と固定端側を一緒に細かくする",n3ref);
@@ -112,12 +116,68 @@ function table(s,rows,widths,x,y,rowH=62) {
       rows.push([name,c.valid+" / "+c.n_shapes,c.means_with_ci.gain?pp(c.means_with_ci.gain[0])+" pt":"保留",c.valid<c.n_shapes?"判定保留":c.passed?"合格":"基準未達"]);
     }
     table(s,rows,[295,354,288,190],74,162,65);
-    text(s,"各群12枚。改善幅は有効例の平均。形状ごとに3シードをまとめ、参照解の変動を上回るかを対比較の信頼区間で判定した。",74,538,1128,110,27);
+    text(s,"各群12枚。たわみ誤差の増加は群平均で0.52～0.76ポイント。個別には48条件のうち6条件で1ポイントを超え、最大1.30ポイントだった。",74,538,1128,110,27);
   } else {
     text(s,"24枚の形状はすべて学習から外す。穴の配置が訓練範囲内か外か、荷重角度が範囲内か外かを掛け合わせ、4群をそれぞれ評価する。",72,144,1133,145,32);
     text(s,"判断に使うもの",73,325,325,70,32,teal,true);
     text(s,"応力誤差の差と形状単位の95%信頼区間。\nたわみ・エネルギーの誤差増加。\n独立した参照解と、失敗を含む全件の成績。",421,313,768,204,29);
     text(s,"開発試験の2形状は、この24形状に含めていない。",72,592,1140,64,25,muted);
+  }
+}
+{
+  if(comparisons){
+    const s=slide("同じ教師で学んだAMBERと、荷重を入れ替えた場合を比較",pr);
+    const rows=[["形状帯・荷重帯","AMBERとの差","95%信頼区間","荷重入替えの影響"]];
+    for(const [k,name] of [["in_angle_in","範囲内・範囲内"],["in_angle_out","範囲内・範囲外"],["out_angle_in","範囲外・範囲内"],["out_angle_out","範囲外・範囲外"]]){
+      const c=comparisons.groups[k], diff=c.amber_contrast.amber_minus_proposed_peak, swap=c.paired.swap_gain;
+      rows.push([name,diff?pp(diff[0])+" pt":"保留",diff?pp(diff[1])+" ～ "+pp(diff[2]):"保留",swap?pp(swap[0])+" pt":"保留"]);
+    }
+    table(s,rows,[294,226,280,332],74,161,64);
+    text(s,"AMBERとの差は「AMBERの応力誤差 − 一発予測の誤差」。入替えの影響は、同じ板で別の荷重向けに作ったメッシュを使うと誤差が何ポイント変わるかを表す。",74,518,1126,119,26);
+  }
+}
+{
+  if(design){
+    const source="https://github.com/au-aii/meshb/pull/28";
+    const s=slide("600秒で選んだ板は、応力の上限を守れたか",source);
+    const last=design.decision_summary["600"];
+    const methods=[["geometry","幾何ルール"],["amr10","応力向けAMR"],["learned","一発予測"]];
+    const rows=[["手法","評価案数の範囲","合格","違反","判定保留","推薦なし"]];
+    for(const [key,label] of methods){
+      const n=[0,1,2].map(i=>design.decisions[i+"_"+key]["600"].n_evaluated);
+      const c=last.status_counts[key];
+      rows.push([label,Math.min(...n)+" ～ "+Math.max(...n),String(c.feasible),String(c.violated),String(c.uncertain),String(c.no_recommendation)]);
+    }
+    table(s,rows,[246,273,135,135,164,176],74,152,66);
+    const pair=last.paired_feasible_mass.amr10, ds=pair.differences.map(x=>x.baseline_minus_learned_mass);
+    text(s,"各手法は3系列それぞれで最も軽い板を推薦。2方向の荷重で、独立した高精度解析がともに最大応力0.154以下と確認した案を合格とした。",74,437,1128,100,26);
+    text(s,ds.length?"AMRと一発予測がともに合格した"+ds.length+"組の平均質量差（AMR − 一発予測）は"+(ds.reduce((a,b)=>a+b,0)/ds.length).toFixed(5)+"。":"AMRと一発予測の両方が合格した組は0件。2手法が選んだ板の質量差は評価できなかった。",74,551,1128,105,26,teal,true);
+
+    const t=slide("同じ精度に何秒で届くか、準備費を回収できるか",source);
+    const tr=[["手法","精度に届いた設計","比較できた組","平均節約時間","回収件数"]];
+    for(const [key,label] of methods){
+      const reached=[0,1,2].flatMap(i=>Object.values(design.matched_accuracy[i+"_"+key])).filter(r=>r.status==="reached").length;
+      const r=design.recovery[key];
+      tr.push([label,reached+" / 6",r?r.n_matched+" / 6":"基準",r&&r.mean_saving!=null?r.mean_saving.toFixed(1)+" 秒":"—",r&&r.payback!=null?String(r.payback):"—"]);
+    }
+    table(t,tr,[236,285,207,218,185],74,151,65);
+    text(t,"節約時間は、両者が基準に届いた板で、起動後の所要時間を比較した値。誤差の上限は応力10%、たわみ10%、エネルギー2%。",74,439,1127,109,25);
+    text(t,"教師生成・学習・開発判定の測定時間の合計は"+(design.preparation.serial_sum_seconds/3600).toFixed(2)+"時間。回収件数は6組すべてで到達時間を比較でき、平均の節約時間が正の場合に算出した。",74,553,1127,108,25,teal,true);
+    if(extension && Object.values(extension.cases).some(group=>Object.values(group).some(row=>
+          row.original_status==="budget_ceiling" || row.original_status==="reference_sensitive"))){
+      const extra=slide("未到達だった設計を、8万要素まで追う", "https://github.com/au-aii/meshb/issues/20#issuecomment-7253153988");
+      const erows=[["手法","2万で到達","8万までに到達","平均節約時間","回収件数"]];
+      for(const [key,label] of methods){
+        const cases=[0,1,2].flatMap(i=>Object.values(extension.cases[i+"_"+key]));
+        const r=extension.recovery[key];
+        erows.push([label,cases.filter(row=>row.original_status==="reached").length+" / 6",
+          cases.filter(row=>row.status==="reached").length+" / 6",r&&r.mean_saving!=null?r.mean_saving.toFixed(1)+" 秒":"—",r&&r.payback!=null?String(r.payback):"—"]);
+      }
+      table(extra,erows,[226,210,259,244,193],74,165,65);
+      text(extra,"追加計算は2万要素で未到達だった手法・設計のみ。同じ荷重・参照解・許容誤差で4万、8万の順に試し、到達までに使った全予算の時間を合計した。",74,447,1127,103,26);
+      const counts=extension.recovery;
+      text(extra,"一発予測と到達時間を比較できたのは、幾何ルールで"+counts.geometry.n_matched+"/6組、AMRで"+counts.amr10.n_matched+"/6組。ダッシュは算出条件を満たさなかった項目。",74,561,1127,100,25,teal,true);
+    }
   }
 }
 {

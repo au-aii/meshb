@@ -61,6 +61,33 @@ def make_markdown(result):
     return "\n".join(lines) + "\n"
 
 
+def make_supplement_markdown(result):
+    lines = [
+        "# Common accuracy through the supplementary 80,000-element ceiling", "",
+        "Each row is one plate under both loads. Warm seconds include unsuccessful lower budgets. "
+        "For an unreached target the time describes work spent up to the ceiling.", "",
+        "| Design | Method | Status at 20,000 | Final status | First successful budget | Cumulative warm seconds |",
+        "| ---: | --- | --- | --- | ---: | ---: |",
+    ]
+    for idx in range(3):
+        for method in METHODS:
+            for seed, row in sorted(result["cases"][f"{idx}_{method}"].items()):
+                budget = row["budget"] if row["budget"] is not None else "--"
+                seconds = row["warm_seconds"]
+                warm = f"{seconds:.2f}" if seconds is not None else "--"
+                lines.append(f"| {seed} | {NAMES[method]} | {row['original_status']} | {row['status']} | {budget} | {warm} |")
+    lines.extend(["", f"Recorded offline preparation: {result['prep_worker_seconds'] / 3600:.3f} worker-hours.", "",
+                  "| Compared with | Both methods reached | Mean paired warm saving (s) | Break-even design count |",
+                  "| --- | ---: | ---: | ---: |"])
+    for method, row in result["recovery"].items():
+        mean_saving = row["mean_saving"]
+        saving = f"{mean_saving:.2f}" if mean_saving is not None else "--"
+        count = row["payback"] if row["payback"] is not None else "--"
+        lines.append(f"| {NAMES[method]} | {row['n_matched']}/{row['n_requested']} | {saving} | {count} |")
+    lines.extend(["", "Mean saving uses only successful pairs. Break-even requires all six pairs and a positive mean saving."])
+    return "\n".join(lines) + "\n"
+
+
 def make_figure(result, output):
     fig, (decisions, times) = plt.subplots(1, 2, figsize=(12, 5.9), layout="constrained",
                                             gridspec_kw={"width_ratios": [1, 1.25]})
@@ -105,10 +132,20 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("runs/design_d1"))
+    parser.add_argument("--supplement", type=Path, help="Completed D1b directory to verify and report from its saved trials.")
     args = parser.parse_args()
     saved = read_json(args.out/"results.json")
     regenerated = report(args.study, args.out, final_gate(args.study))
     if json.dumps(regenerated, sort_keys=True) != json.dumps(saved, sort_keys=True):
         raise ValueError("Design decisions differ from the original timings and reference records")
+    supplementary = None
+    if args.supplement is not None:
+        from scripts.extend_design_accuracy3d import summarize
+
+        supplementary = summarize(args.out, args.supplement)
+        if supplementary != read_json(args.supplement/"results.json"):
+            raise ValueError("Supplementary totals differ from the saved trials")
     (args.out/"table.md").write_text(make_markdown(saved), encoding="utf-8")
     make_figure(saved, args.out/"design_results.png")
+    if supplementary is not None:
+        (args.supplement/"table.md").write_text(make_supplement_markdown(supplementary), encoding="utf-8")

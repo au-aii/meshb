@@ -1,0 +1,32 @@
+{
+  "config": {
+    "primary": "d54fcbaa2ce5563fb9eb8368a951d4ba1e3f557ca648d16d7f1e7c113e8b04e1",
+    "source": "fb7e0c154414c78b0db953e528d1c543450cc744ec7368fc0e3b19472b6478e9",
+    "series": 0,
+    "method": "learned",
+    "extra_budgets": [
+      40000,
+      80000
+    ],
+    "tolerances": {
+      "peak": 0.1,
+      "tip": 0.1,
+      "energy": 0.02
+    },
+    "references": {
+      "700000": [
+        "95ff8a2cfecf7fc253d8c60f2152a36913803dcd08937357ee65d67d59fbd9de",
+        "e0941c7cb74a75dd6115f6688f0f74108d76af3dcd3c3d6a977ef9d902aaa512"
+      ],
+      "700001": [
+        "b499cda347b4adfecfb41642a1aa77bf9b9ce9d16a6969fd2cc99dfc408f5bf9",
+        "b0faf9064d1d4802ab26aabad9c28a8d5292f5f8ccdba37e93b8b40809d3dad7"
+      ]
+    }
+  },
+  "startup_seconds": [],
+  "cases": {
+    "700000": {},
+    "700001": {}
+  }
+}

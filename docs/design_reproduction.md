@@ -34,3 +34,10 @@ The restore command reconstructs the deployed seed-0 weights from the tracked nu
 
 The [prospective D1b extension](https://github.com/au-aii/meshb/issues/20#issuecomment-7253153988) was registered before the primary accuracy or recommendation reference measurements. After completing D1, stop any competing numerical jobs and run `python scripts/extend_design_accuracy3d.py --study <#7 checkout>`. This reconstructs the primary report, keeps all primary successes, and measures 40,000 then 80,000 elements only for designs and methods censored at 20,000 with certified references. Separate processes run each method serially. Both loads and both reference levels must pass all three original error tests. The supplementary warm time retains every original and supplementary attempt. Each process startup is recorded separately. Compare `runs/design_d1b/results.json` with the primary report, including pairs that remain unmeasurable.
 
+To reproduce both tables from the archived measurements without timing new solves, run the following in the design checkout after restoring the transfer checkpoint. The command rechecks recommendations, reference scores, supplementary stopping budgets and cumulative times before writing the two tables and the primary figure.
+
+```powershell
+& $studyPython scripts/report_design3d.py --study $trainingStudy --out runs/design_d1 --supplement runs/design_d1b
+```
+
+The primary decision and accuracy table is in `runs/design_d1/table.md`. The six-design supplementary table, matched-pair counts and preparation-cost calculation are in `runs/design_d1b/table.md`.

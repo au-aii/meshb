@@ -3,6 +3,8 @@ import argparse
 import hashlib
 import io
 import json
+import os
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import sys
 
@@ -58,6 +60,40 @@ def export(runs):
     save_json(root/"portable_students.json",out)
 
 
+def restore_design(runs,archive=None):
+    root=runs/"holdout_f1"
+    name="improved_0"
+    folder=root/"models"/name
+    freeze=read(root/"freeze.json")
+    spec=read(archive or root/"portable_students.json")
+    record=spec["models"][name]
+    manifest=folder/"training.json"
+    trained=read(manifest)
+    expected=freeze["models"][name]
+    if (expected!=record["original"] or expected!=trained["model_hash"]
+            or not reference_matches(manifest,freeze["predictions"][name])
+            or not reference_matches(Path(__file__).with_name("transfer_model3d.py"),trained["config"]["model"])):
+        raise ValueError("Deployment checkpoint provenance differs from the frozen study")
+    dest=folder/"model.pt"
+    if not dest.exists():
+        device=torch.device(trained["config"]["device"])
+        model=ConditionalMeshModel().to(device)
+        model.load_state_dict({"metric":torch.tensor(record["metric"],dtype=torch.float32,device=device)})
+        with TemporaryDirectory(dir=folder) as scratch:
+            # PyTorch includes the output basename and the tensor device in the archive.
+            candidate=Path(scratch)/dest.name
+            torch.save(model.state_dict(),candidate)
+            if digest(candidate)!=expected:
+                raise ValueError("Restored bytes differ from the frozen checkpoint; check the original PyTorch/CUDA environment")
+            try:
+                os.link(candidate,dest)
+            except FileExistsError:
+                pass  # Another restorer may already have published the same verified bytes.
+    if digest(dest)!=expected:
+        raise ValueError("Existing deployment checkpoint differs from the frozen study")
+    return dest
+
+
 def replay(runs,device,archive=None):
     root=runs/"holdout_f1"
     spec=read(archive or root/"portable_students.json")
@@ -91,13 +127,15 @@ def replay(runs,device,archive=None):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action",choices=("export","replay"))
+    parser.add_argument("action",choices=("export","replay","restore-design"))
     parser.add_argument("--runs",type=Path,default=Path("runs"))
-    parser.add_argument("--archive",type=Path,help="Portable JSON, for verifying a separate clean data checkout")
+    parser.add_argument("--archive",type=Path,help="Portable model JSON (defaults to the archive in --runs)")
     parser.add_argument("--device",choices=("cpu","cuda"),default="cuda")
     args=parser.parse_args()
     if args.action=="export":
         export(args.runs)
+    elif args.action=="restore-design":
+        print("Verified deployment checkpoint:",restore_design(args.runs,args.archive),flush=True)
     else:
         replay(args.runs,torch.device(args.device),args.archive)
 

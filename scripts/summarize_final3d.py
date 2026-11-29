@@ -48,14 +48,26 @@ def summarize(root,amber):
                 external=[other["cases"][f"{case}_s{s}"] for s in range(3)]
                 if all(v["valid"] for v in external):
                     by_method["amber"]=fold([v["errors"] for v in external])
-                rows[case]=dict(valid=True,means=by_method,reference_drift=state["reference_change"],
+                budgets={}
+                for n in ("uniform","geometry","amr0","amr3","amr10","strong_amr","student_amr","student_improved"):
+                    names=[record["strong"]] if n=="strong_amr" else [n]
+                    if n.startswith("student_"):
+                        names=[f"{n[8:]}_{s}" for s in range(3)]
+                    budgets[n]=dict(elements=float(np.mean([scores[v]["elements"] for v in names])),
+                                    dofs=float(np.mean([scores[v]["dofs"] for v in names])))
+                if "amber" in by_method:
+                    budgets["amber"]=dict(elements=float(np.mean([v["solve"]["elements"] for v in external])),
+                                          dofs=float(np.mean([v["solve"]["dofs"] for v in external])))
+                rows[case]=dict(valid=True,means=by_method,budgets=budgets,reference_drift=state["reference_change"],
                     threshold=state["threshold"],element_range=[min(v["elements"] for v in scores.values()),
                     max(v["elements"] for v in scores.values())],amr_choice=record["strong"],
                     amber_failures=[s for s,v in enumerate(external) if not v["valid"]])
             methods={}
             for name in ("uniform","geometry","amr0","amr3","amr10","strong_amr","student_amr","student_improved","amber"):
                 values=[v["means"][name] for v in rows.values() if name in v.get("means",{})]
-                methods[name]=dict(n=len(values),errors={m:interval([e[m] for e in values]) for m in ("peak","tip","energy")} if values else {})
+                sizes=[v["budgets"][name] for v in rows.values() if name in v.get("budgets",{})]
+                methods[name]=dict(n=len(values),mean_elements=float(np.mean([s["elements"] for s in sizes])) if sizes else None,
+                                   mean_dofs=float(np.mean([s["dofs"] for s in sizes])) if sizes else None,errors={m:interval([e[m] for e in values]) for m in ("peak","tip","energy")} if values else {})
             valid=[v for v in rows.values() if v["valid"]]
             deltas=[v["means"]["amber"]["peak"]-v["means"]["student_improved"]["peak"] for v in valid if "amber" in v["means"]]
             external=other["paired_by_shape_and_load"][f"{band}_{d}"]
@@ -93,6 +105,13 @@ def markdown(summary):
         metrics=[g["paired"].get(k) for k in ("label_gain","tip_penalty","energy_penalty","swap_gain")]
         a=g["amber_contrast"]
         lines.append(f"| {name} | "+" | ".join(fmt(v[0] if v else None) for v in metrics)+f" | {ci(a['amber_minus_proposed_peak'])} | {a['n_paired']}/{a['n_requested']} |")
+    lines+=["","Mean budgets across paired plates. Model seeds are averaged within each plate.","",
+            "| Group | Method | Plates | Tetrahedra | Displacement DOFs |","| --- | --- | ---: | ---: | ---: |"]
+    for group, entry in summary["groups"].items():
+        for name, row in entry["methods"].items():
+            def count(value):
+                return f"{value:,.1f}" if value is not None else "n/a"
+            lines.append(f"| {group} | {name} | {row['n']} | {count(row['mean_elements'])} | {count(row['mean_dofs'])} |")
     return "\n".join(lines)+"\n"
 
 

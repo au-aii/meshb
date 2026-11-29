@@ -1,10 +1,16 @@
-// Usage: node build_transfer_report.mjs <#7 checkout> <empty build directory> [D1 results.json] [D1b results.json].
+// Usage: node build_transfer_report.mjs <#7 checkout> <build> [D1 results.json] [D1b results.json] [--timed <D1 timed directory>].
+// MESHB_PYTHON selects the project's plotting interpreter.
 import fs from "node:fs/promises";
 import path from "node:path";
 import {createRequire} from "node:module";
 import {pathToFileURL} from "node:url";
+import {learningStory} from "./learning_story.mjs";
 
-const [checkout, build, designResults, extendedDesignResults] = process.argv.slice(2);
+const args=process.argv.slice(2);
+const timingFlag=args.indexOf("--timed");
+const timedDir=timingFlag<0?null:args.splice(timingFlag,2)[1];
+if(timingFlag>=0&&!timedDir)throw new Error("Supply the completed timing directory.");
+const [checkout, build, designResults, extendedDesignResults] = args;
 if (!checkout || !build) throw new Error("Supply the experiment checkout and build directory.");
 const require = createRequire(import.meta.url);
 const {Presentation, PresentationFile} = await import(pathToFileURL(require.resolve("@oai/artifact-tool")).href);
@@ -59,6 +65,10 @@ function table(s,rows,widths,x,y,rowH=62) {
   });
 }
 
+if(f1 && comparisons && s2){
+  await learningStory({paper,slide,text,table,figure,read,checkout,build,summary:comparisons,n3,s1,s2,
+    timedDir:design?null:timedDir});
+} else {
 {
   const s=slide(null,goal+"\n"+s1ref);
   s.background.fill=ink;
@@ -136,6 +146,7 @@ function table(s,rows,widths,x,y,rowH=62) {
     text(s,"AMBERとの差は「AMBERの応力誤差 − 一発予測の誤差」。入替えの影響は、同じ板で別の荷重向けに作ったメッシュを使うと誤差が何ポイント変わるかを表す。",74,518,1126,119,26);
   }
 }
+}
 {
   if(design){
     const source="https://github.com/au-aii/meshb/pull/28";
@@ -181,12 +192,22 @@ function table(s,rows,widths,x,y,rowH=62) {
   }
 }
 {
+  if(f1 && comparisons && s2){
+    const s=slide("未知の板でも、荷重に応じて要素を配分できた",goal+"\n"+pr);
+    text(s,"分かったこと",70,157,300,59,31,teal,true);
+    text(s,"10枚の訓練板から学んだ一発予測が、未使用24枚で応力向けAMRを上回った。教師の選び方だけを変えた比較でも改善が残った。",371,151,824,145,29,ink);
+    text(s,"適用範囲",70,339,300,59,31,teal,true);
+    text(s,"同じ材質、2個の貫通穴、既知の荷重をもつ板の静的な曲げ。たわみの許容幅は群平均で検証した。",371,330,824,114,28,ink);
+    text(s,"次に確かめること",70,492,305,65,29,teal,true);
+    text(s,design?"異なる形状・材料でも設計判断を再現できるか。ゲームへの適用には、実物との変形の一致とフレーム時間の実測が要る。":"設計では、選んだ板が応力上限を守るか、準備費を何回で回収できるか。ゲームでは、実物との変形の一致とフレーム時間。",371,485,824,137,27,ink);
+  }else{
   const s=slide("設計での価値は、時間内に選べた部品で決まる",goal);
   text(s,"産業",73,153,180,67,35,teal,true);
   text(s,"同じ時間で、応力上限を守る軽い部品を選べるか。各手法が推薦した案を高精度解析で再判定し、教師作成と学習に費やした時間も含める。",278,150,917,154,30);
   text(s,"ゲーム",73,336,180,67,35,teal,true);
   text(s,"同じ物体を押す向きによって変形が変わる物理アセットへ。撮影形状への物性付与、手調整に要した制作時間、ゲーム中の応答速度は次の実験で測る。",278,330,918,155,30);
   text(s,"今回の対象は、物性が既知の静的な曲げ。動く世界を予測するモデルへの接続は、将来の研究課題。",73,547,1130,105,27,muted);
+  }
 }
 await fs.mkdir(build,{recursive:true});
 for (const [i,s] of paper.slides.items.entries()){

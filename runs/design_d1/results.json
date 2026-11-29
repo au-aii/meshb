@@ -1,0 +1,2005 @@
+{
+  "decisions": {
+    "0_geometry": {
+      "60": {
+        "n_evaluated": 14,
+        "seed": 700003,
+        "mass": 0.7545701077097023,
+        "status": "feasible"
+      },
+      "180": {
+        "n_evaluated": 42,
+        "seed": 700037,
+        "mass": 0.7509750617097013,
+        "status": "feasible"
+      },
+      "600": {
+        "n_evaluated": 143,
+        "seed": 700116,
+        "mass": 0.749166189206493,
+        "status": "feasible"
+      }
+    },
+    "0_amr10": {
+      "60": {
+        "n_evaluated": 2,
+        "seed": 700001,
+        "mass": 0.7638149247309554,
+        "status": "violated"
+      },
+      "180": {
+        "n_evaluated": 6,
+        "seed": 700003,
+        "mass": 0.7545701077097023,
+        "status": "feasible"
+      },
+      "600": {
+        "n_evaluated": 20,
+        "seed": 700003,
+        "mass": 0.7545701077097023,
+        "status": "feasible"
+      }
+    },
+    "0_learned": {
+      "60": {
+        "n_evaluated": 13,
+        "seed": 700003,
+        "mass": 0.7545701077097023,
+        "status": "feasible"
+      },
+      "180": {
+        "n_evaluated": 40,
+        "seed": 700037,
+        "mass": 0.7509750617097013,
+        "status": "feasible"
+      },
+      "600": {
+        "n_evaluated": 137,
+        "seed": 700116,
+        "mass": 0.749166189206493,
+        "status": "feasible"
+      }
+    },
+    "1_geometry": {
+      "60": {
+        "n_evaluated": 14,
+        "seed": 701008,
+        "mass": 0.7541832547803877,
+        "status": "feasible"
+      },
+      "180": {
+        "n_evaluated": 43,
+        "seed": 701037,
+        "mass": 0.7486164708928785,
+        "status": "feasible"
+      },
+      "600": {
+        "n_evaluated": 144,
+        "seed": 701037,
+        "mass": 0.7486164708928785,
+        "status": "feasible"
+      }
+    },
+    "1_amr10": {
+      "60": {
+        "n_evaluated": 1,
+        "seed": 701000,
+        "mass": 0.7699359458973857,
+        "status": "feasible"
+      },
+      "180": {
+        "n_evaluated": 6,
+        "seed": 701003,
+        "mass": 0.7560546144125403,
+        "status": "violated"
+      },
+      "600": {
+        "n_evaluated": 20,
+        "seed": 701015,
+        "mass": 0.7530346356607498,
+        "status": "violated"
+      }
+    },
+    "1_learned": {
+      "60": {
+        "n_evaluated": 13,
+        "seed": 701008,
+        "mass": 0.7541832547803877,
+        "status": "feasible"
+      },
+      "180": {
+        "n_evaluated": 41,
+        "seed": 701037,
+        "mass": 0.7486164708928785,
+        "status": "feasible"
+      },
+      "600": {
+        "n_evaluated": 138,
+        "seed": 701037,
+        "mass": 0.7486164708928785,
+        "status": "feasible"
+      }
+    },
+    "2_geometry": {
+      "60": {
+        "n_evaluated": 13,
+        "seed": 702005,
+        "mass": 0.7564791745756766,
+        "status": "feasible"
+      },
+      "180": {
+        "n_evaluated": 42,
+        "seed": 702036,
+        "mass": 0.7525324950266759,
+        "status": "feasible"
+      },
+      "600": {
+        "n_evaluated": 143,
+        "seed": 702103,
+        "mass": 0.7486773418160837,
+        "status": "violated"
+      }
+    },
+    "2_amr10": {
+      "60": {
+        "n_evaluated": 2,
+        "seed": 702000,
+        "mass": 0.762007865225173,
+        "status": "feasible"
+      },
+      "180": {
+        "n_evaluated": 6,
+        "seed": 702005,
+        "mass": 0.7564791745756766,
+        "status": "feasible"
+      },
+      "600": {
+        "n_evaluated": 20,
+        "seed": 702014,
+        "mass": 0.7542146319793065,
+        "status": "feasible"
+      }
+    },
+    "2_learned": {
+      "60": {
+        "n_evaluated": 13,
+        "seed": 702005,
+        "mass": 0.7564791745756766,
+        "status": "feasible"
+      },
+      "180": {
+        "n_evaluated": 41,
+        "seed": 702036,
+        "mass": 0.7525324950266759,
+        "status": "feasible"
+      },
+      "600": {
+        "n_evaluated": 138,
+        "seed": 702103,
+        "mass": 0.7486773418160837,
+        "status": "violated"
+      }
+    }
+  },
+  "decision_summary": {
+    "60": {
+      "status_counts": {
+        "geometry": {
+          "feasible": 3,
+          "violated": 0,
+          "uncertain": 0,
+          "no_recommendation": 0
+        },
+        "amr10": {
+          "feasible": 2,
+          "violated": 1,
+          "uncertain": 0,
+          "no_recommendation": 0
+        },
+        "learned": {
+          "feasible": 3,
+          "violated": 0,
+          "uncertain": 0,
+          "no_recommendation": 0
+        }
+      },
+      "paired_feasible_mass": {
+        "geometry": {
+          "trials": 3,
+          "matched": 3,
+          "differences": [
+            {
+              "series": 0,
+              "baseline_minus_learned_mass": 0.0
+            },
+            {
+              "series": 1,
+              "baseline_minus_learned_mass": 0.0
+            },
+            {
+              "series": 2,
+              "baseline_minus_learned_mass": 0.0
+            }
+          ]
+        },
+        "amr10": {
+          "trials": 3,
+          "matched": 2,
+          "differences": [
+            {
+              "series": 1,
+              "baseline_minus_learned_mass": 0.015752691116997952
+            },
+            {
+              "series": 2,
+              "baseline_minus_learned_mass": 0.005528690649496459
+            }
+          ]
+        }
+      }
+    },
+    "180": {
+      "status_counts": {
+        "geometry": {
+          "feasible": 3,
+          "violated": 0,
+          "uncertain": 0,
+          "no_recommendation": 0
+        },
+        "amr10": {
+          "feasible": 2,
+          "violated": 1,
+          "uncertain": 0,
+          "no_recommendation": 0
+        },
+        "learned": {
+          "feasible": 3,
+          "violated": 0,
+          "uncertain": 0,
+          "no_recommendation": 0
+        }
+      },
+      "paired_feasible_mass": {
+        "geometry": {
+          "trials": 3,
+          "matched": 3,
+          "differences": [
+            {
+              "series": 0,
+              "baseline_minus_learned_mass": 0.0
+            },
+            {
+              "series": 1,
+              "baseline_minus_learned_mass": 0.0
+            },
+            {
+              "series": 2,
+              "baseline_minus_learned_mass": 0.0
+            }
+          ]
+        },
+        "amr10": {
+          "trials": 3,
+          "matched": 2,
+          "differences": [
+            {
+              "series": 0,
+              "baseline_minus_learned_mass": 0.0035950460000010453
+            },
+            {
+              "series": 2,
+              "baseline_minus_learned_mass": 0.003946679549000742
+            }
+          ]
+        }
+      }
+    },
+    "600": {
+      "status_counts": {
+        "geometry": {
+          "feasible": 2,
+          "violated": 1,
+          "uncertain": 0,
+          "no_recommendation": 0
+        },
+        "amr10": {
+          "feasible": 2,
+          "violated": 1,
+          "uncertain": 0,
+          "no_recommendation": 0
+        },
+        "learned": {
+          "feasible": 2,
+          "violated": 1,
+          "uncertain": 0,
+          "no_recommendation": 0
+        }
+      },
+      "paired_feasible_mass": {
+        "geometry": {
+          "trials": 3,
+          "matched": 2,
+          "differences": [
+            {
+              "series": 0,
+              "baseline_minus_learned_mass": 0.0
+            },
+            {
+              "series": 1,
+              "baseline_minus_learned_mass": 0.0
+            }
+          ]
+        },
+        "amr10": {
+          "trials": 3,
+          "matched": 1,
+          "differences": [
+            {
+              "series": 0,
+              "baseline_minus_learned_mass": 0.005403918503209315
+            }
+          ]
+        }
+      }
+    }
+  },
+  "matched_accuracy": {
+    "0_geometry": {
+      "700000": {
+        "status": "budget_ceiling",
+        "warm_seconds": 48.20008750000852,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 6.775327399998787,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.24178286797518445,
+                "energy": 0.012905434999051058,
+                "tip": 0.14791140191786484
+              },
+              {
+                "peak": 0.2352170408164399,
+                "energy": 0.005998396149350604,
+                "tip": 0.14892748225880262
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.23073030032992858,
+                "energy": 0.012371952648461693,
+                "tip": 0.14712726262882203
+              },
+              {
+                "peak": 0.2395933710104251,
+                "energy": 0.00559703066885231,
+                "tip": 0.14816964229949348
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 23.948415799997747,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.2299597973158075,
+                "energy": 0.00459647122763529,
+                "tip": 0.10412214275269066
+              },
+              {
+                "peak": 0.1623368807127269,
+                "energy": 0.0015720644720900179,
+                "tip": 0.10658496116128909
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.21873488420021325,
+                "energy": 0.0040584982378701895,
+                "tip": 0.10329850564606682
+              },
+              {
+                "peak": 0.16713025425394468,
+                "energy": 0.00116891169393174,
+                "tip": 0.10578979285070034
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 48.20008750000852,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.17903685950902737,
+                "energy": 0.003230516561827046,
+                "tip": 0.07208527738278651
+              },
+              {
+                "peak": 0.138648307028444,
+                "energy": 0.0005754133784231508,
+                "tip": 0.07378581013522058
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.16706964027684412,
+                "energy": 0.002691805332047492,
+                "tip": 0.07123088482056066
+              },
+              {
+                "peak": 0.14357723408719525,
+                "energy": 0.0001718581649534645,
+                "tip": 0.07296165700796309
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          }
+        ]
+      },
+      "700001": {
+        "status": "budget_ceiling",
+        "warm_seconds": 52.36258850002196,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 8.451256500004092,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.21744937503466433,
+                "energy": 0.0031115980760122453,
+                "tip": 0.11141324231526267
+              },
+              {
+                "peak": 0.18550295311887055,
+                "energy": 0.004274581416953582,
+                "tip": 0.11276527988645844
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.21612601753932936,
+                "energy": 0.0025817406079081673,
+                "tip": 0.11041120301988933
+              },
+              {
+                "peak": 0.17849544902237047,
+                "energy": 0.004809556175677132,
+                "tip": 0.11172671152124052
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 27.533199600016815,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.13364050024203933,
+                "energy": 0.00026629927105414897,
+                "tip": 0.07848998007916017
+              },
+              {
+                "peak": 0.14282821923581968,
+                "energy": 0.005313486459540551,
+                "tip": 0.0794272096921937
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.13217541504360864,
+                "energy": 0.00026507050556690004,
+                "tip": 0.07745166506690329
+              },
+              {
+                "peak": 0.1354535641795369,
+                "energy": 0.005849014640589845,
+                "tip": 0.07835098793262447
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 52.36258850002196,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.13996114267792303,
+                "energy": 0.0007308722676268031,
+                "tip": 0.055339991301592645
+              },
+              {
+                "peak": 0.10451534682624164,
+                "energy": 0.0036153456636769388,
+                "tip": 0.05558213007162988
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.13850674620591608,
+                "energy": 0.0001997494168112235,
+                "tip": 0.05427534018905229
+              },
+              {
+                "peak": 0.09681106797158312,
+                "energy": 0.00414996924903166,
+                "tip": 0.05447793695210924
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          }
+        ]
+      }
+    },
+    "0_amr10": {
+      "700000": {
+        "status": "budget_ceiling",
+        "warm_seconds": 337.41033349999634,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 48.94961460000195,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.2750444301687329,
+                "energy": 0.005928269585520285,
+                "tip": 0.06561649382215928
+              },
+              {
+                "peak": 0.22394408078883699,
+                "energy": 0.011166140514930367,
+                "tip": 0.06549768376253103
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.26447671791727356,
+                "energy": 0.006471930747085297,
+                "tip": 0.06475608352698482
+              },
+              {
+                "peak": 0.22838491842869557,
+                "energy": 0.011574436821776501,
+                "tip": 0.06466777381024291
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 161.61459959999775,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.20730944968223008,
+                "energy": 0.004800817622068632,
+                "tip": 0.0424228114664995
+              },
+              {
+                "peak": 0.1724703425063001,
+                "energy": 0.009097611328587885,
+                "tip": 0.04387667744087177
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.19575436135846025,
+                "energy": 0.005343869444118354,
+                "tip": 0.041540330381076275
+              },
+              {
+                "peak": 0.17720572917126198,
+                "energy": 0.009505072389084823,
+                "tip": 0.04302816997862322
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 337.41033349999634,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.1615624102813964,
+                "energy": 0.003498016620786082,
+                "tip": 0.027778980604173976
+              },
+              {
+                "peak": 0.15485775272860258,
+                "energy": 0.006657623582976058,
+                "tip": 0.028128402653094964
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.14934046516134492,
+                "energy": 0.004040364334673141,
+                "tip": 0.02688282009334416
+              },
+              {
+                "peak": 0.1596939242077564,
+                "energy": 0.00706409940677899,
+                "tip": 0.027266437277187812
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          }
+        ]
+      },
+      "700001": {
+        "status": "budget_ceiling",
+        "warm_seconds": 359.45882680000796,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 53.41131160000805,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.17647933882960898,
+                "energy": 0.007831996696955335,
+                "tip": 0.06661711465778303
+              },
+              {
+                "peak": 0.17178589962465063,
+                "energy": 0.01899717152895186,
+                "tip": 0.06817558533958892
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.17508669763202345,
+                "energy": 0.008367670809537486,
+                "tip": 0.06556603415174891
+              },
+              {
+                "peak": 0.1646603812162255,
+                "energy": 0.019539988977552047,
+                "tip": 0.06708940991403166
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 174.63680210000894,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.12837735326923083,
+                "energy": 0.005986877557360382,
+                "tip": 0.04376644314711177
+              },
+              {
+                "peak": 0.1407917178432957,
+                "energy": 0.011424182723857923,
+                "tip": 0.04311465376089767
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.12690336765621568,
+                "energy": 0.006521570968237356,
+                "tip": 0.04268988512424358
+              },
+              {
+                "peak": 0.13339954180040492,
+                "energy": 0.011962966058746805,
+                "tip": 0.041998576300053665
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 359.45882680000796,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.0898506184197776,
+                "energy": 0.004619001132136313,
+                "tip": 0.02786981426786371
+              },
+              {
+                "peak": 0.12141162630211477,
+                "energy": 0.008070556168978893,
+                "tip": 0.028073450533366153
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.0883114809281399,
+                "energy": 0.00515296750121208,
+                "tip": 0.026775638713810303
+              },
+              {
+                "peak": 0.11385271414718356,
+                "energy": 0.008607553034718496,
+                "tip": 0.026940079086169497
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          }
+        ]
+      }
+    },
+    "0_learned": {
+      "700000": {
+        "status": "reached",
+        "budget": 20000,
+        "warm_seconds": 47.836513500020374,
+        "with_setup_seconds": 56.79358310002135,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 8.244742000009865,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.09239921304672982,
+                "energy": 0.007842348178288772,
+                "tip": 0.06851647517282806
+              },
+              {
+                "peak": 0.12005692787888544,
+                "energy": 0.014573726529948816,
+                "tip": 0.06939390342548316
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.07916907267005446,
+                "energy": 0.008387043817382978,
+                "tip": 0.06765891501383228
+              },
+              {
+                "peak": 0.12509224069446234,
+                "energy": 0.014983398777631551,
+                "tip": 0.06856800831136468
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 23.79323020001175,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.09939006797926575,
+                "energy": 0.006847169290270294,
+                "tip": 0.044317310529687744
+              },
+              {
+                "peak": 0.10003772421389379,
+                "energy": 0.011541779697783472,
+                "tip": 0.04338440419429831
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.08626183363158468,
+                "energy": 0.0073913270777834494,
+                "tip": 0.04343699905406221
+              },
+              {
+                "peak": 0.10518759325016913,
+                "energy": 0.01195022768305809,
+                "tip": 0.042536349178141565
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 47.836513500020374,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.01688390000963802,
+                "energy": 0.004866890087534825,
+                "tip": 0.028180263639063997
+              },
+              {
+                "peak": 0.07306218210337467,
+                "energy": 0.008409596075248382,
+                "tip": 0.02826825189215259
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.0025529692784026503,
+                "energy": 0.005409977618923367,
+                "tip": 0.027284535980605516
+              },
+              {
+                "peak": 0.07836641373104891,
+                "energy": 0.008816779323746138,
+                "tip": 0.027407201180750105
+              }
+            ],
+            "coarse_target_reached": true,
+            "fine_target_reached": true
+          }
+        ]
+      },
+      "700001": {
+        "status": "reached",
+        "budget": 10000,
+        "warm_seconds": 23.589108700005454,
+        "with_setup_seconds": 32.54617830000643,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 7.853105700007291,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.08764247316102858,
+                "energy": 0.009784193650911543,
+                "tip": 0.06929522485046555
+              },
+              {
+                "peak": 0.11423817635502576,
+                "energy": 0.01997804103566536,
+                "tip": 0.07028570996918836
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.08609960151407148,
+                "energy": 0.01032090537826913,
+                "tip": 0.06824762081018274
+              },
+              {
+                "peak": 0.10661754761059594,
+                "energy": 0.020521380991194826,
+                "tip": 0.06920209741628053
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 23.589108700005454,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.06272112646811301,
+                "energy": 0.007756061045448348,
+                "tip": 0.04634378186263532
+              },
+              {
+                "peak": 0.08675744336201785,
+                "energy": 0.014439320366627761,
+                "tip": 0.04677706409109764
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.061136110773361674,
+                "energy": 0.008291694797372129,
+                "tip": 0.04527016088718597
+              },
+              {
+                "peak": 0.07890038484812378,
+                "energy": 0.014979709858401247,
+                "tip": 0.045666035223418514
+              }
+            ],
+            "coarse_target_reached": true,
+            "fine_target_reached": true
+          }
+        ]
+      }
+    },
+    "1_geometry": {
+      "701000": {
+        "status": "budget_ceiling",
+        "warm_seconds": 45.131364400003804,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 5.614985000007437,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.25969882533629907,
+                "energy": 0.008578994036315901,
+                "tip": 0.13348071551152904
+              },
+              {
+                "peak": 0.21727302487742517,
+                "energy": 0.0036717971572294283,
+                "tip": 0.13670819199543868
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.25355737862217087,
+                "energy": 0.008305835627915314,
+                "tip": 0.13301666439903942
+              },
+              {
+                "peak": 0.2098117441308721,
+                "energy": 0.0031901485273898578,
+                "tip": 0.13588120216870725
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 21.48628870000539,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.18953747905632712,
+                "energy": 0.003079945960431041,
+                "tip": 0.09218118106574062
+              },
+              {
+                "peak": 0.17321234420125708,
+                "energy": 0.001970983544522076,
+                "tip": 0.0928706934391512
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.1828139825166455,
+                "energy": 0.0028052724426964604,
+                "tip": 0.09169419344830802
+              },
+              {
+                "peak": 0.16533105862689335,
+                "energy": 0.0024553600280805554,
+                "tip": 0.09200235260165672
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 45.131364400003804,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.17721116168776796,
+                "energy": 0.0021664826864857822,
+                "tip": 0.061563140184999
+              },
+              {
+                "peak": 0.13040327704199617,
+                "energy": 0.0005981377430146484,
+                "tip": 0.06259423432738599
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.17038540754821863,
+                "energy": 0.0018915574894217135,
+                "tip": 0.06105992935193797
+              },
+              {
+                "peak": 0.12211391754310297,
+                "energy": 0.0010818505604264228,
+                "tip": 0.06169682321959817
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          }
+        ]
+      },
+      "701001": {
+        "status": "budget_ceiling",
+        "warm_seconds": 47.60709819999465,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 6.801060099998722,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.20381656152128824,
+                "energy": 0.006440382083378382,
+                "tip": 0.1200298921452178
+              },
+              {
+                "peak": 0.19861628653312835,
+                "energy": 0.002976988690956972,
+                "tip": 0.12178633085213562
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.20102040077690553,
+                "energy": 0.005850290119629231,
+                "tip": 0.11908594459430182
+              },
+              {
+                "peak": 0.19983433906470227,
+                "energy": 0.0035382599761766276,
+                "tip": 0.12083789048992732
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 23.977183399998466,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.17109529698477455,
+                "energy": 0.002327170057958905,
+                "tip": 0.0874601747351887
+              },
+              {
+                "peak": 0.14009386735643503,
+                "energy": 0.003224345551644525,
+                "tip": 0.08971183451676797
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.168184220617959,
+                "energy": 0.0017346351875963117,
+                "tip": 0.08648300874946152
+              },
+              {
+                "peak": 0.1414008702617614,
+                "energy": 0.0037857552590858656,
+                "tip": 0.0887291454587112
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 47.60709819999465,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.11942295957979099,
+                "energy": 0.002530340103502282,
+                "tip": 0.06056514935584499
+              },
+              {
+                "peak": 0.10445599508296177,
+                "energy": 0.002551895816383709,
+                "tip": 0.06102991808555668
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.11633041226741236,
+                "energy": 0.0019379258992869852,
+                "tip": 0.05955740117513339
+              },
+              {
+                "peak": 0.10581716529891994,
+                "energy": 0.0031129292173579515,
+                "tip": 0.060016152928975254
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          }
+        ]
+      }
+    },
+    "1_amr10": {
+      "701000": {
+        "status": "budget_ceiling",
+        "warm_seconds": 328.65888829997857,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 50.27401789999567,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.256133613900129,
+                "energy": 0.0064339512277806765,
+                "tip": 0.06627130493847151
+              },
+              {
+                "peak": 0.23128541577669415,
+                "energy": 0.01330865121454794,
+                "tip": 0.06750018309941505
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.24996259063417403,
+                "energy": 0.0067112460345519764,
+                "tip": 0.06577111530376048
+              },
+              {
+                "peak": 0.22395770699808493,
+                "energy": 0.013798508594946801,
+                "tip": 0.06661010698862076
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 161.85838779999176,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.17705467286624665,
+                "energy": 0.005667816501205625,
+                "tip": 0.042522073023669234
+              },
+              {
+                "peak": 0.22325960389975485,
+                "energy": 0.00972137295716613,
+                "tip": 0.04330762518537082
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.17022762051484563,
+                "energy": 0.005944900220919758,
+                "tip": 0.04200883341001924
+              },
+              {
+                "peak": 0.21585538972713714,
+                "energy": 0.010209496162367993,
+                "tip": 0.04239501797618257
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 328.65888829997857,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.14756957565692863,
+                "energy": 0.003552644496595425,
+                "tip": 0.028644815828377464
+              },
+              {
+                "peak": 0.14282885399248313,
+                "energy": 0.007267179374732313,
+                "tip": 0.027825783990862985
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.1404979185965668,
+                "energy": 0.003829145439653736,
+                "tip": 0.02812341940032385
+              },
+              {
+                "peak": 0.13465794028760514,
+                "energy": 0.007754116164681468,
+                "tip": 0.02689901954471426
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          }
+        ]
+      },
+      "701001": {
+        "status": "budget_ceiling",
+        "warm_seconds": 339.8010840999923,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 51.40213159999985,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.174261203663995,
+                "energy": 0.005271046932580958,
+                "tip": 0.06475407528808617
+              },
+              {
+                "peak": 0.16978370686131194,
+                "energy": 0.015668713302831483,
+                "tip": 0.06614813072628951
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.17136124582030976,
+                "energy": 0.005868094513307387,
+                "tip": 0.06374988299397441
+              },
+              {
+                "peak": 0.1710455830894133,
+                "energy": 0.01623708694499948,
+                "tip": 0.06514201878592969
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 168.30684699999983,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.1401703107804746,
+                "energy": 0.004511090645967997,
+                "tip": 0.044674642983029644
+              },
+              {
+                "peak": 0.14371978650293527,
+                "energy": 0.01131672524062477,
+                "tip": 0.04308360968794015
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.13715062724065596,
+                "energy": 0.005107686875724271,
+                "tip": 0.04364905139493504
+              },
+              {
+                "peak": 0.14502127824061317,
+                "energy": 0.011882663487005507,
+                "tip": 0.04205282865569694
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 339.8010840999923,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.10739995031609917,
+                "energy": 0.0038278431691374237,
+                "tip": 0.028434989816191806
+              },
+              {
+                "peak": 0.097441053993508,
+                "energy": 0.008150159292735992,
+                "tip": 0.027787363507233924
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.10426517873113739,
+                "energy": 0.004424033606590827,
+                "tip": 0.02739210121616805
+              },
+              {
+                "peak": 0.09881288647600495,
+                "energy": 0.008714325511882448,
+                "tip": 0.026740450548457258
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          }
+        ]
+      }
+    },
+    "1_learned": {
+      "701000": {
+        "status": "reached",
+        "budget": 10000,
+        "warm_seconds": 24.257786700007273,
+        "with_setup_seconds": 26.960290300005,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 7.797291900002165,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.11543295814490229,
+                "energy": 0.009221683503733313,
+                "tip": 0.07028353782511741
+              },
+              {
+                "peak": 0.11679178721137273,
+                "energy": 0.01669408980378928,
+                "tip": 0.07102715433113276
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.1080946996920571,
+                "energy": 0.009499746392385822,
+                "tip": 0.06978579044660344
+              },
+              {
+                "peak": 0.10837267730111899,
+                "energy": 0.01718558378531343,
+                "tip": 0.07014097592015474
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 24.257786700007273,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.02361992161545501,
+                "energy": 0.007010609194878059,
+                "tip": 0.04403133126420953
+              },
+              {
+                "peak": 0.0886207514045454,
+                "energy": 0.012391535059435244,
+                "tip": 0.043266099542636015
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.01551999360053724,
+                "energy": 0.007288062883669788,
+                "tip": 0.043518195854673314
+              },
+              {
+                "peak": 0.07993310340405524,
+                "energy": 0.01288094908418258,
+                "tip": 0.042354432949094994
+              }
+            ],
+            "coarse_target_reached": true,
+            "fine_target_reached": true
+          }
+        ]
+      },
+      "701001": {
+        "status": "reached",
+        "budget": 10000,
+        "warm_seconds": 24.02760239999043,
+        "with_setup_seconds": 26.730105999988155,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 7.771996099996613,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.09361044815883413,
+                "energy": 0.008228353747103512,
+                "tip": 0.07084597400113474
+              },
+              {
+                "peak": 0.10248283852491458,
+                "energy": 0.01888672650165346,
+                "tip": 0.07204354467135173
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.09042724845699224,
+                "energy": 0.008827157722669288,
+                "tip": 0.06984839838559186
+              },
+              {
+                "peak": 0.10384700781397627,
+                "energy": 0.019456900961212442,
+                "tip": 0.07104393332716942
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 24.02760239999043,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.051287641704021225,
+                "energy": 0.007053476164976535,
+                "tip": 0.04638603511377786
+              },
+              {
+                "peak": 0.09277232746611841,
+                "energy": 0.0129167843194129,
+                "tip": 0.04532516976014677
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.04795580619253825,
+                "energy": 0.007651582360754361,
+                "tip": 0.045362301182532754
+              },
+              {
+                "peak": 0.09415125611749231,
+                "energy": 0.013483617967408712,
+                "tip": 0.04429681785595711
+              }
+            ],
+            "coarse_target_reached": true,
+            "fine_target_reached": true
+          }
+        ]
+      }
+    },
+    "2_geometry": {
+      "702000": {
+        "status": "budget_ceiling",
+        "warm_seconds": 46.38293919998978,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 6.57621339999605,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.1926726061851326,
+                "energy": 0.0048925187812921545,
+                "tip": 0.1099720785350099
+              },
+              {
+                "peak": 0.17734127225235996,
+                "energy": 0.002069208062602801,
+                "tip": 0.11244695009099381
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.1829561111085347,
+                "energy": 0.004370883282569182,
+                "tip": 0.10911394356288258
+              },
+              {
+                "peak": 0.1778872963339556,
+                "energy": 0.0025711793677705153,
+                "tip": 0.11157338205751809
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 22.880908099992666,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.14567604974413895,
+                "energy": 0.004846309406240645,
+                "tip": 0.09108457726919522
+              },
+              {
+                "peak": 0.10274366266196444,
+                "energy": 0.0006862040780574175,
+                "tip": 0.09361743666845627
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.13539393307117964,
+                "energy": 0.004324649684555926,
+                "tip": 0.09020860376267045
+              },
+              {
+                "peak": 0.10333919948789971,
+                "energy": 0.00018561305462827526,
+                "tip": 0.09272428340647973
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 46.38293919998978,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.11279135611170477,
+                "energy": 0.001593295288122687,
+                "tip": 0.05862355713998379
+              },
+              {
+                "peak": 0.07117393951183704,
+                "energy": 0.003184563834780496,
+                "tip": 0.05882775514104079
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.10211345952811324,
+                "energy": 0.00106993033592373,
+                "tip": 0.05771735960540709
+              },
+              {
+                "peak": 0.0717904301409813,
+                "energy": 0.003687093860431867,
+                "tip": 0.057903445152762245
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          }
+        ]
+      },
+      "702001": {
+        "status": "budget_ceiling",
+        "warm_seconds": 47.397604199984926,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 7.404230399988592,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.2213050551790674,
+                "energy": 0.010858188391983825,
+                "tip": 0.14258491685238475
+              },
+              {
+                "peak": 0.24470949435960254,
+                "energy": 0.0033844542961088964,
+                "tip": 0.1431797417563499
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.21550283868294795,
+                "energy": 0.010362408179215188,
+                "tip": 0.14181123984695904
+              },
+              {
+                "peak": 0.2539097561956227,
+                "energy": 0.0028940431268612565,
+                "tip": 0.14238106301937398
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 24.492761599991354,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.19844896608909446,
+                "energy": 0.002673492008340217,
+                "tip": 0.10457423726784411
+              },
+              {
+                "peak": 0.1601755487799157,
+                "energy": 0.0009256204524883405,
+                "tip": 0.10692126141352364
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.19247644416331133,
+                "energy": 0.002173609440917379,
+                "tip": 0.10376892086519882
+              },
+              {
+                "peak": 0.17040552623867566,
+                "energy": 0.0014181525085774638,
+                "tip": 0.10609070990859874
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 47.397604199984926,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.14141895138217575,
+                "energy": 0.003325504282617908,
+                "tip": 0.0719971934332085
+              },
+              {
+                "peak": 0.14337719519848124,
+                "energy": 0.000492215740016233,
+                "tip": 0.0729350664483649
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.13502148706488593,
+                "energy": 0.0028259485184707334,
+                "tip": 0.07116007373936876
+              },
+              {
+                "peak": 0.15381179491875407,
+                "energy": 0.0009845345277967876,
+                "tip": 0.07207136267750709
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          }
+        ]
+      }
+    },
+    "2_amr10": {
+      "702000": {
+        "status": "budget_ceiling",
+        "warm_seconds": 350.39211140001134,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 50.23929230000067,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.18022786019623094,
+                "energy": 0.006641764678995576,
+                "tip": 0.06677573052000342
+              },
+              {
+                "peak": 0.17272073573463342,
+                "energy": 0.01624925355672291,
+                "tip": 0.06709230301176916
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.17036158782474997,
+                "energy": 0.007169446450929096,
+                "tip": 0.06587616509024896
+              },
+              {
+                "peak": 0.173269826609449,
+                "energy": 0.016758328139674816,
+                "tip": 0.0661765405942514
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 170.92672510001285,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.15576989295291443,
+                "energy": 0.005387791114353391,
+                "tip": 0.0416812701607308
+              },
+              {
+                "peak": 0.1231900143967013,
+                "energy": 0.012061771723313575,
+                "tip": 0.043637031191552905
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.14560925955748705,
+                "energy": 0.005914815553146324,
+                "tip": 0.04075683257378622
+              },
+              {
+                "peak": 0.12377198034561154,
+                "energy": 0.012568748651029527,
+                "tip": 0.04269836345509425
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 350.39211140001134,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.11134360114178476,
+                "energy": 0.00461117723490867,
+                "tip": 0.02785524059222788
+              },
+              {
+                "peak": 0.10326698630670994,
+                "energy": 0.008318655009672105,
+                "tip": 0.02790917518144024
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.10064828027141048,
+                "energy": 0.005137794572583454,
+                "tip": 0.02691762856185453
+              },
+              {
+                "peak": 0.10386217578653101,
+                "energy": 0.008823756880089517,
+                "tip": 0.026954962263118387
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          }
+        ]
+      },
+      "702001": {
+        "status": "budget_ceiling",
+        "warm_seconds": 358.0578444999992,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 53.01670629999717,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.2254364671727398,
+                "energy": 0.005387946727889004,
+                "tip": 0.06733499567748998
+              },
+              {
+                "peak": 0.2508139209982183,
+                "energy": 0.01228773223107571,
+                "tip": 0.06825623058275129
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.21966503467872722,
+                "energy": 0.005891869870449762,
+                "tip": 0.06649363245319957
+              },
+              {
+                "peak": 0.2599398242622525,
+                "energy": 0.012785855316269856,
+                "tip": 0.06738865746957355
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 171.84562049999658,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.19021808572556798,
+                "energy": 0.004720086059391448,
+                "tip": 0.04219525516040991
+              },
+              {
+                "peak": 0.17856066099400525,
+                "energy": 0.009177658417104384,
+                "tip": 0.0426646765300812
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.18418423381409477,
+                "energy": 0.005223674455103522,
+                "tip": 0.04133054859557681
+              },
+              {
+                "peak": 0.1885666877410973,
+                "energy": 0.009674251107812948,
+                "tip": 0.04177380553128648
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 20000,
+            "elapsed_seconds": 358.0578444999992,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.1271243920598597,
+                "energy": 0.003646926317866672,
+                "tip": 0.02802693424044537
+              },
+              {
+                "peak": 0.15702880795297836,
+                "energy": 0.006743549397701054,
+                "tip": 0.028343710961985572
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.12062041603544205,
+                "energy": 0.004149976821682166,
+                "tip": 0.02714931122710179
+              },
+              {
+                "peak": 0.16729711614583564,
+                "energy": 0.007238944320367979,
+                "tip": 0.02743968317336725
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          }
+        ]
+      }
+    },
+    "2_learned": {
+      "702000": {
+        "status": "reached",
+        "budget": 5000,
+        "warm_seconds": 7.527775100010331,
+        "with_setup_seconds": 10.210246800008463,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 7.527775100010331,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.05536662315728835,
+                "energy": 0.010513501648826917,
+                "tip": 0.07200065254080361
+              },
+              {
+                "peak": 0.09638330048637433,
+                "energy": 0.01930222635249601,
+                "tip": 0.06940246999907429
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.04399759787014812,
+                "energy": 0.011043212985891282,
+                "tip": 0.07110731883647536
+              },
+              {
+                "peak": 0.09698305888171432,
+                "energy": 0.01981283027566394,
+                "tip": 0.06848934073515815
+              }
+            ],
+            "coarse_target_reached": true,
+            "fine_target_reached": true
+          }
+        ]
+      },
+      "702001": {
+        "status": "reached",
+        "budget": 10000,
+        "warm_seconds": 21.607566799997585,
+        "with_setup_seconds": 24.290038499995717,
+        "levels": [
+          {
+            "budget": 5000,
+            "elapsed_seconds": 6.844738399988273,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.13143931173912748,
+                "energy": 0.007316394027947926,
+                "tip": 0.07080923839961903
+              },
+              {
+                "peak": 0.11443830066685079,
+                "energy": 0.014666715188776935,
+                "tip": 0.06899835126995482
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.12496748707039662,
+                "energy": 0.007821283751843655,
+                "tip": 0.0699705756464848
+              },
+              {
+                "peak": 0.1252254076739857,
+                "energy": 0.015166008915768803,
+                "tip": 0.06813173938922913
+              }
+            ],
+            "coarse_target_reached": false,
+            "fine_target_reached": false
+          },
+          {
+            "budget": 10000,
+            "elapsed_seconds": 21.607566799997585,
+            "valid": true,
+            "fine_errors": [
+              {
+                "peak": 0.08142823293667911,
+                "energy": 0.006882093175575976,
+                "tip": 0.046720042144300894
+              },
+              {
+                "peak": 0.06949255537236865,
+                "energy": 0.010431072958181131,
+                "tip": 0.04337179590380549
+              }
+            ],
+            "coarse_errors": [
+              {
+                "peak": 0.07458376541422718,
+                "energy": 0.007386765218077018,
+                "tip": 0.04585984612470136
+              },
+              {
+                "peak": 0.0808271505605892,
+                "energy": 0.010928282424830016,
+                "tip": 0.0424814406436538
+              }
+            ],
+            "coarse_target_reached": true,
+            "fine_target_reached": true
+          }
+        ]
+      }
+    }
+  },
+  "preparation": {
+    "selected": "transfer_s2",
+    "measured_task_seconds": {
+      "source_reference_seconds": 10218.121426700018,
+      "source_amr_seconds": 1089.1378937000773,
+      "candidate_seconds": 615.6749934999971,
+      "adaptive_attempts": 108.45489070002805,
+      "held_out_training_and_prediction": 7.270279999997001,
+      "development_training_and_prediction": 16.04711760005739,
+      "development_reference_amr": 1909.751688200151,
+      "development_candidate_solves": 136.8409797000204
+    },
+    "serial_sum_seconds": 14101.299270100346,
+    "scope": "Actual recorded solver, prediction and training task durations for both development rounds; sum across workers. Excludes historical method research, held-out study, AMBER, idle time and uninstrumented setup."
+  },
+  "recovery": {
+    "geometry": {
+      "n_requested": 6,
+      "n_matched": 0,
+      "paired_warm_savings_seconds": [],
+      "mean_saving": null,
+      "payback": null
+    },
+    "amr10": {
+      "n_requested": 6,
+      "n_matched": 0,
+      "paired_warm_savings_seconds": [],
+      "mean_saving": null,
+      "payback": null
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "config": {
+    "problem": {
+      "layout": {
+        "holes": [
+          {
+            "cx": 0.7984994777057834,
+            "cy": 0.5368603293164536,
+            "r": 0.10452708611048167
+          },
+          {
+            "cx": 1.433591915821402,
+            "cy": 0.4311851590009426,
+            "r": 0.1018867618926948
+          }
+        ],
+        "notches": [],
+        "load_angle": 0.18198166586995143,
+        "seed": 900103,
+        "family": "holes"
+      },
+      "tilt": -0.3533014636115085,
+      "seed": 900103
+    },
+    "direction": 0,
+    "seed": 900103,
+    "budget": 5000,
+    "amplitude": 0.012,
+    "physics": "c23ad28f227aca4d9a93fcfa7aafca370dffc77bd9455336e9854cb530388bfe",
+    "protocol": "2aed5c5c048dd78a05312efd6bd036c2f266ac3b728839238709300dae32ef6c"
+  },
+  "complete": true,
+  "valid": true,
+  "reference_hash": "f46babc0257caf56f94f53b682005323002f24bf61d16ed00b721bdcf0099d69",
+  "reference_levels": [
+    8000,
+    20000
+  ],
+  "reference_change": {
+    "peak": 0.013302320060375461,
+    "energy": 0.00046319187621091107,
+    "location": 0.01335992198562247,
+    "passed": true
+  },
+  "baseline": {
+    "amr0": {
+      "elements": 4893,
+      "dofs": 4125,
+      "peak": 0.06610457499449808,
+      "peak_xyz": [
+        0.7963510418768326,
+        0.43235532487055667,
+        0.4
+      ],
+      "energy": 0.00021307038924540272,
+      "tip": [
+        -0.010565249618857828,
+        0.06395421460591712,
+        -0.34831213731567784
+      ],
+      "stats": {
+        "increments": 4,
+        "newton_steps": [
+          6,
+          5,
+          4,
+          4
+        ],
+        "cg_steps": 0,
+        "relative_residual": 9.907943436978264e-11,
+        "seconds": 1.8063817000074778
+      },
+      "mesh_and_solve_seconds": 2.2228498000040418,
+      "field_hash": "b94b7fd62addb890fb40f0fbdec2711fc20bd2e71f6d218b65dedea0d4c4c454",
+      "total_amr_seconds": 16.324719599986565
+    },
+    "amr3": {
+      "elements": 4879,
+      "dofs": 4179,
+      "peak": 0.06999183764280924,
+      "peak_xyz": [
+        0.7744573891644625,
+        0.6385849070217423,
+        0.4
+      ],
+      "energy": 0.00021367608233477685,
+      "tip": [
+        -0.010020762271794258,
+        0.06419288180059698,
+        -0.3463525593136796
+      ],
+      "stats": {
+        "increments": 4,
+        "newton_steps": [
+          6,
+          5,
+          4,
+          4
+        ],
+        "cg_steps": 0,
+        "relative_residual": 8.968376580501859e-11,
+        "seconds": 1.831102700001793
+      },
+      "mesh_and_solve_seconds": 2.2608879000035813,
+      "field_hash": "b57a89cda1f951063d11e133d4068eca81e513e86998dd82ee04ed0aeb0390d3",
+      "total_amr_seconds": 15.87545060001139
+    },
+    "amr10": {
+      "elements": 4950,
+      "dofs": 4245,
+      "peak": 0.07030342132125776,
+      "peak_xyz": [
+        0.7979210902795552,
+        0.4323348434350991,
+        0.4
+      ],
+      "energy": 0.0002138007330725611,
+      "tip": [
+        -0.009476044123557053,
+        0.06395206827660126,
+        -0.3438441138900274
+      ],
+      "stats": {
+        "increments": 4,
+        "newton_steps": [
+          6,
+          5,
+          4,
+          4
+        ],
+        "cg_steps": 0,
+        "relative_residual": 8.061578859408183e-11,
+        "seconds": 1.9413429999985965
+      },
+      "mesh_and_solve_seconds": 2.3909953000111273,
+      "field_hash": "2bb132bfe636a206ac50f46dda773004dc8b2fddfec25a435fbea032cd800ab3",
+      "total_amr_seconds": 16.5924120000127
+    }
+  }
+}

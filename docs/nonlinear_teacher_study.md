@@ -18,7 +18,26 @@
 
 参照は4条件すべてで収束した。探索教師が応力向けAMRを事前の必要幅以上に改善したのは、板Aの2方向（5.74 / 3.05ポイント）。板Bの2方向は1.20 / 0.69ポイントで未達だった。学習へ移す基準は3条件以上のため、今回の教師は不採用とした。全手法の採点、各参照の変動、失敗件数は [results.json](../runs/nonlinear_n2/results.json) に残した。
 
-## 再実行
+## 別個体での教師改良 N3
+
+N2の板を開発に使い、同じ分布から新たに選んだ板1103・1104の各2方向で同じ事前条件を試す。強い応力向けAMRが予測した最大位置を最も近い穴縁に投影し、その周囲だけを細かくする。同時に固定端側と板の外層にも要素を配る。高精度の参照解は候補の採点に使う。新旧各12候補の生成・FEM採点を同じ個体で行い、応力向けAMRの重み3/10のうち各条件で正確な方と比較する。旧候補には幾何ルール単独の場も含む。
+
+新教師は4条件すべてで合格した。最大応力の誤差の改善幅は15.72、11.48、9.13、12.39ポイント。旧教師は同じ条件で2件が合格した。4条件とも応力向けAMRより先端変位誤差が増え、増加は0.49～0.98ポイントで、事前の許容幅内だった。比較は開発の2個体に限る。[4条件の結果](../runs/nonlinear_n3/results.json)・[全48候補の改善と変位・エネルギーのトレードオフ](../runs/nonlinear_n3/teacher_comparison.png)
+
+以下はリポジトリのルートからの再現例。すべての条件について候補の応答・失敗・選択後の判定を保存する。参照を作り直さず保存済みの結果だけを照合するときは、最後の集計コマンドで `--out runs/nonlinear_n3` を指定する。
+
+```powershell
+uv run python scripts/nonlinear_study3d.py reference --out runs/repro_n3 --seeds 1103 1104
+foreach ($seed in 1103,1104) {
+    foreach ($direction in 0,1) {
+        uv run python scripts/bend_teacher3d.py score --out runs/repro_n3 --seed $seed --direction $direction
+    }
+}
+uv run python scripts/bend_teacher3d.py summary --out runs/repro_n3
+uv run python scripts/plot_bend_teacher3d.py --out runs/repro_n3
+```
+
+## N2の再実行
 
 保存済み4条件の再集計は `uv run python scripts/summarize_headroom3d.py` で行える。今回と同じ未達なら、終了コード2を返す。別のOSで計算を最初から再実行する場合は新しい出力先を使う。計算途中のチェックポイントは元の環境のソースと照合する。
 

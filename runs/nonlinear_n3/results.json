@@ -1,0 +1,254 @@
+{
+  "phase": "N3 development teacher comparison",
+  "n_cases": 4,
+  "n_shapes": 2,
+  "required_passes": 3,
+  "n_passed": 4,
+  "passed": true,
+  "cases": {
+    "1103_0": {
+      "reference": {
+        "peak": 0.009491841038558935,
+        "energy": 0.00047192761843661835,
+        "location": 0.007911105030349109,
+        "passed": true
+      },
+      "ref_levels": [
+        8000,
+        20000
+      ],
+      "legacy": {
+        "strong": "amr10",
+        "best": "distal",
+        "strong_errors": {
+          "peak": 0.21212592934467178,
+          "energy": 0.008344934354170608,
+          "tip": 0.06598129189834318
+        },
+        "teacher_errors": {
+          "peak": 0.17849338787456082,
+          "energy": 0.005236811859839152,
+          "tip": 0.07043662072828702
+        },
+        "gain": 0.033632541470110966,
+        "threshold": 0.02,
+        "coarse_gain": 0.03395483536993282,
+        "matched_elements": [
+          5053,
+          4970
+        ],
+        "n_scored": 12,
+        "failures": {},
+        "passed": true
+      },
+      "improved": {
+        "strong": "amr10",
+        "best": "arc0.8_local1.15_bend0.3",
+        "strong_errors": {
+          "peak": 0.21212592934467178,
+          "energy": 0.008344934354170608,
+          "tip": 0.06598129189834318
+        },
+        "teacher_errors": {
+          "peak": 0.05493271676944034,
+          "energy": 0.010857301410493791,
+          "tip": 0.07574735090938738
+        },
+        "gain": 0.15719321257523144,
+        "threshold": 0.02,
+        "coarse_gain": 0.1586995636058669,
+        "matched_elements": [
+          5053,
+          4797
+        ],
+        "n_scored": 12,
+        "failures": {},
+        "passed": true
+      },
+      "passed": true
+    },
+    "1103_1": {
+      "reference": {
+        "peak": 0.0009494205781163112,
+        "energy": 0.00045595368877904274,
+        "location": 0.004601214841525585,
+        "passed": true
+      },
+      "ref_levels": [
+        8000,
+        20000
+      ],
+      "legacy": {
+        "strong": "amr10",
+        "best": "distal_holes",
+        "strong_errors": {
+          "peak": 0.17796508158912183,
+          "energy": 0.014465542712965407,
+          "tip": 0.06857455520789715
+        },
+        "teacher_errors": {
+          "peak": 0.17812251148801228,
+          "energy": 0.014780193617285775,
+          "tip": 0.07538265605076229
+        },
+        "gain": -0.00015742989889044878,
+        "threshold": 0.02,
+        "coarse_gain": -0.00015757950811823296,
+        "matched_elements": [
+          4878,
+          4753
+        ],
+        "n_scored": 12,
+        "failures": {},
+        "passed": false
+      },
+      "improved": {
+        "strong": "amr10",
+        "best": "arc0.8_local1.15_bend0.65",
+        "strong_errors": {
+          "peak": 0.17796508158912183,
+          "energy": 0.014465542712965407,
+          "tip": 0.06857455520789715
+        },
+        "teacher_errors": {
+          "peak": 0.06319488288118724,
+          "energy": 0.017968203337108246,
+          "tip": 0.07535729542863255
+        },
+        "gain": 0.11477019870793459,
+        "threshold": 0.02,
+        "coarse_gain": 0.11487926744844901,
+        "matched_elements": [
+          4878,
+          4905
+        ],
+        "n_scored": 12,
+        "failures": {},
+        "passed": true
+      },
+      "passed": true
+    },
+    "1104_0": {
+      "reference": {
+        "peak": 0.006896460543877714,
+        "energy": 0.00047277346328145065,
+        "location": 0.008843904177471605,
+        "passed": true
+      },
+      "ref_levels": [
+        8000,
+        20000
+      ],
+      "legacy": {
+        "strong": "amr10",
+        "best": "distal_holes",
+        "strong_errors": {
+          "peak": 0.19379996280030642,
+          "energy": 0.006827511776940298,
+          "tip": 0.06867249262204007
+        },
+        "teacher_errors": {
+          "peak": 0.17110816164252074,
+          "energy": 0.007018006186461756,
+          "tip": 0.07280635719436439
+        },
+        "gain": 0.022691801157785685,
+        "threshold": 0.02,
+        "coarse_gain": 0.022849381012389647,
+        "matched_elements": [
+          4858,
+          4879
+        ],
+        "n_scored": 12,
+        "failures": {},
+        "passed": true
+      },
+      "improved": {
+        "strong": "amr10",
+        "best": "arc0.8_local0.45_bend0.3",
+        "strong_errors": {
+          "peak": 0.19379996280030642,
+          "energy": 0.006827511776940298,
+          "tip": 0.06867249262204007
+        },
+        "teacher_errors": {
+          "peak": 0.10250308642717187,
+          "energy": 0.008763048000084428,
+          "tip": 0.0736115543265178
+        },
+        "gain": 0.09129687637313455,
+        "threshold": 0.02,
+        "coarse_gain": 0.0919308740185677,
+        "matched_elements": [
+          4858,
+          5026
+        ],
+        "n_scored": 12,
+        "failures": {},
+        "passed": true
+      },
+      "passed": true
+    },
+    "1104_1": {
+      "reference": {
+        "peak": 0.000971332452301521,
+        "energy": 0.00028311453539953124,
+        "location": 0.00031354722490845174,
+        "passed": true
+      },
+      "ref_levels": [
+        20000,
+        50000
+      ],
+      "legacy": {
+        "strong": "amr10",
+        "best": "distal_holes",
+        "strong_errors": {
+          "peak": 0.19161951952728062,
+          "energy": 0.016579047481022124,
+          "tip": 0.06622372324658479
+        },
+        "teacher_errors": {
+          "peak": 0.17226211153202886,
+          "energy": 0.01764441253275928,
+          "tip": 0.07268032946074407
+        },
+        "gain": 0.019357407995251763,
+        "threshold": 0.02,
+        "coarse_gain": 0.01933862376240847,
+        "matched_elements": [
+          5005,
+          4817
+        ],
+        "n_scored": 12,
+        "failures": {},
+        "passed": false
+      },
+      "improved": {
+        "strong": "amr10",
+        "best": "arc0.8_local0.8_bend0.3",
+        "strong_errors": {
+          "peak": 0.19161951952728062,
+          "energy": 0.016579047481022124,
+          "tip": 0.06622372324658479
+        },
+        "teacher_errors": {
+          "peak": 0.06773565839378193,
+          "energy": 0.01909440200383994,
+          "tip": 0.07246360599748128
+        },
+        "gain": 0.1238838611334987,
+        "threshold": 0.02,
+        "coarse_gain": 0.12376364548822083,
+        "matched_elements": [
+          5005,
+          5033
+        ],
+        "n_scored": 12,
+        "failures": {},
+        "passed": true
+      },
+      "passed": true
+    }
+  }
+}

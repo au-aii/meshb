@@ -112,9 +112,23 @@ All nine timed runs completed. At 600 seconds the geometric rule evaluated 143, 
 
 Replaying the 27 time-stamped decisions showed that the geometric rule and the one-shot model selected the same plate at all three deadlines in all three sequences. At 600 seconds, the geometric rule estimated that all 430 completed designs met the stress cap. The one-shot model estimated that 411 of its 413 completed designs met it. In every sequence, both methods selected the lowest-mass design they had evaluated, so their recommended masses were identical. The estimates describe how the methods made the decision. Independent reference solves determine whether those recommendations satisfy the cap. [Decision traces and recommended design IDs](https://github.com/au-aii/meshb/tree/753ded9/runs/design_d1/timed)
 
+At 60, 180 and 600 seconds, respectively, the one-shot and geometric recommendations met the independent stress cap in 3/3, 3/3 and 2/3 sequences. For AMR the counts were 2/3 at each deadline. The deadlines revisit the same three candidate sequences. At 600 seconds the geometric rule and the one-shot model both met the cap in sequences 1 and 2. AMR met it in sequences 1 and 3. The table retains the masses of violated recommendations so that the failed decisions are visible.
+
+| Method at 600 seconds | Sequence 1 | Sequence 2 | Sequence 3 |
+| --- | --- | --- | --- |
+| Geometric rule | 0.749166, feasible | 0.748616, feasible | 0.748677, violated |
+| Stress-weighted AMR | 0.754570, feasible | 0.753035, violated | 0.754215, feasible |
+| One-shot model | 0.749166, feasible | 0.748616, feasible | 0.748677, violated |
+
+The one-shot and AMR recommendations were both feasible in only the first sequence, where the one-shot recommendation was 0.72% lighter. In the third sequence both the model and the geometric rule accepted a part whose peak stress under the first load was 0.15620 and 0.15602 at the two reference levels, above the 0.154 cap. Lower peak-stress error in the transfer test did not yield more feasible choices or a mass advantage over the geometric rule in this search.
+
 ### 6.2 Accuracy on six registered designs
 
 The one-shot method reached all three accuracy targets on both loads of every design within 20,000 elements per load. One design first passed at 5,000 elements, four at 10,000 and one at 20,000. Cumulative warm time to that first qualifying budget ranged from 7.5 to 47.8 seconds (median 23.8 seconds). Charging the series startup to each design gave 10.2–56.8 seconds. Neither geometric refinement nor stress-weighted AMR reached the joint target on any of the six designs within the primary budget. At 20,000 elements, peak-stress error in the worst load/reference combination ranged from 10.74% to 17.90% across the twelve baseline trials. Their displacement and energy errors met the respective thresholds at this budget. This primary comparison establishes a difference in target attainment. A matched time saving requires a successful baseline trial on the same plate. [Six-design timing measurements](https://github.com/au-aii/meshb/tree/74458ee/runs/design_d1/accuracy) · [Independent reference levels](https://github.com/au-aii/meshb/tree/74458ee/runs/design_d1/refs)
+
+![Left, independent stress-cap decisions at each deadline across all three series. Right, cumulative warm time for six designs through the 20,000-element primary ceiling. Circles mark first successful budgets. Crosses mark time spent without reaching the target.](https://raw.githubusercontent.com/au-aii/meshb/aa2f195/runs/design_d1/design_results.png)
+
+The original timing traces, both loads at every measured budget, and all 34 reference records are archived with the aggregate report. A separate reconstruction from these records reproduced all 27 recommendations and all 18 time-to-target outcomes. [Full design results and reference records](https://github.com/au-aii/meshb/tree/aa2f195/runs/design_d1) · [Decision and timing table](https://github.com/au-aii/meshb/blob/aa2f195/runs/design_d1/table.md)
 
 ### 6.3 Offline preparation cost
 

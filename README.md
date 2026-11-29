@@ -1,7 +1,6 @@
-# meshb：FEM評価器だけで学ぶメッシュサイズ予測（2D試作）
+# meshb — 形状と荷重から有限要素メッシュの細かさを予測する
 
-形状と荷重から「どこを細かく切るべきか」を予測するモデルB の最小パイプライン。
-教師ラベルも採点もFEMから作るので、人が切ったメッシュは一切使わない。
+穴のある板に力を加えたとき、どこを細かく分割すれば、穴の周りの応力と板全体のたわみを少ない要素で求められるかを調べています。教師となるメッシュの細かさは、複数の候補を有限要素法（FEM）で解いて選びます。3D非線形曲げの成果は以下の論文草稿に、2D試作の実行手順はこのページの後半にあります。
 
 研究計画：https://claude.ai/artifact/Vd3Yo4u11x93B8Z7nHJEfR
 
@@ -11,7 +10,7 @@
 
 ## 発表資料（Googleスライド）
 
-- [論文発表「荷重に応じたメッシュサイズの学習」](https://docs.google.com/presentation/d/1ygSsUnjyRzIgaWILwbxhK-IPVkD_4SLzuz-cxlRL1CU/edit?usp=drivesdk)（13枚）。入力・教師・損失関数・学習曲線と、未使用24形状での比較。
+- [論文発表「荷重に応じたメッシュサイズの学習」](https://docs.google.com/presentation/d/1ygSsUnjyRzIgaWILwbxhK-IPVkD_4SLzuz-cxlRL1CU/edit?usp=drivesdk)。入力・教師・損失関数・学習曲線、未使用24形状での応力精度、設計6形状で同じ精度に届くまでの実測時間。
 - [実験報告「3D非線形解析の教師設計」](https://docs.google.com/presentation/d/1TlRqJ74T-wgcc5Twh6JvEAdSs2VCp9rJbZTSnZXbS8c/edit?usp=drivesdk)（7枚）。教師を改良する前の4条件の結果と、応力とたわみの両立が課題になった経緯。
 - [研究概要「形状を見て、メッシュを一発で」](https://docs.google.com/presentation/d/1vjXgQVE6InAZNXHzAFQ6ie6gp-dCkzP6eEuIS433or4/edit?usp=drivesdk)（12枚）。研究の動機、2D試作の結果と限界。
 

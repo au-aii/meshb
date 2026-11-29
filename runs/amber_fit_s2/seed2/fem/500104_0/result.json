@@ -1,0 +1,54 @@
+{
+  "config": {
+    "case": "500104_0",
+    "seed": 2,
+    "physics": "c23ad28f227aca4d9a93fcfa7aafca370dffc77bd9455336e9854cb530388bfe",
+    "scorer": "81f21769e95be09658abc50ddb18a371f8e531d300549be4ec5dda801783a354",
+    "training": "476bb593b4278b74fdb4050d0c6921ba312dfc6199ff85b6ec4b834667f2b250",
+    "prediction": "0511b7896f889d2ce1b43d97c775ced29994044121cbd7643061f78d2700405f",
+    "query": "f3cdfb849341f0f9cd64ef5e1adb84b1f5037c5cd6f57539b00533d7ce701f43",
+    "case_data": "59d563c507d74e203c4da562dca4bb35b81dbba57d87aa5b0f1de5f9d90d7418"
+  },
+  "valid": true,
+  "inference_and_meshing_seconds": 0.5428952999936882,
+  "initial_mesh_and_export_seconds": 0.022937500005355105,
+  "solve": {
+    "elements": 5004,
+    "dofs": 4383,
+    "peak": 0.14160500712260798,
+    "peak_xyz": [
+      0.6406838395501455,
+      0.16203591991642705,
+      0.019745307286053643
+    ],
+    "energy": 0.0002900918809843199,
+    "tip": [
+      -0.02873450798578131,
+      0.06176068072036482,
+      0.43857312207751586
+    ],
+    "stats": {
+      "increments": 4,
+      "newton_steps": [
+        6,
+        5,
+        5,
+        4
+      ],
+      "cg_steps": 0,
+      "relative_residual": 6.828319098333016e-10,
+      "seconds": 1.959135299999616
+    },
+    "mesh_and_solve_seconds": 1.9707311000092886
+  },
+  "errors": {
+    "peak": 0.10939806551682063,
+    "energy": 0.015194787962338863,
+    "tip": 0.07410244719929089
+  },
+  "coarse_errors": {
+    "peak": 0.10299213515533667,
+    "energy": 0.015645400711667756,
+    "tip": 0.07336586258886113
+  }
+}

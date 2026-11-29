@@ -57,10 +57,18 @@ def summarize(root,amber):
                 values=[v["means"][name] for v in rows.values() if name in v.get("means",{})]
                 methods[name]=dict(n=len(values),errors={m:interval([e[m] for e in values]) for m in ("peak","tip","energy")} if values else {})
             valid=[v for v in rows.values() if v["valid"]]
+            deltas=[v["means"]["amber"]["peak"]-v["means"]["student_improved"]["peak"] for v in valid if "amber" in v["means"]]
+            external=other["paired_by_shape_and_load"][f"{band}_{d}"]
+            rebuilt=interval(deltas) if deltas else None
+            recorded=external["amber_minus_proposed_peak"]
+            if (external["n_paired"]!=len(deltas) or external["n_requested"]!=len(seeds)
+                    or (rebuilt is None)!=(recorded is None)
+                    or (rebuilt is not None and not np.allclose(rebuilt,recorded,rtol=0,atol=1e-12))):
+                raise ValueError("Published AMBER contrast does not match the paired case scores")
             groups[key]=dict(status="undecided" if group["valid"]!=group["n_shapes"] else ("pass" if group["passed"] else "fail"),
                 valid=group["valid"],requested=group["n_shapes"],methods=methods,paired=group["means_with_ci"],
                 seed_gains=group["seed_gain"],strong_choice_counts={i:sum(c["amr_choice"]==i for c in valid) for i in ("amr3","amr10")},
-                amber_contrast=other["paired_by_shape_and_load"][f"{band}_{d}"],cases=rows)
+                amber_contrast=dict(n_paired=len(deltas),n_requested=len(seeds),amber_minus_proposed_peak=rebuilt),cases=rows)
     return dict(passed=report["passed"],config=dict(freeze=digest(root/"freeze.json"),
                 results=digest(root/"results.json"),external=digest(amber/"results.json")),groups=groups)
 

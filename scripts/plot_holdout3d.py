@@ -80,6 +80,8 @@ def panel(root):
         image=ref_ax.tripcolor(x[:,0],x[:,1],tri,stress,shading="gouraud",cmap="viridis",norm=norm,rasterized=True)
         ref_ax.scatter(*peak[:2],s=75,marker="+",color="#ff5722",linewidth=1.8)
         ref_ax.set_title(f"Load {d+1}: tilt {np.degrees(prob.tilt):+.1f}°, ROI peak {qoi:.3f}",fontsize=11)
+        if not np.isclose(peak[2],z,atol=1e-8):
+            ref_ax.annotate(f"Projected peak at z={peak[2]:.3f}",xy=peak[:2],xytext=(8,8),textcoords="offset points",fontsize=8)
         mesh_ax.triplot(pm[:,0],pm[:,1],mesh,lw=.34,color="#23575a")
         mesh_ax.set_title(f"One-shot mesh, seed 0: {n:,} tetrahedra",fontsize=11)
         ref_ax.set_ylabel(f"Face at z = {z:.1f}")

@@ -1,0 +1,37 @@
+{
+  "config": {
+    "freeze": "b2f3e7e66bd2769c3148b30c9abbdbb50e3268d540b9b05b631d6923fad2518a",
+    "result": "6c5aaffa044c97d4f0fdb816d61e6409d3beb1602c86082f6530737ec56ea30c",
+    "physics": "c23ad28f227aca4d9a93fcfa7aafca370dffc77bd9455336e9854cb530388bfe",
+    "source": "0ee4ca4f02a88be324eca90b34a2e3563f7949a341606786d0310245c58897d8",
+    "series": 0,
+    "method": "learned",
+    "deadlines": [
+      60,
+      180,
+      600
+    ],
+    "cap": 0.154
+  },
+  "trace": "attempt000.jsonl",
+  "trace_hash": "9652e8600ede33c1d7ada5dac777dea66486cf3ee52ea4f0b690adb06d038dd3",
+  "setup_seconds": 2.6668949000013527,
+  "actual_seconds": 600.700874599992,
+  "choices": {
+    "60": {
+      "n_evaluated": 13,
+      "seed": 700003,
+      "mass": 0.7545701077097023
+    },
+    "180": {
+      "n_evaluated": 40,
+      "seed": 700037,
+      "mass": 0.7509750617097013
+    },
+    "600": {
+      "n_evaluated": 137,
+      "seed": 700116,
+      "mass": 0.749166189206493
+    }
+  }
+}

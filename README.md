@@ -7,8 +7,14 @@
 
 - 研究の概要（動機・嬉しさ・先行研究と位置づけ・これまでの結果）：[docs/research_overview.md](docs/research_overview.md)
 - 先行研究の調査：[docs/related_work.md](docs/related_work.md)
-- 概要スライド：[docs/slides/meshb_overview.pptx](docs/slides/meshb_overview.pptx)（生成は `docs/slides/build_deck.js`）
-  - Google Drive：https://drive.google.com/drive/folders/11PjpWEwev9IDLKNAG9vtPvXd8Qu_klT_
+
+## 発表資料（Googleスライド）
+
+- [論文発表「荷重に応じたメッシュサイズの学習」](https://docs.google.com/presentation/d/1ygSsUnjyRzIgaWILwbxhK-IPVkD_4SLzuz-cxlRL1CU/edit?usp=drivesdk)（13枚）。入力・教師・損失関数・学習曲線と、未使用24形状での比較。
+- [実験報告「3D非線形解析の教師設計」](https://docs.google.com/presentation/d/1TlRqJ74T-wgcc5Twh6JvEAdSs2VCp9rJbZTSnZXbS8c/edit?usp=drivesdk)（7枚）。教師を改良する前の4条件の結果と、応力とたわみの両立が課題になった経緯。
+- [研究概要「形状を見て、メッシュを一発で」](https://docs.google.com/presentation/d/1vjXgQVE6InAZNXHzAFQ6ie6gp-dCkzP6eEuIS433or4/edit?usp=drivesdk)（12枚）。研究の動機、2D試作の結果と限界。
+
+発表資料とグラフの元データは [Google Drive の meshb フォルダ](https://drive.google.com/drive/folders/11PjpWEwev9IDLKNAG9vtPvXd8Qu_klT_) に保存しています。
 
 ## 何をしているか
 

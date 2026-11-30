@@ -34,7 +34,7 @@ def score(points, tets, fixed, fixed_faces, model, load, public):
     p, t, clamp = elevate(points, tets, fixed, fixed_faces)
     weights = np.zeros((len(model.loaded), 3, 6))
     weights[:, :, :3] = np.eye(3) / len(model.loaded)
-    sol = solve_elastic(p, t, clamp, model.loaded, weights, model, load)
+    sol = solve_elastic(p, t, clamp, model.loaded, weights, model, load, method="pardiso")
     vm = sol.nodal_vm[:model.nsurface]
     disp = np.linalg.norm(sol.displacement[:model.nsurface], axis=1)
     i, j = int(vm.argmax()), int(public[0].argmax())
@@ -43,7 +43,12 @@ def score(points, tets, fixed, fixed_faces, model, load, public):
                stress_p95_MPa=float(np.percentile(vm, 95)),
                released_stress_MPa=float(public[0][j]), released_displacement_mm=float(public[1].max()),
                released_peak_distance_mm=float(np.linalg.norm(p[i]-p[j])),
-               residual=sol.metrics["free_residual_rel"])
+               residual=sol.metrics["free_residual_rel"], solver="PARDISO SPD",
+               force_balance_rel=sol.metrics["force_balance_rel"],
+               moment_balance_rel=sol.metrics["moment_balance_rel"])
+    if max(rec[k] for k in ("residual","force_balance_rel","moment_balance_rel")) > 1e-7:
+        raise ValueError("Independent high-order solve did not meet equilibrium tolerance.")
+    print(load, len(t), "quadratic elements solved", flush=True)
     return rec, sol.nodal_vm[t].max(axis=1)
 
 

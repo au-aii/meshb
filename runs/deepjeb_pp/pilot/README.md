@@ -36,6 +36,17 @@
 
 最大応力の位置は、水平ではAMR・転用とも公開節点と一致し、鉛直では両者とも17.89 mm離れた別の節点を指した。鉛直でAMRの値が0.43%差でも、位置まで一致するとは言えない。空間採点には同じ解析ファイルの公開表面点を使用した。学習部品を照合すると、表面の最大と部品全体の集計値には差があり、別配布のCSVと解析ファイル内の同名の集計値にも小さな差があった。[元ファイルの照合](../source_audit.json)
 
+## より細かく解いても採点基準は安定するか
+
+評価部品の形状、元の荷重節点・力、公開表面上の観測点を固定し、二次四面体で独立に解いた。さらに、応力の大きい部位を優先して要素数を102,926から128,659へ増やした。下表の変化率は細かい方を分母にした絶対値。事前の安定条件は最大応力差5%以内・最大変位差1%以内・位置差2 mm以内の同時達成。[事前条件](order_protocol.md)・[全数値と平衡残差](order_sensitivity.json)
+
+| 荷重 | 二次要素での表面ピーク（粗→細、MPa） | 応力差 | 位置の移動 | 最大変位差 | 判定 |
+|---|---:|---:|---:|---:|---|
+| 鉛直 | 7,528 → 6,848 | 9.93% | 19.95 mm | 2.74% | 未達 |
+| 水平 | 3,708 → 3,741 | 0.86% | 0 mm | 1.53% | 未達 |
+
+水平では二次要素の両水準が同じ場所を指したが、その場所は公開表面ピークから49.47 mm離れていた。今回の学習法は水平で公開値をよく再現したものの、工学的に危険な位置まで特定できたという証拠にはならない。元の荷重点に同じ節点力を保持する近似と、応力を節点に集める方法もこの結果に影響し得る。次の比較では親形状を分け、応力の値・位置・変位が細分化に対して安定した参照解を先に用意する。
+
 ## 再現と教師データ
 
 NumPy、SciPy、PyAMG、tetgen 0.8.4 を用い、リポジトリのルートで次を実行する。
@@ -44,7 +55,7 @@ NumPy、SciPy、PyAMG、tetgen 0.8.4 を用い、リポジトリのルートで�
 uv run python scripts/deepjeb_pp_source.py --out ../deepjeb-pp-data
 uv run python scripts/deepjeb_pp_source.py --out ../deepjeb-pp-data --verify-only
 uv run --with tetgen==0.8.4 python scripts/deepjeb_pp_pilot.py --data ../deepjeb-pp-data
-uv run python scripts/deepjeb_pp_sensitivity.py ../deepjeb-pp-data runs/deepjeb_pp/pilot
+uv run --with pypardiso==0.4.7 python scripts/deepjeb_pp_sensitivity.py ../deepjeb-pp-data runs/deepjeb_pp/pilot
 uv run python scripts/deepjeb_pp_figure.py ../deepjeb-pp-data runs/deepjeb_pp/pilot
 ```
 

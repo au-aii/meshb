@@ -382,6 +382,15 @@ def solve_elastic(points, tets, fixed_nodes, loaded_nodes, weights, deck, load="
             raise RuntimeError(f"Elasticity CG convergence failure {info}.")
     elif method == "direct":
         x = spsolve(a.tocsc(),b)
+    elif method == "pardiso":
+        from pypardiso import PyPardisoSolver
+        # The clamped stiffness is symmetric positive definite. PARDISO's SPD
+        # interface accepts its upper triangle; check residuals on the full K.
+        factor = PyPardisoSolver(mtype=2)
+        try:
+            x = factor.solve(sparse.triu(a, format="csr"), b)
+        finally:
+            factor.free_memory(everything=True)
     else:
         raise ValueError(f"Unknown solution method {method}.")
     u = np.zeros(3*len(points))

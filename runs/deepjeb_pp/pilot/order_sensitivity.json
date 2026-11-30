@@ -1,0 +1,97 @@
+{
+  "part": "039-069-diag_xz_mm_IS00",
+  "loads": {
+    "ver": {
+      "base": {
+        "cells": 102926,
+        "nodes": 182481,
+        "stress_MPa": 7528.105958660012,
+        "peak_node": 12075,
+        "peak_xyz_mm": [
+          -5.3209991455078125,
+          -62.029136657714844,
+          25.15952491760254
+        ],
+        "displacement_mm": 7.642113234139604,
+        "stress_p95_MPa": 1594.199723975631,
+        "released_stress_MPa": 2901.015380859375,
+        "released_displacement_mm": 2.9300343990325928,
+        "released_peak_distance_mm": 17.892210348438716,
+        "residual": 1.428652145616813e-09,
+        "solver": "PARDISO SPD",
+        "force_balance_rel": 7.660487842917276e-11,
+        "moment_balance_rel": 1.2137553551017347e-11
+      },
+      "refined": {
+        "cells": 128659,
+        "nodes": 225827,
+        "stress_MPa": 6848.211938210071,
+        "peak_node": 11003,
+        "peak_xyz_mm": [
+          -5.232819080352783,
+          -81.95883178710938,
+          26.03236198425293
+        ],
+        "displacement_mm": 7.857544612937212,
+        "stress_p95_MPa": 1627.287919377782,
+        "released_stress_MPa": 2901.015380859375,
+        "released_displacement_mm": 2.9300343990325928,
+        "released_peak_distance_mm": 2.1827814323663364,
+        "residual": 1.8490377722680606e-09,
+        "solver": "PARDISO SPD",
+        "force_balance_rel": 1.1475366127130236e-10,
+        "moment_balance_rel": 1.757271497630571e-11
+      },
+      "stress_shift_pct": 9.928051681000483,
+      "displacement_shift_pct": 2.7417137211401488,
+      "peak_shift_mm": 19.94899416560699,
+      "stable_at_two_levels": false
+    },
+    "hor": {
+      "base": {
+        "cells": 102926,
+        "nodes": 182481,
+        "stress_MPa": 3708.397474995585,
+        "peak_node": 15492,
+        "peak_xyz_mm": [
+          18.326383590698242,
+          -49.52777099609375,
+          25.508466720581055
+        ],
+        "displacement_mm": 3.6794630644822077,
+        "stress_p95_MPa": 987.287818700903,
+        "released_stress_MPa": 2037.786376953125,
+        "released_displacement_mm": 1.7711459398269653,
+        "released_peak_distance_mm": 49.474339282356304,
+        "residual": 5.126604623108808e-10,
+        "solver": "PARDISO SPD",
+        "force_balance_rel": 3.0061796794983267e-11,
+        "moment_balance_rel": 2.827494087925576e-12
+      },
+      "refined": {
+        "cells": 128659,
+        "nodes": 226232,
+        "stress_MPa": 3740.708895070019,
+        "peak_node": 15492,
+        "peak_xyz_mm": [
+          18.326383590698242,
+          -49.52777099609375,
+          25.508466720581055
+        ],
+        "displacement_mm": 3.7367360284548448,
+        "stress_p95_MPa": 1001.1366651113713,
+        "released_stress_MPa": 2037.786376953125,
+        "released_displacement_mm": 1.7711459398269653,
+        "released_peak_distance_mm": 49.474339282356304,
+        "residual": 5.47365884551231e-10,
+        "solver": "PARDISO SPD",
+        "force_balance_rel": 2.092280289185967e-11,
+        "moment_balance_rel": 2.9846187390396815e-12
+      },
+      "stress_shift_pct": 0.8637779891671915,
+      "displacement_shift_pct": 1.5327002907486564,
+      "peak_shift_mm": 0.0,
+      "stable_at_two_levels": false
+    }
+  }
+}

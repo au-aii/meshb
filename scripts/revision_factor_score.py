@@ -64,6 +64,12 @@ def mean(rows, key):
     return sum(r[key] for r in rows) / len(rows)
 
 
+def misses(values, threshold):
+    checks = dict(peak_margin=values["gain"] > threshold, coarse_peak=values["coarse_gain"] > 0,
+                  tip=values["tip_penalty"] <= .01, energy=values["energy_penalty"] <= .01)
+    return [name for name, passed in checks.items() if not passed]
+
+
 def case(out, s, d):
     from scripts.holdout3d import target_problem
     from scripts.nonlinear_study3d import errors, convergence, BUDGET
@@ -120,10 +126,8 @@ def case(out, s, d):
                 tip_penalty=e["tip"] - base["tip"], energy_penalty=e["energy"] - base["energy"],
                 coarse_gain=coarse - elo["peak"], coarse_errors=elo))
         avg = {m: mean(individual, m) for m in individual[0] if m != "coarse_errors"}
-        checks = dict(peak_margin=avg["gain"] > threshold, coarse_peak=avg["coarse_gain"] > 0,
-                      tip=avg["tip_penalty"] <= .01, energy=avg["energy_penalty"] <= .01)
-        cells[cell] = dict(valid=True, passed=all(checks.values()), reasons=[k for k, ok in checks.items() if not ok],
-                           values=avg, by_seed=individual)
+        reasons = misses(avg, threshold)
+        cells[cell] = dict(valid=True, passed=not reasons, reasons=reasons, values=avg, by_seed=individual)
     return dict(valid=True, levels=ref["ref_levels"], reference_change=ref["decision"], threshold=threshold,
                 amr=best, amr_errors=base, amr_elements=amrs[best]["elements"], cells=cells)
 
@@ -201,8 +205,7 @@ def table(out, result):
                         passed.append(False)
                         continue
                     v = row["cells"][cell]["by_seed"][seed]
-                    passed.append(v["gain"] > row["threshold"] and v["coarse_gain"] > 0
-                                  and v["tip_penalty"] <= .01 and v["energy_penalty"] <= .01)
+                    passed.append(not misses(v, row["threshold"]))
                 count += all(passed)
             counts.append(str(count))
         text.append(f"補足として各学習シードに個別に同じ基準を適用すると、{labels[cell]}はシード0、1、2の順に"

@@ -42,6 +42,7 @@ def fonts(directory):
 
 
 def typeset(source, output, transfer, design):
+    figure_root = {"design_d1": design, "revision_location": source.resolve().parents[1]}
     width = A4[0]
     margin = 48
     available = width - 2*margin - 12
@@ -84,11 +85,12 @@ def typeset(source, output, transfer, design):
             if not match:
                 raise ValueError("Invalid manuscript figure")
             relative=urlsplit(match[2]).path.split("/runs/",1)[1]
-            parent=design if relative.startswith("design_d1/") else transfer
+            parent=figure_root.get(relative.split("/", 1)[0], transfer)
             path=parent/"runs"/relative
             with Raster.open(path) as image:
                 iw,ih=image.size
-            scale=min(available/iw,270/ih)
+            height_limit = 330 if relative.startswith("revision_location/") else 270
+            scale=min(available/iw,height_limit/ih)
             fig_no+=1
             blocks.append(KeepTogether([Image(str(path),width=iw*scale,height=ih*scale),
                                         Paragraph(f"<b>Figure {fig_no}.</b> "+rich(match[1]),caption)]))

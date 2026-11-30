@@ -1,0 +1,41 @@
+{
+  "presentation_url": "https://docs.google.com/presentation/d/1ygSsUnjyRzIgaWILwbxhK-IPVkD_4SLzuz-cxlRL1CU",
+  "revisionId": "jToUfwyzB3Kh6A",
+  "beforeSlideCount": 22,
+  "afterSlideCount": 28,
+  "originalSlideIds": [
+    "p1",
+    "p2",
+    "ml_learning_types",
+    "ml_training_example",
+    "p4",
+    "p5",
+    "p3",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "rev_r1_factor",
+    "rev_l1_location",
+    "rev_l1_positions",
+    "p12",
+    "d1_fixed_design",
+    "d1_accuracy_primary",
+    "d1_time_and_cost",
+    "p13",
+    "physical_applications"
+  ],
+  "addedSlideIds": [
+    "fig34_architecture",
+    "fig34_parity",
+    "fig34_tradeoff",
+    "fig34_signed",
+    "fig34_confusion",
+    "fig34_table"
+  ],
+  "validation": "Original 22 slide IDs preserved in order; only six new slides appended. Local supplemental PPTX rendered and all six slides visually checked; native Slides rendering not independently inspected.",
+  "tests": "4 unittest tests passed",
+  "review": "Independent read-only review found no actionable correctness issues"
+}

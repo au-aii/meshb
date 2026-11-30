@@ -1,0 +1,114 @@
+{
+  "dataset": "DeepJEB++ (derived from SimJEB; public synthetic brackets)",
+  "source": "https://huggingface.co/datasets/KAIST-SmartDesignLab/DeepJEB-PP/resolve/f489c91716f1e084cd81d165f71b7083ff0687a8/",
+  "revision": "f489c91716f1e084cd81d165f71b7083ff0687a8",
+  "release": "v1.2 split artifacts and v1.1 numerical data (corrected Z-axis torsion)",
+  "citation": "Yoo et al., DeepJEB++: Foundation Model-Driven Large-Scale 3D Engineering Dataset via 2D Latent Space Augmentation, arXiv:2606.12994 (2026).",
+  "paper": "https://arxiv.org/html/2606.12994v1",
+  "license": "Open Data Commons Attribution 1.0",
+  "license_url": "https://opendatacommons.org/licenses/by/1-0/",
+  "selection": "Before inspecting responses, select the first pair-grouped training entry, then the first pair-grouped test entry sharing neither parent ID, in official data_splits.csv order.",
+  "cases": [
+    "012-015-diag_xz_mm_IS02",
+    "039-069-diag_xz_mm_IS00"
+  ],
+  "split_table_summary": {
+    "pairgrouped_counts": {
+      "train": 13361,
+      "test": 1999
+    },
+    "number_of_pairs": 1184,
+    "pairs_in_both_random_splits": 962,
+    "pairs_in_both_grouped_splits": 0,
+    "unique_parent_id_tokens_in_grouped_train": 50,
+    "unique_parent_id_tokens_in_grouped_test": 50,
+    "parent_id_tokens_in_both_grouped_splits": 50,
+    "cases_in_published_instability_list": 25
+  },
+  "published_data_scope": [
+    "The OBJ has native normalized coordinates. FEM surface_points in mm and surface_faces are the triangle surface used by the field arrays; bolt_idx and lug_idx address those points.",
+    "Bolts are clamped. Vertical and horizontal forces are distributed equally across the loaded bore nodes; material and load directions are recorded in metadata.json.",
+    "The field archive exposes surface connectivity and per-surface-node values. Internal points and the original tetrahedron connectivity are not present in the published components.",
+    "The published fields come from a single TetGen discretization per design after decimation to about 25,000 surface vertices. A generated design has no CAD ground truth or mesh-convergence certificate in this release.",
+    "metadata.json defines NPZ maxu and p95vm as volume-node statistics. On the training example, these values also differ from the identically named CSV scalars for both audited loads. The reported surface extrema and percentiles are calculated from NPZ surface arrays. Store all three sets of values separately. Numeric load results are reported for the training example only."
+  ],
+  "standalone_files": [
+    {
+      "path": "metadata.json",
+      "bytes": 4540,
+      "sha256": "34cfe24e11a5820632fa42ce21248ac3d533c34bb9ab7e76f756621d376077ab"
+    },
+    {
+      "path": "reproducibility/data_splits.csv",
+      "bytes": 687247,
+      "sha256": "85eed50d96a14137ac3710a115b3a8d12a96cf96b949b68775789c80ad9ef92a"
+    },
+    {
+      "path": "reproducibility/unstable_cases.csv",
+      "bytes": 3742,
+      "sha256": "8dc4598547421ab8ba74defdcb39fd5f46d1730a8f05c413c8df35a6e28698ca"
+    },
+    {
+      "path": "deepjebpp_labels.csv",
+      "bytes": 5088972,
+      "sha256": "afefb333dd59165ed0d4d32fff03b9ac682693d2c0ff9b3e9f7fb90ba2c44677"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 21833,
+      "sha256": "9906712c1ec14fc8794aaeec6c22839c68e4e8e7e5dceaa7eef2b175f1e13f7b"
+    },
+    {
+      "path": "PATCH_README.txt",
+      "bytes": 733,
+      "sha256": "56766f5ec1f5caa3f07bb53f78476d89d6d543d4eac722bc35adcdce43ff4c59"
+    }
+  ],
+  "archives": {
+    "1_surface_meshes": {
+      "prefix_bytes": 655360000,
+      "files": [
+        {
+          "path": "1_surface_meshes/012-015-diag_xz_mm_IS02.obj",
+          "bytes": 3763526,
+          "sha256": "9e041236890cb59875d97771114f56cd969bb348243aa0a2f20bb4aa730f0551"
+        },
+        {
+          "path": "1_surface_meshes/039-069-diag_xz_mm_IS00.obj",
+          "bytes": 3765313,
+          "sha256": "5ae7a2b82c2ffbf0c5c2cee3d388bd8b4bd7749cd543555c19d138b07c1d4a0c"
+        }
+      ]
+    },
+    "2_boundary_conditions": {
+      "prefix_bytes": 3145728,
+      "files": [
+        {
+          "path": "2_boundary_conditions/012-015-diag_xz_mm_IS02.npz",
+          "bytes": 3548,
+          "sha256": "14119d2e07cc8ab7ce9ebd4e18c8e29f07279fd7c8ab20b53248b1df1b611d17"
+        },
+        {
+          "path": "2_boundary_conditions/039-069-diag_xz_mm_IS00.npz",
+          "bytes": 4234,
+          "sha256": "c210d5a929fce2f80ddc4c06011b049919412991b789b17e059110f3a679289e"
+        }
+      ]
+    },
+    "3_fea_fields": {
+      "prefix_bytes": 1006632960,
+      "files": [
+        {
+          "path": "3_fea_fields/012-015-diag_xz_mm_IS02.npz",
+          "bytes": 2502676,
+          "sha256": "5309b986ff118de95edc2d016a8b9be2e693dd3f54a25b7df3d859954c27356e"
+        },
+        {
+          "path": "3_fea_fields/039-069-diag_xz_mm_IS00.npz",
+          "bytes": 2503400,
+          "sha256": "81ca224c846c2e5b9821c7f6cb4f523f2fa87abcd4fdb9bed77c36e829f5985e"
+        }
+      ]
+    }
+  }
+}

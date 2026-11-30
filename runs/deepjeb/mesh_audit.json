@@ -1,0 +1,339 @@
+{
+  "source_revision": "160424ca2a5095315ff9ead8a5fc36d2667fd3c6",
+  "length_units": "mm",
+  "target_growth": 1.25,
+  "fields": {
+    "largest_cell": "constant indicator, ties favor larger tetrahedra",
+    "height_weighted": "exp((cell centroid z - mean centroid z) / 10 mm)"
+  },
+  "designs": {
+    "10_30": {
+      "original_cells": 96871,
+      "original_corner_nodes": 23575,
+      "original_quadratic_nodes": 158221,
+      "published_volume_mm3": 144064.0,
+      "curved_volume_mm3": 144063.92267096517,
+      "linear_volume_mm3": 143792.42751145316,
+      "relative_linear_volume_change": -0.0018845464879648777,
+      "allocations": {
+        "largest_cell": {
+          "volume": 143792.42751145316,
+          "minimum_tet_volume": 0.01053187872666688,
+          "max_relative_parent_volume_error": 1.6653345369377348e-14,
+          "original_boundary_faces": 28384,
+          "refined_boundary_faces": 28426,
+          "fixed_nodes": 480,
+          "loaded_nodes": 239,
+          "max_absolute_unit_wrench_residual": 1.3912482277333993e-15,
+          "max_relative_force_restriction_residual": 6.858016885848148e-16,
+          "target_cells": 121089,
+          "cells": 121090,
+          "added_nodes": 5347,
+          "topology_sha256": "15732ace96144bf05c5ea3e05920949fcda8e4c816a17daca6e9bdeba3f2242e"
+        },
+        "height_weighted": {
+          "volume": 143792.42751145316,
+          "minimum_tet_volume": 0.01053187872666688,
+          "max_relative_parent_volume_error": 1.6764367671839864e-14,
+          "original_boundary_faces": 28384,
+          "refined_boundary_faces": 31050,
+          "fixed_nodes": 480,
+          "loaded_nodes": 298,
+          "max_absolute_unit_wrench_residual": 1.1301723445988898e-15,
+          "max_relative_force_restriction_residual": 1.988824896895963e-15,
+          "target_cells": 121089,
+          "cells": 121091,
+          "added_nodes": 5948,
+          "topology_sha256": "38115d54a516d5a842ab7dcf5d0db5c47399a5629b65944b4024950f59ad952a"
+        }
+      }
+    },
+    "10_421": {
+      "original_cells": 118707,
+      "original_corner_nodes": 27854,
+      "original_quadratic_nodes": 189704,
+      "published_volume_mm3": 309759.0,
+      "curved_volume_mm3": 309759.20494965924,
+      "linear_volume_mm3": 309427.2151751695,
+      "relative_linear_volume_change": -0.0010717672604553252,
+      "allocations": {
+        "largest_cell": {
+          "volume": 309427.2151751695,
+          "minimum_tet_volume": 0.020264856938988916,
+          "max_relative_parent_volume_error": 1.509903313490213e-14,
+          "original_boundary_faces": 30568,
+          "refined_boundary_faces": 30568,
+          "fixed_nodes": 480,
+          "loaded_nodes": 234,
+          "max_absolute_unit_wrench_residual": 1.7208456881689926e-15,
+          "max_relative_force_restriction_residual": 3.5549300221521228e-16,
+          "target_cells": 148384,
+          "cells": 148386,
+          "added_nodes": 6588,
+          "topology_sha256": "3fb4cbd129eb7e444ed58ef0c7fe84202b3a97d6e31350dcad26f7586b3f46d7"
+        },
+        "height_weighted": {
+          "volume": 309427.2151751695,
+          "minimum_tet_volume": 0.010132428469494466,
+          "max_relative_parent_volume_error": 2.5757174171303632e-14,
+          "original_boundary_faces": 30568,
+          "refined_boundary_faces": 33550,
+          "fixed_nodes": 480,
+          "loaded_nodes": 303,
+          "max_absolute_unit_wrench_residual": 9.818534874028728e-16,
+          "max_relative_force_restriction_residual": 1.718216177373526e-15,
+          "target_cells": 148384,
+          "cells": 148385,
+          "added_nodes": 7182,
+          "topology_sha256": "f594e4b082b6a19801c2fa96cf8db37b91f29542dc9f68ee2c24a0cc960bb782"
+        }
+      }
+    },
+    "10_460": {
+      "original_cells": 125724,
+      "original_corner_nodes": 29321,
+      "original_quadratic_nodes": 200331,
+      "published_volume_mm3": 293244.0,
+      "curved_volume_mm3": 293243.87931295484,
+      "linear_volume_mm3": 292932.34473704814,
+      "relative_linear_volume_change": -0.0010623736687586094,
+      "allocations": {
+        "largest_cell": {
+          "volume": 292932.34473704814,
+          "minimum_tet_volume": 0.029311943951849814,
+          "max_relative_parent_volume_error": 1.7430501486614958e-14,
+          "original_boundary_faces": 31920,
+          "refined_boundary_faces": 31922,
+          "fixed_nodes": 480,
+          "loaded_nodes": 235,
+          "max_absolute_unit_wrench_residual": 1.1102230246251565e-15,
+          "max_relative_force_restriction_residual": 5.173738304870728e-16,
+          "target_cells": 157155,
+          "cells": 157155,
+          "added_nodes": 6945,
+          "topology_sha256": "2ec0eb57ac83170a168439973cdab10317e829d365c9033c485def41445c48aa"
+        },
+        "height_weighted": {
+          "volume": 292932.34473704814,
+          "minimum_tet_volume": 0.021140033129624754,
+          "max_relative_parent_volume_error": 2.0650148258027912e-14,
+          "original_boundary_faces": 31920,
+          "refined_boundary_faces": 35240,
+          "fixed_nodes": 480,
+          "loaded_nodes": 297,
+          "max_absolute_unit_wrench_residual": 1.5681900222830336e-15,
+          "max_relative_force_restriction_residual": 1.8754801355156388e-15,
+          "target_cells": 157155,
+          "cells": 157156,
+          "added_nodes": 7734,
+          "topology_sha256": "d9fe690c488bd95ddb62ef841e3cdc1ec59db8b2d03a3465cf7092a17f5fed92"
+        }
+      }
+    },
+    "10_492": {
+      "original_cells": 134105,
+      "original_corner_nodes": 31183,
+      "original_quadratic_nodes": 213235,
+      "published_volume_mm3": 395828.0,
+      "curved_volume_mm3": 395828.10513023555,
+      "linear_volume_mm3": 395508.5376716,
+      "relative_linear_volume_change": -0.0008073389799605479,
+      "allocations": {
+        "largest_cell": {
+          "volume": 395508.53767160006,
+          "minimum_tet_volume": 0.028710388758115487,
+          "max_relative_parent_volume_error": 1.6542323066914832e-14,
+          "original_boundary_faces": 33518,
+          "refined_boundary_faces": 33520,
+          "fixed_nodes": 480,
+          "loaded_nodes": 231,
+          "max_absolute_unit_wrench_residual": 1.5812004483528597e-15,
+          "max_relative_force_restriction_residual": 9.555729257266467e-16,
+          "target_cells": 167631,
+          "cells": 167633,
+          "added_nodes": 7413,
+          "topology_sha256": "fb18a68cd7a9d76357d7f1f69c1f0e3565c72cbc8cdbc3b09f82f442b1aef831"
+        },
+        "height_weighted": {
+          "volume": 395508.53767160006,
+          "minimum_tet_volume": 0.015382493732492513,
+          "max_relative_parent_volume_error": 1.9761969838327786e-14,
+          "original_boundary_faces": 33518,
+          "refined_boundary_faces": 36874,
+          "fixed_nodes": 480,
+          "loaded_nodes": 285,
+          "max_absolute_unit_wrench_residual": 1.8388068845354155e-15,
+          "max_relative_force_restriction_residual": 1.774635433492344e-15,
+          "target_cells": 167631,
+          "cells": 167631,
+          "added_nodes": 8120,
+          "topology_sha256": "030779f96fdaea61753f081c9d9dabe4a55d565577bd8458b10dd8a9e159e118"
+        }
+      }
+    },
+    "10_58": {
+      "original_cells": 161200,
+      "original_corner_nodes": 36972,
+      "original_quadratic_nodes": 254645,
+      "published_volume_mm3": 335162.0,
+      "curved_volume_mm3": 335162.07600130676,
+      "linear_volume_mm3": 335023.5018147206,
+      "relative_linear_volume_change": -0.00041345425544381254,
+      "allocations": {
+        "largest_cell": {
+          "volume": 335023.5018147207,
+          "minimum_tet_volume": 0.00387961892685002,
+          "max_relative_parent_volume_error": 2.1538326677728037e-14,
+          "original_boundary_faces": 38992,
+          "refined_boundary_faces": 38998,
+          "fixed_nodes": 480,
+          "loaded_nodes": 230,
+          "max_absolute_unit_wrench_residual": 1.3010426069826053e-15,
+          "max_relative_force_restriction_residual": 4.0965023757046053e-16,
+          "target_cells": 201500,
+          "cells": 201502,
+          "added_nodes": 8910,
+          "topology_sha256": "ca162a4b407b1b2fa8edb60082ac964d0c76ec06512767468ea7d272cc9cc6a5"
+        },
+        "height_weighted": {
+          "volume": 335023.5018147206,
+          "minimum_tet_volume": 0.00387961892685002,
+          "max_relative_parent_volume_error": 2.6867397195928788e-14,
+          "original_boundary_faces": 38992,
+          "refined_boundary_faces": 42592,
+          "fixed_nodes": 480,
+          "loaded_nodes": 287,
+          "max_absolute_unit_wrench_residual": 2.2620794126737565e-15,
+          "max_relative_force_restriction_residual": 2.73100158380307e-15,
+          "target_cells": 201500,
+          "cells": 201502,
+          "added_nodes": 9673,
+          "topology_sha256": "50a8cd0872f8ba779fe64fc3a8612467f8652adfc6109ddb21872297105e4537"
+        }
+      }
+    },
+    "10_80": {
+      "original_cells": 100331,
+      "original_corner_nodes": 24003,
+      "original_quadratic_nodes": 162082,
+      "published_volume_mm3": 200730.0,
+      "curved_volume_mm3": 200730.12072451686,
+      "linear_volume_mm3": 200384.35587082338,
+      "relative_linear_volume_change": -0.0017225359724065692,
+      "allocations": {
+        "largest_cell": {
+          "volume": 200384.35587082338,
+          "minimum_tet_volume": 0.013546848663695063,
+          "max_relative_parent_volume_error": 1.5987211554602254e-14,
+          "original_boundary_faces": 27478,
+          "refined_boundary_faces": 27482,
+          "fixed_nodes": 480,
+          "loaded_nodes": 231,
+          "max_absolute_unit_wrench_residual": 2.001003529539247e-15,
+          "max_relative_force_restriction_residual": 5.509196880509013e-16,
+          "target_cells": 125414,
+          "cells": 125415,
+          "added_nodes": 5530,
+          "topology_sha256": "431e0d8aead3d9dddb59d43717752c9857f266dae7c978d1777470519b1d7849"
+        },
+        "height_weighted": {
+          "volume": 200384.35587082338,
+          "minimum_tet_volume": 0.011393464022016629,
+          "max_relative_parent_volume_error": 2.7755575615628914e-14,
+          "original_boundary_faces": 27478,
+          "refined_boundary_faces": 30230,
+          "fixed_nodes": 480,
+          "loaded_nodes": 300,
+          "max_absolute_unit_wrench_residual": 1.6844164951734797e-15,
+          "max_relative_force_restriction_residual": 2.3414086742163304e-15,
+          "target_cells": 125414,
+          "cells": 125414,
+          "added_nodes": 6149,
+          "topology_sha256": "7f4db0cae8661ad674ba4757c4f2f810b51b832f878800f152bfdd614154dac9"
+        }
+      }
+    },
+    "101_428": {
+      "original_cells": 169852,
+      "original_corner_nodes": 39435,
+      "original_quadratic_nodes": 270276,
+      "published_volume_mm3": 327605.0,
+      "curved_volume_mm3": 327605.2806191358,
+      "linear_volume_mm3": 327426.4978045577,
+      "relative_linear_volume_change": -0.0005457262906150007,
+      "allocations": {
+        "largest_cell": {
+          "volume": 327426.4978045577,
+          "minimum_tet_volume": 0.007062291093977724,
+          "max_relative_parent_volume_error": 1.687538997430238e-14,
+          "original_boundary_faces": 43092,
+          "refined_boundary_faces": 43098,
+          "fixed_nodes": 480,
+          "loaded_nodes": 236,
+          "max_absolute_unit_wrench_residual": 1.8262301393345837e-15,
+          "max_relative_force_restriction_residual": 5.160964353059412e-16,
+          "target_cells": 212315,
+          "cells": 212316,
+          "added_nodes": 9379,
+          "topology_sha256": "83547d33c004bb390463160d09c92de36ea46720ad76476f8920ec806c47f1af"
+        },
+        "height_weighted": {
+          "volume": 327426.4978045577,
+          "minimum_tet_volume": 0.007062291093977724,
+          "max_relative_parent_volume_error": 2.1316282072803006e-14,
+          "original_boundary_faces": 43092,
+          "refined_boundary_faces": 46810,
+          "fixed_nodes": 480,
+          "loaded_nodes": 283,
+          "max_absolute_unit_wrench_residual": 1.3461454173580023e-15,
+          "max_relative_force_restriction_residual": 2.0643857412237646e-15,
+          "target_cells": 212315,
+          "cells": 212317,
+          "added_nodes": 10230,
+          "topology_sha256": "cae0831ed02553c52cf18eff27856dfeaa590a10169326d83fd3bbde844b8782"
+        }
+      }
+    },
+    "101_479": {
+      "original_cells": 111754,
+      "original_corner_nodes": 26363,
+      "original_quadratic_nodes": 179316,
+      "published_volume_mm3": 193261.0,
+      "curved_volume_mm3": 193261.42948554782,
+      "linear_volume_mm3": 192971.22657393687,
+      "relative_linear_volume_change": -0.001501608015543776,
+      "allocations": {
+        "largest_cell": {
+          "volume": 192971.22657393687,
+          "minimum_tet_volume": 0.005576143624269742,
+          "max_relative_parent_volume_error": 1.9761969838327786e-14,
+          "original_boundary_faces": 29662,
+          "refined_boundary_faces": 29676,
+          "fixed_nodes": 480,
+          "loaded_nodes": 233,
+          "max_absolute_unit_wrench_residual": 9.43689570931383e-16,
+          "max_relative_force_restriction_residual": 6.331100017039871e-16,
+          "target_cells": 139692,
+          "cells": 139692,
+          "added_nodes": 6162,
+          "topology_sha256": "5a3185617aa2da7899ee9ecd07996157f8fe50e0ac3a0afb81725059262fc4ee"
+        },
+        "height_weighted": {
+          "volume": 192971.2265739369,
+          "minimum_tet_volume": 0.005576143624269742,
+          "max_relative_parent_volume_error": 2.6645352591003757e-14,
+          "original_boundary_faces": 29662,
+          "refined_boundary_faces": 32558,
+          "fixed_nodes": 480,
+          "loaded_nodes": 293,
+          "max_absolute_unit_wrench_residual": 2.5517782331618832e-15,
+          "max_relative_force_restriction_residual": 1.582775004259968e-15,
+          "target_cells": 139692,
+          "cells": 139693,
+          "added_nodes": 6844,
+          "topology_sha256": "7ef6b0c76f4aa3584a60a93709b857292b78563234786458a61faf71a9cee53f"
+        }
+      }
+    }
+  }
+}

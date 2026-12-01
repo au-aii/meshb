@@ -41,3 +41,22 @@ To reproduce both tables from the archived measurements without timing new solve
 ```
 
 The primary decision and accuracy table is in `runs/design_d1/table.md`. The six-design supplementary table, matched-pair counts and preparation-cost calculation are in `runs/design_d1b/table.md`.
+
+## One further budget on the same six designs (D1c)
+
+Following the 80,000-element results, [issue #47](https://github.com/au-aii/meshb/issues/47) registered one 160,000-element attempt for every unresolved method/design with certified references. The original stopping budgets and results remain in their two tables. The new trial measures each unfinished comparator serially on the same machine. The one-shot timings and every completed comparator row come from the earlier trials.
+
+To verify the new table on another machine, run `python scripts/report_design_payback3d.py` from a checkout containing the three archived result directories. This command uses the Python standard library. It recomputes the accuracy decisions from both loads, both reference files and the measured final stresses, displacement vectors and energies. It adds each additional duration to the corresponding D1b cumulative time, then recomputes the six paired savings and preparation-cost estimate.
+
+To measure the additional solves again on the original machine, prepare the transfer checkout as above, then populate a separate, empty working directory with the frozen experiment files. One way to keep the archived D1c measurements out of the timing checkout is:
+
+```powershell
+git clone --no-checkout --config core.autocrlf=true --branch codex/47-design-payback https://github.com/au-aii/meshb.git meshb-d1c-timing
+git -C meshb-d1c-timing sparse-checkout set --no-cone '/*' '!/runs/design_d1c/*.json' '!/runs/design_d1c/table.md'
+git -C meshb-d1c-timing checkout codex/47-design-payback
+Set-Location meshb-d1c-timing
+& $studyPython scripts/design_payback3d.py --study $trainingStudy
+& $studyPython scripts/report_design_payback3d.py --write
+```
+
+The timing driver checks existing row receipts and resumes from completed method/design pairs. Its host fingerprint prevents combining partial rows recorded on different machines. On different hardware, the inherited D1 and D1b seconds must also be remeasured on that hardware for an end-to-end timing comparison. Offline preparation uses the recorded serial worker cost. A reported count is a point estimate for this six-design mix, with each design evaluated under two loads.

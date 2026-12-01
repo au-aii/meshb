@@ -10,7 +10,7 @@ import scipy
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from meshb.fem import D, _b_matrices
+from meshb.fem import D, _b_matrices, von_mises
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -56,7 +56,7 @@ def plate_mesh(centers, radius, size):
     return points, triangles
 
 
-def solve_material(points, triangles, centers, radius, side):
+def solve_material(points, triangles, centers, radius, side, *, actions=None, measure_fields=False):
     bmat, area = _b_matrices(points, triangles)
     if np.any(area <= 0):
         raise ValueError("Invalid triangle orientation")
@@ -72,7 +72,8 @@ def solve_material(points, triangles, centers, radius, side):
     matrix = coo_matrix((stiffness.ravel(), (np.repeat(dofs, 6, axis=1).ravel(),
                          np.tile(dofs, (1, 6)).ravel())), shape=(ndof, ndof)).tocsc()
     bottom = np.flatnonzero(np.isclose(points[:, 1], 0))
-    actions = ACTIONS if side in SIDES else {"center": ACTIONS["center"]}
+    if actions is None:
+        actions = ACTIONS if side in SIDES else {"center": ACTIONS["center"]}
     results = {}
     for name, (center, dx, dy) in actions.items():
         pad = np.flatnonzero(np.isclose(points[:, 1], 50) & (abs(points[:, 0] - center) <= 7.0000001))
@@ -95,6 +96,16 @@ def solve_material(points, triangles, centers, radius, side):
             mask = (distances >= radius) & (distances <= 1.55 * radius)
             local.append(float(np.average(magnitude[mask], weights=area[mask])))
         results[name] = dict(force_N=reaction.tolist(), hole_strain=local)
+        if measure_fields and name == "future":
+            stress = modulus[:, None] * (np.column_stack((ex, ey, gamma)) @ D.T)
+            vm = von_mises(stress)
+            peaks = [float(vm[(r >= radius) & (r <= 1.55 * radius)].max()) for r in radii.T]
+            # This patch is away from both the clamp and the actuated center pad.
+            patch = ((centroids[:, 0] >= 70) & (centroids[:, 0] <= 80)
+                     & (centroids[:, 1] >= 40) & (centroids[:, 1] <= 47))
+            displacement = np.linalg.norm(u[triangles[patch]].mean(axis=1), axis=1)
+            results[name].update(peak_MPa=peaks,
+                                 free_mm=float(np.average(displacement, weights=area[patch])))
     return results
 
 

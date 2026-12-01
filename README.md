@@ -11,6 +11,7 @@
 ## 発表資料（Googleスライド）
 
 - [論文発表「荷重に応じたメッシュサイズの学習」](https://docs.google.com/presentation/d/1ygSsUnjyRzIgaWILwbxhK-IPVkD_4SLzuz-cxlRL1CU/edit?usp=drivesdk)。入力・教師・学習曲線、未使用24形状での応力精度、教師と混ぜ方を変えた4通りの比較、危険な穴が入れ替わる2枚での応力値と位置、設計6形状の実測時間。
+  [学習の準備費を回収する設計件数（同じ6設計での追試）](https://docs.google.com/presentation/d/1ygSsUnjyRzIgaWILwbxhK-IPVkD_4SLzuz-cxlRL1CU/edit#slide=id.d1c_payback_160k)
 - [実験報告「3D非線形解析の教師設計」](https://docs.google.com/presentation/d/1TlRqJ74T-wgcc5Twh6JvEAdSs2VCp9rJbZTSnZXbS8c/edit?usp=drivesdk)（7枚）。教師を改良する前の4条件の結果と、応力とたわみの両立が課題になった経緯。
 - [研究概要「形状を見て、メッシュを一発で」](https://docs.google.com/presentation/d/1vjXgQVE6InAZNXHzAFQ6ie6gp-dCkzP6eEuIS433or4/edit?usp=drivesdk)（12枚）。研究の動機、2D試作の結果と限界。
 

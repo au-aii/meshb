@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>meshb — 計算する場所を予測する</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="#" class="wordmark">meshb</a><span>研究デモ / 3D非線形弾性</span><a href="MODEL_CARD.md">モデルの説明</a></header>
+<main>
+ <section class="intro"><h1>穴と荷重を動かして、<br>二つの予測を比べる。</h1><p>直接予測は、応力と変形をそのまま推定します。meshbは、FEMで細かく計算する場所を選びます。両方の得意・不得意を試す、小さな研究デモです。</p><p class="scope">対象は2個の円形貫通穴を持つ厚板。材質・板厚・左端固定・荷重の大きさは固定です。<strong>研究用の無次元モデルです。実部品の採否には使えません。</strong></p></section>
+ <div id="loading" role="status">モデルと研究記録を読み込んでいます…</div>
+ <section class="workbench" id="workbench" hidden>
+  <aside class="controls">
+   <h2>入力を変える</h2><label for="example">記録済みの解析条件</label><select id="example"></select>
+   <p class="help">例を選ぶと、同じ入力のFEM結果も表示します。</p>
+   <div id="inputs"></div>
+   <label for="direct-model">直接予測のモデル</label><select id="direct-model"></select>
+   <p class="help">線形モデルは検証データで選択。MLPは小型ニューラルネットです。</p>
+   <button id="download" type="button">入力と予測をJSONで保存</button>
+  </aside>
+  <div class="outputs">
+   <div id="status" role="status" aria-live="polite"></div>
+   <section class="field-section"><div class="section-heading"><h2>meshbが予測する、細かさの配分</h2><span id="field-time"></span></div><canvas id="field" width="960" height="480" aria-label="穴あき板の予測サイズ場断面"></canvas><div class="legend"><span>黒：細かい　白：粗い</span><label>断面 z <input id="slice" type="range" min="0" max="11" value="5"><output id="slice-value"></output></label></div><p class="help">相対要素寸法の断面です。応力画像や四面体メッシュではありません。ここでは要素数合わせ・FEM解析を行っていません。</p></section>
+   <section><div class="section-heading"><h2>直接予測する応答</h2><span id="direct-time"></span></div><div id="responses"></div><p class="help">数値は無次元。形状と荷重だけから予測し、FEMは解いていません。</p></section>
+   <section id="archive"><h2>同じ入力をFEMで確かめた記録</h2><div id="archive-content"></div></section>
+  </div>
+ </section>
+ <section class="evidence"><h2>全体では、どちらが得意だったか</h2><p>10形状・20荷重条件で学習し、別の24形状・48条件で比較しました。評価セットは以前の研究で閲覧済みのため、<strong>開発比較</strong>です。小標本であり、未知の部品一般への保証はありません。</p><div id="overall"></div><p>近い形状・近い荷重では、直接予測が応力・変位で優位でした。応力だけなら全体でもMLPが優位です。未知の荷重でエネルギー・変位を同時に求めると、meshbの成功件数が多くなりました。</p><p>応力を10%以上小さく見積もった割合は、線形12.5%、MLP10.4%、meshb23.6%。<strong>meshbの平均精度が良いことは、安全性の保証ではありません。</strong></p></section>
+ <section class="costs"><h2>速さだけでなく、準備も数える</h2><div id="costs"></div><p class="help">タスク時間は各作業の経過時間の合計で、並列実行全体の待ち時間ではありません。FEM側の実行時間は既存計測、直接予測はCPU計測です。同条件で測り直した速度倍率や、準備費の回収点は主張しません。上のブラウザ表示の時間は端末依存で、論文の計測とは別です。</p></section>
+ <section class="limits"><h2>使える条件と、まだできないこと</h2><ul><li>幅2・高さ1・厚さ0.4の板、2個の円形貫通穴、圧縮性neo-Hookean材料。E=1、ν=0.3、右面の公称表面力の大きさ0.012、左面固定。</li><li>任意のCAD・材料変更・接触・塑性・破壊・時間発展・ゲームのリアルタイム物理には対応していません。</li><li>範囲外の表示は、入力が訓練値の最小〜最大を超えたという意味だけです。範囲内でも高精度とは限りません。</li><li>ライブのmeshbはseed 0のサイズ場。比較表の全体成績は3シード平均。MLPも選んだ1シードを単独推論し、アンサンブルしていません。</li><li>保存済み48条件以外に対するmeshbの応力・変位や、正解との誤差は、このデモでは計算していません。</li></ul></section>
+</main>
+<footer><span>meshb research demo · MIT</span><nav><a href="MODEL_CARD.md">Model card</a><a href="DATA_CARD.md">Data card</a><a href="manifest.json">配布物の由来</a><a href="https://github.com/au-aii/meshb/pull/30">実験と再現手順</a><a href="LICENSE">ライセンス</a></nav></footer>
+<script src="runtime.js"></script><script src="app.js"></script>
+</body></html>

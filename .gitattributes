@@ -3,3 +3,6 @@ runs/holdout_f1/**/*.json text eol=crlf
 runs/amber_bank_s2/**/*.json text eol=crlf
 runs/amber_bank_s2/**/*.step text eol=lf -whitespace
 runs/amber_fit_s2/**/*.json text eol=crlf
+# Public asset fingerprints must survive Windows/Linux checkouts.
+spaces/meshb/** text eol=lf
+spaces/meshb/templates.bin -text

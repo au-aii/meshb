@@ -63,8 +63,9 @@ def solve_material(points, triangles, centers, radius, side, *, actions=None, me
     centroids = points[triangles].mean(axis=1)
     radii = np.linalg.norm(centroids[:, None, :] - centers, axis=2)
     modulus = np.full(len(area), 1000.)
-    if side in SIDES:
-        t = np.clip((radii[:, SIDES.index(side)] - radius) / 10, 0, 1)
+    zones = [i for i, zone in enumerate(SIDES) if side == zone or side == "LR"]
+    for i in zones:
+        t = np.clip((radii[:, i] - radius) / 10, 0, 1)
         modulus *= 1 + 4 * (1 - 3*t**2 + 2*t**3)
     stiffness = (modulus * area)[:, None, None] * np.einsum("mji,jk,mkl->mil", bmat, D, bmat)
     ndof = 2 * len(points)
@@ -73,7 +74,7 @@ def solve_material(points, triangles, centers, radius, side, *, actions=None, me
                          np.tile(dofs, (1, 6)).ravel())), shape=(ndof, ndof)).tocsc()
     bottom = np.flatnonzero(np.isclose(points[:, 1], 0))
     if actions is None:
-        actions = ACTIONS if side in SIDES else {"center": ACTIONS["center"]}
+        actions = ACTIONS if zones else {"center": ACTIONS["center"]}
     results = {}
     for name, (center, dx, dy) in actions.items():
         pad = np.flatnonzero(np.isclose(points[:, 1], 50) & (abs(points[:, 0] - center) <= 7.0000001))

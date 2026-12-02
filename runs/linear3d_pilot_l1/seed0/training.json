@@ -1,0 +1,113 @@
+{
+  "config": {
+    "seed": 0,
+    "epochs": 24,
+    "learning_rate": 0.002,
+    "architecture": "3D UNet base8 depth2 nearest",
+    "data_config": {
+      "budget": 5000,
+      "solver": {
+        "method": "amg_cg",
+        "rtol": 1e-09,
+        "maxiter": 1000
+      },
+      "updates": 6,
+      "weight": 3,
+      "seed": 0,
+      "splits": {
+        "train": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "val": [
+          100000,
+          100001
+        ],
+        "test": [
+          500000,
+          500001
+        ],
+        "ood": [
+          900000,
+          900001
+        ]
+      },
+      "dependencies": "4b4b089e1b8c1dcbe793b71c46ec75dbbefe98f5233fa9e8e07b29c99094d006",
+      "script": "d36afeb6f9d48c366047e3f43a145cbf414bf3560bae7458cc88bb2e07ba777b",
+      "packages": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "gmsh": "4.15.2",
+        "pyamg": "5.4.1",
+        "scikit-fem": "12.0.2"
+      }
+    },
+    "data_files": [
+      "c0068f01d9cb8729db6e03534db7295db3d994aeae95919ade9199ca1fd480f7",
+      "44a736e02cef061586887d6b80717cb270f0325c82bd57ac6fd8933ccbd7e026",
+      "f86ffc17b44eb6ee09c94663fd7e12acaa4df1a843f87602f2cba6ee9e08048c",
+      "1c3df88210c624ff43ec6c1781a78df28b88f414c549c58c5826e4a6268a5c13",
+      "f3e37a3d1d44aab8ff297c63f4fed721ce4f0901a91aaf8c982d241e03e0f67c",
+      "f33d4e0b9607e0c52c48e4fffb976ce5c34240d479666bbb2739e557c4ce619a",
+      "b8358130aa0cdfa09cf5bc1cfd07848455a2005e5ba42f1dad482bf3cfa2a451",
+      "3acc82b39a667c6121cf0d845f17cda4b63bdcc7d20dbfb4a18920f7ddfc1beb",
+      "4112e96fdb6d6ccdf070f5b40756d383217a282a8efde0f993056760f753c7bb",
+      "cada27f05b99298378ab195f0e05c5c07b5796c39aaff53232ddb9fc4f437005"
+    ],
+    "source": "6b2f3fae18701a3b1045d811f0bae1944780b7a40c520efe40cb4dc81dcd55ae",
+    "torch": "2.11.0+cu128",
+    "device": "cuda"
+  },
+  "best_epoch": 12,
+  "validation_losses": [
+    0.046504030004143715,
+    0.04065573122352362,
+    0.043350907042622566,
+    0.04464385285973549,
+    0.03754325024783611,
+    0.03546757809817791,
+    0.03582701459527016,
+    0.03370448388159275,
+    0.033849168568849564,
+    0.03306506108492613,
+    0.03245099540799856,
+    0.03140823636204004,
+    0.033209869638085365,
+    0.03274171520024538,
+    0.033778661862015724,
+    0.031871043145656586,
+    0.032219584099948406,
+    0.03174516186118126,
+    0.03340064361691475,
+    0.03234374523162842,
+    0.03260377515107393,
+    0.03318688552826643,
+    0.0347187165170908,
+    0.03272847831249237
+  ],
+  "training_seconds": 2.8959759999997914,
+  "predictions": {
+    "500000": {
+      "encode_predict_seconds": 0.009730099998705555,
+      "sha256": "4c65d8b8f7bd00cb92c6bc1e147c9b5146bceb3aa6c1476553be24e6cc19a05f"
+    },
+    "500001": {
+      "encode_predict_seconds": 0.007002300000749528,
+      "sha256": "b829cddecbc21efb658ebd660971225de1f3ab1aa22a058d8188179d185df8ec"
+    },
+    "900000": {
+      "encode_predict_seconds": 0.006147100000816863,
+      "sha256": "e781b442dbc413434fad7c674358709264ba2726f976f809ee9776a443a503df"
+    },
+    "900001": {
+      "encode_predict_seconds": 0.006533300002047326,
+      "sha256": "2d849175b32a4235aab6ff160aaa2f6460f95d7bee6edc635a3aaeda9219a506"
+    }
+  }
+}

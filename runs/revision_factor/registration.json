@@ -1,0 +1,46 @@
+{
+  "upstream": "85b960af33955b298d41b43ad9e371dc47be222a",
+  "protocol": "dc290ad87240fee277ef5d21b953a332e8378e764f729ebddd40175c033618c9",
+  "train": [
+    1101,
+    1102,
+    1103,
+    1104,
+    2000,
+    2001,
+    2002,
+    2003,
+    3000,
+    3001
+  ],
+  "test": [
+    510300,
+    510301,
+    510302,
+    510303,
+    510304,
+    510305
+  ],
+  "files": {
+    "meshb3d/__init__.py": "3d1f6b3cde13c6897f634d8bfff2acfc908473a760008d9f67355574d08e08c1",
+    "meshb3d/evaluator.py": "fcc261963c39d11dcc65280346b7d4cb77f1742448a1aac3fcffb0b6eb45c488",
+    "meshb3d/fem.py": "6eb6706ede9f7a8421faeda72292940737bcff76ca66794dc58d6424eeb08738",
+    "meshb3d/geometry.py": "cfee5f317ac7df7f05396a191b8d2a8e353891369224ab7fbb4e88b98ba916d3",
+    "meshb3d/hyperelastic.py": "930f63e9790451154104326453bd9378ece2028ca96a99afc445d0253d20f38a",
+    "meshb3d/mesher.py": "add5b8c695a748d2ecf056e0907a8a91fa156e5266ea61e490e0f38fd85ec52e",
+    "meshb3d/sizing.py": "4d326437c77f83207a7b692715b6745aa71c2f0881ebb37b0d0bcfc1c1c0f84e",
+    "meshb/geometry.py": "5171ccffcf5843eb44756aadba228239ad41aa88968c46ef4c9ddf3b23ffb86a",
+    "uv.lock": "2eded2c98562b145ec3e4fa8bb4417ae428d1660de3434861f38395290a6a5dc",
+    "scripts/holdout3d.py": "6c3fae4599fb80e915d1e02338060b639f8090c498c08764c41b3243dc2e6b0d",
+    "scripts/transfer_data3d.py": "1e3af0247f03fd40c1b31cadb6e7a2076fabde37d56768ba4b297630de27ffba",
+    "scripts/transfer_model3d.py": "5bd806e3a23a49b350ae3d6e50c83ffe86cce7c72aeb74d4f96b085e702cef46",
+    "scripts/transfer_evaluate3d.py": "1319af732bab5d5452d86e91d1de7d37a183ce3134adcb77482ff9ea2ed5d568",
+    "scripts/nonlinear_study3d.py": "02dd467b185c3045b44816d9033760d9addb0852ede235af9f64f781c31c9ec3",
+    "scripts/reference_pilot3d.py": "107524ee00ecf870a5783524c5d1a05a4ff1d4cde4a67e065ec9ccd722828cf4",
+    "scripts/reference_quadratic3d.py": "c385e2ef8c71c6909e2c16f67a1314fce14d5d63f4558100b749ea014c0a0cbb",
+    "scripts/bend_teacher3d.py": "c221128cb28272dcf2c08faab1f4b01434d2e688dbab8ede15405da453a9a57c",
+    "scripts/linear_data3d.py": "52142402b4b31aebcaf42c1d758f447ba90c5ce79f67a0f11fc3a5d3eac56af6",
+    "scripts/benchmark_solver3d.py": "39de5a7135bf0534e7d1ad5f478379b8be65e3cf1c220b417483acc2cf61249d",
+    "scripts/summarize_headroom3d.py": "a6bce0658f47f597ec836b8b701588482ca47dbc325df9b2dd9d3ad8e33436de"
+  }
+}

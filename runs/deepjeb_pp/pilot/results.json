@@ -1,0 +1,902 @@
+{
+  "train": "012-015-diag_xz_mm_IS02",
+  "test": "039-069-diag_xz_mm_IS00",
+  "stress_recovery": "volume-weighted average of nodal incident stress tensors",
+  "comparison_domain": "identical published surface nodes",
+  "cases": {
+    "012-015-diag_xz_mm_IS02": {
+      "mesh": {
+        "surface_nodes": 24956,
+        "surface_faces": 50040,
+        "nodes": 27095,
+        "cells": 102436,
+        "surface_volume_mm3": 53826.872139064886,
+        "minimum_cell_volume_mm3": 3.190786326026486e-05,
+        "volume_mm3": 53826.87213906449,
+        "tetgen_version": "0.8.4",
+        "switches": "pq1.2/10YQ",
+        "topology_sha256": "78faaa54882ecc926012af07e66616fba16c367f2681467ace7fafe2e8a82e48",
+        "fixed_nodes": 653,
+        "loaded_nodes": 652
+      },
+      "loads": {
+        "ver": {
+          "base": {
+            "stress": {
+              "max_MPa": 11598.452635887003,
+              "reference_max_MPa": 11666.3505859375,
+              "peak_error": 0.005819981968683607,
+              "field_relative_l2": 0.13144746097922314,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "displacement": {
+              "max_mm": 3.162477605728125,
+              "reference_max_mm": 3.1428003074654955,
+              "peak_error": 0.006261071763257631,
+              "field_relative_l2": 0.006632514630110288
+            },
+            "cells": 102436,
+            "force_balance_rel": 6.802479734884653e-11,
+            "force_N": [
+              0.0,
+              0.0,
+              35600.00000000024
+            ],
+            "moment_balance_rel": 2.6484282126367748e-11,
+            "free_residual_rel": 9.99889396838048e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 11598.452635887003,
+              "reference_max_MPa": 11666.3505859375,
+              "peak_error": 0.005819981968683607,
+              "field_relative_l2": 0.20020626638380207,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 11598.452635887003,
+              "reference_max_MPa": 11666.3505859375,
+              "peak_error": 0.005819981968683607,
+              "field_relative_l2": 0.014161589221087859,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            }
+          },
+          "amr": {
+            "stress": {
+              "max_MPa": 12563.625806467358,
+              "reference_max_MPa": 11666.3505859375,
+              "peak_error": 0.07691138834893452,
+              "field_relative_l2": 0.13694485546357224,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "displacement": {
+              "max_mm": 3.586373446055205,
+              "reference_max_mm": 3.1428003074654955,
+              "peak_error": 0.14113946009742762,
+              "field_relative_l2": 0.131530143838844
+            },
+            "cells": 128046,
+            "force_balance_rel": 3.592690497798259e-11,
+            "force_N": [
+              0.0,
+              0.0,
+              35600.00000000024
+            ],
+            "moment_balance_rel": 1.5318685480845986e-11,
+            "free_residual_rel": 9.848477373001412e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 12563.625806467358,
+              "reference_max_MPa": 11666.3505859375,
+              "peak_error": 0.07691138834893452,
+              "field_relative_l2": 0.25938086583528813,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 12563.625806467362,
+              "reference_max_MPa": 11666.3505859375,
+              "peak_error": 0.07691138834893474,
+              "field_relative_l2": 0.11566787495798943,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "target_cells": 128045,
+            "topology_sha256": "ba795801ce4c680094bac81b235271fc60c1c59276731a21880a81a357272e96",
+            "mesh_audit": {
+              "volume": 53826.872139064486,
+              "minimum_tet_volume": 3.190786326026486e-05,
+              "max_relative_parent_volume_error": 3.33510996597397e-13,
+              "original_boundary_faces": 50040,
+              "refined_boundary_faces": 57796
+            }
+          },
+          "peak": {
+            "stress": {
+              "max_MPa": 11280.076229951632,
+              "reference_max_MPa": 11666.3505859375,
+              "peak_error": 0.03311012755363951,
+              "field_relative_l2": 0.13083683820683212,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "displacement": {
+              "max_mm": 3.392609637304226,
+              "reference_max_mm": 3.1428003074654955,
+              "peak_error": 0.07948622419481333,
+              "field_relative_l2": 0.07026590672646552
+            },
+            "cells": 128045,
+            "force_balance_rel": 7.351551425825574e-11,
+            "force_N": [
+              0.0,
+              0.0,
+              35600.00000000024
+            ],
+            "moment_balance_rel": 1.8901982652349164e-11,
+            "free_residual_rel": 9.390569802909174e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 11280.076229951632,
+              "reference_max_MPa": 11666.3505859375,
+              "peak_error": 0.03311012755363951,
+              "field_relative_l2": 0.2427001599278749,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 11280.076229951632,
+              "reference_max_MPa": 11666.3505859375,
+              "peak_error": 0.03311012755363951,
+              "field_relative_l2": 0.09893293026089249,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "target_cells": 128045,
+            "topology_sha256": "feaefc0a9fe34b359ea1ebb0174bf58c04c02c18b079737c5687d76b20bb9539",
+            "mesh_audit": {
+              "volume": 53826.87213906449,
+              "minimum_tet_volume": 1.5953931630132426e-05,
+              "max_relative_parent_volume_error": 4.312106227644108e-13,
+              "original_boundary_faces": 50040,
+              "refined_boundary_faces": 57270
+            }
+          },
+          "mix": {
+            "stress": {
+              "max_MPa": 11726.862820848339,
+              "reference_max_MPa": 11666.3505859375,
+              "peak_error": 0.005186903519235786,
+              "field_relative_l2": 0.13200546761153295,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "displacement": {
+              "max_mm": 3.517268905838031,
+              "reference_max_mm": 3.1428003074654955,
+              "peak_error": 0.11915125421205164,
+              "field_relative_l2": 0.10973092457580284
+            },
+            "cells": 128045,
+            "force_balance_rel": 6.433813925824734e-11,
+            "force_N": [
+              0.0,
+              0.0,
+              35600.00000000024
+            ],
+            "moment_balance_rel": 1.406536897308598e-11,
+            "free_residual_rel": 9.767044830253949e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 11726.86282084834,
+              "reference_max_MPa": 11666.3505859375,
+              "peak_error": 0.005186903519236008,
+              "field_relative_l2": 0.24160058879869256,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 11726.862820848342,
+              "reference_max_MPa": 11666.3505859375,
+              "peak_error": 0.00518690351923623,
+              "field_relative_l2": 0.10289455615514023,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "target_cells": 128045,
+            "topology_sha256": "99469c0a9f824f3392343a0f1eded0ee8e1c1b539e7f17d50cc2652b0fa154c2",
+            "mesh_audit": {
+              "volume": 53826.87213906449,
+              "minimum_tet_volume": 3.190786326026486e-05,
+              "max_relative_parent_volume_error": 3.33510996597397e-13,
+              "original_boundary_faces": 50040,
+              "refined_boundary_faces": 57774
+            }
+          },
+          "selected_teacher": "mix"
+        },
+        "hor": {
+          "base": {
+            "stress": {
+              "max_MPa": 6351.597427199916,
+              "reference_max_MPa": 6316.69580078125,
+              "peak_error": 0.0055252979594726526,
+              "field_relative_l2": 0.1227727574634422,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "displacement": {
+              "max_mm": 2.689510006637797,
+              "reference_max_mm": 2.6374575988742524,
+              "peak_error": 0.019735827330745304,
+              "field_relative_l2": 0.011865734904943654
+            },
+            "cells": 102436,
+            "force_balance_rel": 1.962016167826819e-11,
+            "force_N": [
+              -37799.9999999998,
+              0.0,
+              0.0
+            ],
+            "moment_balance_rel": 1.4665852302173733e-11,
+            "free_residual_rel": 9.279538479854383e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 6351.597427199916,
+              "reference_max_MPa": 6316.69580078125,
+              "peak_error": 0.0055252979594726526,
+              "field_relative_l2": 0.19273436143851366,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 6351.597427199916,
+              "reference_max_MPa": 6316.69580078125,
+              "peak_error": 0.0055252979594726526,
+              "field_relative_l2": 0.018562096344717186,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            }
+          },
+          "amr": {
+            "stress": {
+              "max_MPa": 6885.321225523414,
+              "reference_max_MPa": 6316.69580078125,
+              "peak_error": 0.09001944096656289,
+              "field_relative_l2": 0.14139776583677177,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "displacement": {
+              "max_mm": 3.0409403996346134,
+              "reference_max_mm": 2.6374575988742524,
+              "peak_error": 0.1529817203251267,
+              "field_relative_l2": 0.14189456392563826
+            },
+            "cells": 128046,
+            "force_balance_rel": 2.068336822574855e-11,
+            "force_N": [
+              -37799.9999999998,
+              0.0,
+              0.0
+            ],
+            "moment_balance_rel": 6.812880628547352e-12,
+            "free_residual_rel": 9.66888622630936e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 6885.321225523415,
+              "reference_max_MPa": 6316.69580078125,
+              "peak_error": 0.09001944096656311,
+              "field_relative_l2": 0.24820011087428484,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 6885.321225523416,
+              "reference_max_MPa": 6316.69580078125,
+              "peak_error": 0.09001944096656334,
+              "field_relative_l2": 0.12496603342227235,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "target_cells": 128045,
+            "topology_sha256": "5c0c90ad3911ca05c25d5f2da01ce0fa9f38b87816f143e10c772e9a1f7bf09a",
+            "mesh_audit": {
+              "volume": 53826.87213906449,
+              "minimum_tet_volume": 3.190786326026486e-05,
+              "max_relative_parent_volume_error": 3.33510996597397e-13,
+              "original_boundary_faces": 50040,
+              "refined_boundary_faces": 57822
+            }
+          },
+          "peak": {
+            "stress": {
+              "max_MPa": 6550.249947577132,
+              "reference_max_MPa": 6316.69580078125,
+              "peak_error": 0.03697410072636331,
+              "field_relative_l2": 0.1253444104555729,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "displacement": {
+              "max_mm": 2.8495728216413028,
+              "reference_max_mm": 2.6374575988742524,
+              "peak_error": 0.0804241261954648,
+              "field_relative_l2": 0.06968275122683883
+            },
+            "cells": 128045,
+            "force_balance_rel": 2.8959767709298096e-11,
+            "force_N": [
+              -37799.9999999998,
+              0.0,
+              0.0
+            ],
+            "moment_balance_rel": 3.527916501264696e-11,
+            "free_residual_rel": 9.632972918457361e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 6550.249947577131,
+              "reference_max_MPa": 6316.69580078125,
+              "peak_error": 0.03697410072636309,
+              "field_relative_l2": 0.22372814133234317,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 6550.249947577131,
+              "reference_max_MPa": 6316.69580078125,
+              "peak_error": 0.03697410072636309,
+              "field_relative_l2": 0.10129529697888334,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "target_cells": 128045,
+            "topology_sha256": "da812f6d5c6d8687ffc39c18920bad1bda3e2068864d5546e48153a571ed7a73",
+            "mesh_audit": {
+              "volume": 53826.872139064486,
+              "minimum_tet_volume": 3.190786326026486e-05,
+              "max_relative_parent_volume_error": 4.312106227644108e-13,
+              "original_boundary_faces": 50040,
+              "refined_boundary_faces": 57382
+            }
+          },
+          "mix": {
+            "stress": {
+              "max_MPa": 6602.275900700943,
+              "reference_max_MPa": 6316.69580078125,
+              "peak_error": 0.04521036138614942,
+              "field_relative_l2": 0.13360613348346956,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "displacement": {
+              "max_mm": 2.978739628332803,
+              "reference_max_mm": 2.6374575988742524,
+              "peak_error": 0.12939811036363968,
+              "field_relative_l2": 0.1188218781492552
+            },
+            "cells": 128046,
+            "force_balance_rel": 6.454136773499977e-11,
+            "force_N": [
+              -37799.9999999998,
+              0.0,
+              0.0
+            ],
+            "moment_balance_rel": 4.593235339825734e-11,
+            "free_residual_rel": 9.60271465828903e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 6602.275900700943,
+              "reference_max_MPa": 6316.69580078125,
+              "peak_error": 0.04521036138614942,
+              "field_relative_l2": 0.2276183412251184,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 6602.275900700943,
+              "reference_max_MPa": 6316.69580078125,
+              "peak_error": 0.04521036138614942,
+              "field_relative_l2": 0.10626064446987138,
+              "peak_node": 22233,
+              "reference_peak_node": 22233,
+              "peak_distance_mm": 0.0
+            },
+            "target_cells": 128045,
+            "topology_sha256": "bbb93bc0e769634a1075746cf155c118fae6c203137822057a14d52dad127e36",
+            "mesh_audit": {
+              "volume": 53826.87213906449,
+              "minimum_tet_volume": 3.190786326026486e-05,
+              "max_relative_parent_volume_error": 3.33510996597397e-13,
+              "original_boundary_faces": 50040,
+              "refined_boundary_faces": 57840
+            }
+          },
+          "selected_teacher": "peak"
+        }
+      }
+    },
+    "039-069-diag_xz_mm_IS00": {
+      "mesh": {
+        "surface_nodes": 24969,
+        "surface_faces": 50018,
+        "nodes": 27263,
+        "cells": 102926,
+        "surface_volume_mm3": 48311.3804103316,
+        "minimum_cell_volume_mm3": 1.0973611753653285e-05,
+        "volume_mm3": 48311.380410331454,
+        "tetgen_version": "0.8.4",
+        "switches": "pq1.2/10YQ",
+        "topology_sha256": "97ffe7b11edcddf5ee37e569bb3e00f44c69c2fd1a8b0b045f4f7eb95abb7f99",
+        "fixed_nodes": 903,
+        "loaded_nodes": 877
+      },
+      "loads": {
+        "ver": {
+          "base": {
+            "stress": {
+              "max_MPa": 2381.8285022675655,
+              "reference_max_MPa": 2901.015380859375,
+              "peak_error": 0.178967296077558,
+              "field_relative_l2": 0.13557480469215152,
+              "peak_node": 11185,
+              "reference_peak_node": 11182,
+              "peak_distance_mm": 0.14346090188880534
+            },
+            "displacement": {
+              "max_mm": 2.957732028429781,
+              "reference_max_mm": 2.9300344591245473,
+              "peak_error": 0.009452984151425037,
+              "field_relative_l2": 0.006631629543256468
+            },
+            "cells": 102926,
+            "force_balance_rel": 3.780999044650795e-11,
+            "force_N": [
+              0.0,
+              0.0,
+              35600.00000000023
+            ],
+            "moment_balance_rel": 9.325542280802956e-12,
+            "free_residual_rel": 8.438557391081238e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 5826.807224591231,
+              "reference_max_MPa": 2901.015380859375,
+              "peak_error": 1.008540617549274,
+              "field_relative_l2": 0.20458056335743366,
+              "peak_node": 2324,
+              "reference_peak_node": 11182,
+              "peak_distance_mm": 70.75288532238905
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 2920.21509102451,
+              "reference_max_MPa": 2901.015380859375,
+              "peak_error": 0.006618272447575624,
+              "field_relative_l2": 0.024632404458356284,
+              "peak_node": 11182,
+              "reference_peak_node": 11182,
+              "peak_distance_mm": 0.0
+            }
+          },
+          "amr": {
+            "stress": {
+              "max_MPa": 2888.4868057214558,
+              "reference_max_MPa": 2901.015380859375,
+              "peak_error": 0.004318686216068235,
+              "field_relative_l2": 0.13835911992795474,
+              "peak_node": 12075,
+              "reference_peak_node": 11182,
+              "peak_distance_mm": 17.892210348438716
+            },
+            "displacement": {
+              "max_mm": 3.302658541751766,
+              "reference_max_mm": 2.9300344591245473,
+              "peak_error": 0.1271739591549219,
+              "field_relative_l2": 0.12439297869134383
+            },
+            "cells": 128659,
+            "force_balance_rel": 2.487802322565954e-11,
+            "force_N": [
+              0.0,
+              0.0,
+              35600.00000000023
+            ],
+            "moment_balance_rel": 5.6281304062811305e-12,
+            "free_residual_rel": 9.287359288928091e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 5997.469572317717,
+              "reference_max_MPa": 2901.015380859375,
+              "peak_error": 1.0673691052755028,
+              "field_relative_l2": 0.259250975986286,
+              "peak_node": 2324,
+              "reference_peak_node": 11182,
+              "peak_distance_mm": 70.75288532238905
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 3132.498276523525,
+              "reference_max_MPa": 2901.015380859375,
+              "peak_error": 0.0797937498682193,
+              "field_relative_l2": 0.11592272165211029,
+              "peak_node": 11182,
+              "reference_peak_node": 11182,
+              "peak_distance_mm": 0.0
+            },
+            "target_cells": 128658,
+            "topology_sha256": "85b93c3e8fcc4f64614a4aaa406c2b67085000b1d2e904d88ca1f406289063db",
+            "mesh_audit": {
+              "volume": 48311.38041033145,
+              "minimum_tet_volume": 1.0973611753653285e-05,
+              "max_relative_parent_volume_error": 2.390310172017962e-13,
+              "original_boundary_faces": 50018,
+              "refined_boundary_faces": 56996
+            }
+          },
+          "transfer_amr": {
+            "stress": {
+              "max_MPa": 2582.905600676891,
+              "reference_max_MPa": 2901.015380859375,
+              "peak_error": 0.10965463412615539,
+              "field_relative_l2": 0.13254317584092037,
+              "peak_node": 11079,
+              "reference_peak_node": 11182,
+              "peak_distance_mm": 1.499549511944352
+            },
+            "displacement": {
+              "max_mm": 3.104100213933677,
+              "reference_max_mm": 2.9300344591245473,
+              "peak_error": 0.0594074087651304,
+              "field_relative_l2": 0.05806471694756536
+            },
+            "cells": 128659,
+            "force_balance_rel": 2.5048158295877535e-11,
+            "force_N": [
+              0.0,
+              0.0,
+              35600.00000000023
+            ],
+            "moment_balance_rel": 1.8002712567536784e-11,
+            "free_residual_rel": 9.683233333858838e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 8140.814921543781,
+              "reference_max_MPa": 2901.015380859375,
+              "peak_error": 1.806195022355313,
+              "field_relative_l2": 0.2412387715752579,
+              "peak_node": 2324,
+              "reference_peak_node": 11182,
+              "peak_distance_mm": 70.75288532238905
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 2670.3499866570987,
+              "reference_max_MPa": 2901.015380859375,
+              "peak_error": 0.07951195147884593,
+              "field_relative_l2": 0.07294902696031796,
+              "peak_node": 11182,
+              "reference_peak_node": 11182,
+              "peak_distance_mm": 0.0
+            },
+            "target_cells": 128658,
+            "topology_sha256": "f54aecf992f505c3e96b577d0c1a43a1f6c1087b22ac8b7c62b182f0162c429e",
+            "mesh_audit": {
+              "volume": 48311.38041033145,
+              "minimum_tet_volume": 1.0973611753653285e-05,
+              "max_relative_parent_volume_error": 2.7711166694643907e-13,
+              "original_boundary_faces": 50018,
+              "refined_boundary_faces": 55696
+            }
+          },
+          "transfer_selected": {
+            "stress": {
+              "max_MPa": 2541.871939581777,
+              "reference_max_MPa": 2901.015380859375,
+              "peak_error": 0.12379921997214915,
+              "field_relative_l2": 0.13362127154942194,
+              "peak_node": 12075,
+              "reference_peak_node": 11182,
+              "peak_distance_mm": 17.892210348438716
+            },
+            "displacement": {
+              "max_mm": 3.118508725774088,
+              "reference_max_mm": 2.9300344591245473,
+              "peak_error": 0.06432493176406351,
+              "field_relative_l2": 0.06386802577704337
+            },
+            "cells": 128659,
+            "force_balance_rel": 3.0299279828470793e-11,
+            "force_N": [
+              0.0,
+              0.0,
+              35600.00000000023
+            ],
+            "moment_balance_rel": 1.0170858312942275e-11,
+            "free_residual_rel": 9.400763857326712e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 5069.963125862611,
+              "reference_max_MPa": 2901.015380859375,
+              "peak_error": 0.7476512393949195,
+              "field_relative_l2": 0.21563531189682725,
+              "peak_node": 2324,
+              "reference_peak_node": 11182,
+              "peak_distance_mm": 70.75288532238905
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 2968.0851420781596,
+              "reference_max_MPa": 2901.015380859375,
+              "peak_error": 0.02311940903909182,
+              "field_relative_l2": 0.07412842144137399,
+              "peak_node": 11182,
+              "reference_peak_node": 11182,
+              "peak_distance_mm": 0.0
+            },
+            "target_cells": 128658,
+            "topology_sha256": "ef5d5ed4b11ae05c7225b90457be0d829b4e1845bbaec77a65a1def5cccaa13e",
+            "mesh_audit": {
+              "volume": 48311.38041033145,
+              "minimum_tet_volume": 1.0973611753653285e-05,
+              "max_relative_parent_volume_error": 2.6423307986078726e-13,
+              "original_boundary_faces": 50018,
+              "refined_boundary_faces": 56110
+            }
+          },
+          "selected_transfer_beats_amr": false,
+          "amr_transfer_beats_amr": false,
+          "selected_minus_amr_error_points": {
+            "stress": 11.948053375608092,
+            "displacement": -6.28490273908584
+          }
+        },
+        "hor": {
+          "base": {
+            "stress": {
+              "max_MPa": 1947.6180909621257,
+              "reference_max_MPa": 2037.786376953125,
+              "peak_error": 0.044248154277004126,
+              "field_relative_l2": 0.08644219162958137,
+              "peak_node": 18296,
+              "reference_peak_node": 18296,
+              "peak_distance_mm": 0.0
+            },
+            "displacement": {
+              "max_mm": 1.7781911729811228,
+              "reference_max_mm": 1.7711459744638514,
+              "peak_error": 0.003977762769894921,
+              "field_relative_l2": 0.0031804068491682654
+            },
+            "cells": 102926,
+            "force_balance_rel": 1.6216930655088215e-11,
+            "force_N": [
+              -37799.99999999978,
+              0.0,
+              0.0
+            ],
+            "moment_balance_rel": 6.331472983677607e-12,
+            "free_residual_rel": 8.672845664801015e-09,
+            "reproduction_gate": true,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 2917.6809063744586,
+              "reference_max_MPa": 2037.786376953125,
+              "peak_error": 0.4317893864502824,
+              "field_relative_l2": 0.1562293773169794,
+              "peak_node": 2324,
+              "reference_peak_node": 18296,
+              "peak_distance_mm": 137.52662040286467
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 2039.1798397336113,
+              "reference_max_MPa": 2037.786376953125,
+              "peak_error": 0.0006838120012215843,
+              "field_relative_l2": 0.015542514337142444,
+              "peak_node": 18296,
+              "reference_peak_node": 18296,
+              "peak_distance_mm": 0.0
+            }
+          },
+          "amr": {
+            "stress": {
+              "max_MPa": 2216.0667154129424,
+              "reference_max_MPa": 2037.786376953125,
+              "peak_error": 0.0874872560127622,
+              "field_relative_l2": 0.09588243781376024,
+              "peak_node": 18296,
+              "reference_peak_node": 18296,
+              "peak_distance_mm": 0.0
+            },
+            "displacement": {
+              "max_mm": 1.9196924063278167,
+              "reference_max_mm": 1.7711459744638514,
+              "peak_error": 0.08387023656191417,
+              "field_relative_l2": 0.08188170636512301
+            },
+            "cells": 128658,
+            "force_balance_rel": 3.269571638784872e-11,
+            "force_N": [
+              -37799.99999999978,
+              0.0,
+              0.0
+            ],
+            "moment_balance_rel": 8.393099189796512e-12,
+            "free_residual_rel": 9.896944173263625e-09,
+            "reproduction_gate": false,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 2873.1106050283647,
+              "reference_max_MPa": 2037.786376953125,
+              "peak_error": 0.40991746609092905,
+              "field_relative_l2": 0.1908485571878487,
+              "peak_node": 2324,
+              "reference_peak_node": 18296,
+              "peak_distance_mm": 137.52662040286467
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 2290.6610887732745,
+              "reference_max_MPa": 2037.786376953125,
+              "peak_error": 0.12409284637492024,
+              "field_relative_l2": 0.08502546998562499,
+              "peak_node": 18296,
+              "reference_peak_node": 18296,
+              "peak_distance_mm": 0.0
+            },
+            "target_cells": 128658,
+            "topology_sha256": "5932ca34f4ca9c8af18245d35392324289028712847192b685a7aa1e60755f45",
+            "mesh_audit": {
+              "volume": 48311.38041033145,
+              "minimum_tet_volume": 1.0973611753653285e-05,
+              "max_relative_parent_volume_error": 2.5157653738006047e-13,
+              "original_boundary_faces": 50018,
+              "refined_boundary_faces": 57304
+            }
+          },
+          "transfer_amr": {
+            "stress": {
+              "max_MPa": 2105.9955513437694,
+              "reference_max_MPa": 2037.786376953125,
+              "peak_error": 0.03347219078607733,
+              "field_relative_l2": 0.08771139674118993,
+              "peak_node": 18296,
+              "reference_peak_node": 18296,
+              "peak_distance_mm": 0.0
+            },
+            "displacement": {
+              "max_mm": 1.834500876555439,
+              "reference_max_mm": 1.7711459744638514,
+              "peak_error": 0.035770570582566386,
+              "field_relative_l2": 0.03462491838768921
+            },
+            "cells": 128658,
+            "force_balance_rel": 2.8185909658651573e-11,
+            "force_N": [
+              -37799.99999999978,
+              0.0,
+              0.0
+            ],
+            "moment_balance_rel": 5.598238795206164e-12,
+            "free_residual_rel": 8.520600714120507e-09,
+            "reproduction_gate": true,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 3287.321286337867,
+              "reference_max_MPa": 2037.786376953125,
+              "peak_error": 0.6131824824803436,
+              "field_relative_l2": 0.17013902360339392,
+              "peak_node": 2324,
+              "reference_peak_node": 18296,
+              "peak_distance_mm": 137.52662040286467
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 2160.473103672334,
+              "reference_max_MPa": 2037.786376953125,
+              "peak_error": 0.060205882278322465,
+              "field_relative_l2": 0.04887084399146313,
+              "peak_node": 18296,
+              "reference_peak_node": 18296,
+              "peak_distance_mm": 0.0
+            },
+            "target_cells": 128658,
+            "topology_sha256": "819b2968b5aeaef8bf09bfcac025c46f40d6f1c728244711a99329265ce6e73b",
+            "mesh_audit": {
+              "volume": 48311.38041033145,
+              "minimum_tet_volume": 1.0973611753653285e-05,
+              "max_relative_parent_volume_error": 2.6423307986078726e-13,
+              "original_boundary_faces": 50018,
+              "refined_boundary_faces": 55762
+            }
+          },
+          "transfer_selected": {
+            "stress": {
+              "max_MPa": 2014.483876449713,
+              "reference_max_MPa": 2037.786376953125,
+              "peak_error": 0.01143520280975352,
+              "field_relative_l2": 0.08818716594196047,
+              "peak_node": 18296,
+              "reference_peak_node": 18296,
+              "peak_distance_mm": 0.0
+            },
+            "displacement": {
+              "max_mm": 1.8355804208391489,
+              "reference_max_mm": 1.7711459744638514,
+              "peak_error": 0.036380087979367426,
+              "field_relative_l2": 0.0379334857576109
+            },
+            "cells": 128658,
+            "force_balance_rel": 2.5668856396472413e-11,
+            "force_N": [
+              -37799.99999999978,
+              0.0,
+              0.0
+            ],
+            "moment_balance_rel": 1.1951031984081458e-11,
+            "free_residual_rel": 9.947143477840582e-09,
+            "reproduction_gate": true,
+            "arithmetic_mean_element_vm": {
+              "max_MPa": 2948.821757370602,
+              "reference_max_MPa": 2037.786376953125,
+              "peak_error": 0.4470710918087728,
+              "field_relative_l2": 0.16884169801798166,
+              "peak_node": 2324,
+              "reference_peak_node": 18296,
+              "peak_distance_mm": 137.52662040286467
+            },
+            "volume_mean_element_vm": {
+              "max_MPa": 2111.5122607485614,
+              "reference_max_MPa": 2037.786376953125,
+              "peak_error": 0.03617939771766965,
+              "field_relative_l2": 0.05111596161758391,
+              "peak_node": 18296,
+              "reference_peak_node": 18296,
+              "peak_distance_mm": 0.0
+            },
+            "target_cells": 128658,
+            "topology_sha256": "0e98a69f8b25f3c7e2ffff1721bf1abcd2ffd1910beb8096fea955cd883732e1",
+            "mesh_audit": {
+              "volume": 48311.38041033145,
+              "minimum_tet_volume": 1.0973611753653285e-05,
+              "max_relative_parent_volume_error": 2.7711166694643907e-13,
+              "original_boundary_faces": 50018,
+              "refined_boundary_faces": 56220
+            }
+          },
+          "selected_transfer_beats_amr": true,
+          "amr_transfer_beats_amr": true,
+          "selected_minus_amr_error_points": {
+            "stress": -7.605205320300867,
+            "displacement": -4.749014858254674
+          }
+        }
+      }
+    }
+  },
+  "held_out_part_pass": false,
+  "base_reproduction_all_pass": false,
+  "qualified_transfer_pass": false,
+  "diagnostic_recovery_base_pass_counts": {
+    "stress": 1,
+    "arithmetic_mean_element_vm": 0,
+    "volume_mean_element_vm": 4
+  }
+}

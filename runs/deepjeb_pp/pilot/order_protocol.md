@@ -1,0 +1,9 @@
+# Independent check of FE order on the held-out DeepJEB++ bracket
+
+Registered separately after inspecting development P1 recovery diagnostics and before running any P2 solve on DeepJEB++. Keep the published P1 comparison and all of its acceptance conditions. Ask whether the stress used for scoring remains stable when we enrich the approximation on exactly the same polyhedral geometry.
+
+On the held-out part 039-069-diag_xz_mm_IS00 and both original loads, use straight-sided quadratic tetrahedra on (1) the reconstructed base mesh and (2) a conforming mesh with 25% more cells, marked by the maximum baseline P2 nodal stress of each element. Apply the original equal forces to the original lug nodes. Fix additional quadratic nodes on complete clamped faces. Keep the tensor-recovery convention of the registered primary pilot. Read maxima only at the common original public surface nodes. Report the volume-mesh node count, peak stress, peak coordinates, displacement and surface stress 95th percentile on each level. A descriptive two-level stability check requires stress change ≤5%, maximum displacement change ≤1%, and location shift ≤2 mm. This does not establish continuum convergence, especially for the published pointwise loads and stress concentrations at constraints. The check does not change the teacher, change the test designs or fit parameters to the test answers.
+
+## Numerical solver note
+
+On the enriched vertical-load mesh the iterative solution stopped after its 1,000-iteration limit. We switched all four high-order calculations to the PARDISO symmetric direct solver (PyPardiso 0.4.7) on the same assembled equations and kept the acceptance thresholds. Check the full free-DOF residual and the force and moment balances after solving. The direct solver also matched SciPy SuperLU on a separate quadratic elasticity check. This change affects only the independent order-sensitivity diagnostic.

@@ -1,0 +1,126 @@
+{
+  "phase": "development teacher headroom",
+  "n_cases": 4,
+  "n_geometries": 2,
+  "n_passed": 2,
+  "required_passes": 3,
+  "passed": false,
+  "cases": {
+    "1101_0": {
+      "passed": true,
+      "strong": "amr3",
+      "best": "zone0_0.4",
+      "matched_elements": [
+        4928,
+        5034
+      ],
+      "peak_gain": 0.05743293350765766,
+      "threshold": 0.02,
+      "coarse_reference_gain": 0.05758795469093814,
+      "strong_errors": {
+        "peak": 0.23234398049562655,
+        "energy": 0.003594938514339896,
+        "tip": 0.06107796977391211
+      },
+      "teacher_errors": {
+        "peak": 0.1749110469879689,
+        "energy": 0.0026623736815689636,
+        "tip": 0.06977057713408921
+      },
+      "reference": {
+        "peak": 0.002691902918108169,
+        "energy": 0.0005365493096451956,
+        "location": 0.011804517154255328,
+        "passed": true
+      },
+      "failures": {}
+    },
+    "1101_1": {
+      "passed": true,
+      "strong": "amr10",
+      "best": "distal_holes",
+      "matched_elements": [
+        4956,
+        4797
+      ],
+      "peak_gain": 0.030493750925107088,
+      "threshold": 0.02560962970300107,
+      "coarse_reference_gain": 0.030889282468005708,
+      "strong_errors": {
+        "peak": 0.2374673746131123,
+        "energy": 0.013907409643181712,
+        "tip": 0.06835576987448454
+      },
+      "teacher_errors": {
+        "peak": 0.2069736236880052,
+        "energy": 0.014330548947171673,
+        "tip": 0.07638706086511188
+      },
+      "reference": {
+        "peak": 0.012804814851500534,
+        "energy": 0.0004815174803316502,
+        "location": 0.0012596390875628985,
+        "passed": true
+      },
+      "failures": {}
+    },
+    "1102_0": {
+      "passed": false,
+      "strong": "amr10",
+      "best": "distal_holes",
+      "matched_elements": [
+        5146,
+        4945
+      ],
+      "peak_gain": 0.012014458101811787,
+      "threshold": 0.026353359274904342,
+      "coarse_reference_gain": 0.012174882629848782,
+      "strong_errors": {
+        "peak": 0.1990459285363153,
+        "energy": 0.004730356532512525,
+        "tip": 0.06516465989899861
+      },
+      "teacher_errors": {
+        "peak": 0.18703147043450352,
+        "energy": 0.004434339846730362,
+        "tip": 0.0703461675565784
+      },
+      "reference": {
+        "peak": 0.013176679637452171,
+        "energy": 0.0002667675638872158,
+        "location": 0.008929046419630535,
+        "passed": true
+      },
+      "failures": {}
+    },
+    "1102_1": {
+      "passed": false,
+      "strong": "amr10",
+      "best": "distal",
+      "matched_elements": [
+        4967,
+        5007
+      ],
+      "peak_gain": 0.006897770554522564,
+      "threshold": 0.02,
+      "coarse_reference_gain": 0.006876440018735108,
+      "strong_errors": {
+        "peak": 0.20744257914785957,
+        "energy": 0.014546675342659077,
+        "tip": 0.06656630943753095
+      },
+      "teacher_errors": {
+        "peak": 0.200544808593337,
+        "energy": 0.014063294053898057,
+        "tip": 0.07152209699929404
+      },
+      "reference": {
+        "peak": 0.0031019736563266953,
+        "energy": 0.0002717594603075524,
+        "location": 0.003559881410968721,
+        "passed": true
+      },
+      "failures": {}
+    }
+  }
+}

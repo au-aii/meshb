@@ -1,0 +1,199 @@
+{
+  "source": "https://huggingface.co/datasets/KAIST-SmartDesignLab/DeepJEB/resolve/160424ca2a5095315ff9ead8a5fc36d2667fd3c6/",
+  "revision": "160424ca2a5095315ff9ead8a5fc36d2667fd3c6",
+  "license": "ODC-By 1.0",
+  "citation": "Hong et al., J. Mech. Des., 147 (2025), 041703. doi:10.1115/1.4067089",
+  "selection": "first complete file members per geometry/deck/field archive, in original tar order",
+  "design_ids": [
+    "10_30",
+    "10_421",
+    "10_460",
+    "10_492",
+    "10_58",
+    "10_80",
+    "101_428",
+    "101_479"
+  ],
+  "files": {
+    "BRep": [
+      {
+        "path": "BRep/10_30.step",
+        "bytes": 21745650,
+        "sha256": "2219fc8b8f40bf1cb9f16d3f40d42e60a1cd041f7c80ca2835cc10f8fcbc78a6"
+      },
+      {
+        "path": "BRep/10_421.step",
+        "bytes": 14205387,
+        "sha256": "5afc7a3d718444726cd066a6bff0c6a2e18a160d77607e120f10ce360857cc50"
+      },
+      {
+        "path": "BRep/10_460.step",
+        "bytes": 14044210,
+        "sha256": "9f5d91261111eaafe3162bfa2073f653249b940edd6e310b48345a262a6ea0b4"
+      },
+      {
+        "path": "BRep/10_492.step",
+        "bytes": 14351124,
+        "sha256": "33df577b29f8c900dcbd5129a92db1e403a6ad060b5f34f95d2256d414303934"
+      },
+      {
+        "path": "BRep/10_58.step",
+        "bytes": 20930099,
+        "sha256": "4e1668b0e993324163c9d5244771cbed2b7d678f9bb056ddc714308bfcb9d311"
+      },
+      {
+        "path": "BRep/10_80.step",
+        "bytes": 16303042,
+        "sha256": "1d0d75f5a3ecf7aeeef22386fab33560846b04552a8378dc1ed7334afe4b6a4c"
+      },
+      {
+        "path": "BRep/101_428.step",
+        "bytes": 24830966,
+        "sha256": "79eebd285ee1b9e7b928c6063371d14a210ed9d525e914eedb5f497f7c48a787"
+      },
+      {
+        "path": "BRep/101_479.step",
+        "bytes": 20061104,
+        "sha256": "f3c42d081f2c1be08cf512f065cff9a0a564089eb0893f60c37f732cd6e27e83"
+      }
+    ],
+    "SolverDeck": [
+      {
+        "path": "SolverDeck/10_30.fem",
+        "bytes": 22145031,
+        "sha256": "63868bb79aa2ee04d83720fb684455b5e7af8d0ae8725c8fbce9bb46c74c020c"
+      },
+      {
+        "path": "SolverDeck/10_421.fem",
+        "bytes": 26855445,
+        "sha256": "c49e1a648319a0e0a7cee7069ff9fad4f29d887d9dafe1b71f969ae95a55edd7"
+      },
+      {
+        "path": "SolverDeck/10_460.fem",
+        "bytes": 28402274,
+        "sha256": "6a72ef3a86a31062ac0b37401b071320bb5c766ec792de0e5f11f3cb296a40a9"
+      },
+      {
+        "path": "SolverDeck/10_492.fem",
+        "bytes": 30263386,
+        "sha256": "e0292668d46e42f4b227036b69c0e5999fe64ac117e603ba6f6b33e4a339ce74"
+      },
+      {
+        "path": "SolverDeck/10_58.fem",
+        "bytes": 36260599,
+        "sha256": "990650abf6ed03bf0a8e9fbded14fbec4d4cecbb0bb6e4ee587710525c7eb68f"
+      },
+      {
+        "path": "SolverDeck/10_80.fem",
+        "bytes": 22818010,
+        "sha256": "04d9b97743995a3b7ed4bcccb773b462db6628c370e1c31fd003dc98a1a99909"
+      },
+      {
+        "path": "SolverDeck/101_428.fem",
+        "bytes": 38332342,
+        "sha256": "c6dbde78f7c81c826de646bcf862ad3b56a8609d05acd651ac761fdaa639132f"
+      },
+      {
+        "path": "SolverDeck/101_479.fem",
+        "bytes": 25331873,
+        "sha256": "fbe4b4704942c775f776728a6cf0972846fbe79408a546a334da6b2663ef25f3"
+      }
+    ],
+    "Field": [
+      {
+        "path": "Field/10_30.csv",
+        "bytes": 49633748,
+        "sha256": "9df985bfd44edce616a1677a7e05fbc294bac4c9ec699fa0a130301e92818a33"
+      },
+      {
+        "path": "Field/10_421.csv",
+        "bytes": 59101159,
+        "sha256": "cedbb41b9b1b5a5d34452f97b54a2faf1e17c442b9e9b6c9a227fcd03565b543"
+      },
+      {
+        "path": "Field/10_460.csv",
+        "bytes": 62467278,
+        "sha256": "7b80c2032aa53b9dcde38745306d13cef5abc7ef34306a46ef0c8baa3536313d"
+      },
+      {
+        "path": "Field/10_492.csv",
+        "bytes": 66264917,
+        "sha256": "8e809beb9f79c62b9bf179083d11a7f7085866b8efdfb0e88963dbeb969299a1"
+      },
+      {
+        "path": "Field/10_58.csv",
+        "bytes": 79233090,
+        "sha256": "3beb5ecaee78fee47b07714a09884a575cd6adedf54a4f8ead16a1826ae61c79"
+      },
+      {
+        "path": "Field/10_80.csv",
+        "bytes": 50649943,
+        "sha256": "147ea56245aaf845be75c07fd7dacfb5f78881e91da1f7513f11c08b62557f2a"
+      },
+      {
+        "path": "Field/101_428.csv",
+        "bytes": 84244478,
+        "sha256": "46ddc8086e1897edd9db72198f01914ec7e75b373173bc39a30c6aee7847e01f"
+      },
+      {
+        "path": "Field/101_479.csv",
+        "bytes": 56115759,
+        "sha256": "63478011edf29457ba5c52b2cb0b1cbd14d3d1b2e5138b5ded40547829eab5fa"
+      }
+    ],
+    "Scalar": [
+      {
+        "path": "Scalar/bracket_labels.csv",
+        "bytes": 1012692,
+        "sha256": "ad61fedc69d73a14b96f361cdf0d29e866d306f804220f9f925dc8b65e5ef4a6"
+      }
+    ],
+    "Metadata": [
+      {
+        "path": "Metadata/test_split_latent.json",
+        "bytes": 2394,
+        "sha256": "f66c9813b3964a3ef020a0d0b572addecfe2b532154137fea415be7d824228ea"
+      },
+      {
+        "path": "Metadata/test_split_performance.json",
+        "bytes": 2392,
+        "sha256": "7c67b6866c3c5d06247ad2295ff645ea15527a58c372f3aea27abd909b480bc8"
+      },
+      {
+        "path": "Metadata/test_split_random.json",
+        "bytes": 2512,
+        "sha256": "525a6cdfd15315f382f99920a3953e53d8e65d2c88f3d20a6f682202a8da48cc"
+      },
+      {
+        "path": "Metadata/train_split_latent.json",
+        "bytes": 22538,
+        "sha256": "bc393778d80b949b808f42dee9bd4414d432aee6ead9cc31c8c9fcead151a96b"
+      },
+      {
+        "path": "Metadata/train_split_performance.json",
+        "bytes": 25003,
+        "sha256": "c163e3b43f5846170b1c9947d11c37521d5df37567526163cc2cca8a0edc0a68"
+      },
+      {
+        "path": "Metadata/train_split_random.json",
+        "bytes": 22420,
+        "sha256": "8ae895ad70448b0699ecf7211a32224fe4cdbaf685018617a16ba1c25df75f1d"
+      }
+    ]
+  },
+  "upstream": "https://dataset.narnia.ai/deepjeb.html",
+  "license_file": {
+    "remote": "LICENSE.txt",
+    "path": "DEEPJEB_LICENSE.txt",
+    "bytes": 21265,
+    "sha256": "d074df1bf61a2196b4be7c04633c9fb4973266f6fcaefd876492a9983fa72385"
+  },
+  "archive_prefix_bytes": {
+    "BRep": 50331648,
+    "SolverDeck": 100663296,
+    "Field": 301989888,
+    "Scalar": 1048576,
+    "Metadata": 1048576
+  },
+  "provenance": "The official KAIST mirror of DeepJEB v1.0, a synthetic design dataset derived from SimJEB. Fields are published nodal values from second-order tetrahedral FE simulations. Deck units are millimetres, tonnes, newtons and seconds. Published signed von Mises stresses are in MPa, displacements in mm. The two tokens in each design ID are treated as identifiers; the distributed metadata contains split files but no explicit parent or cluster labels."
+}

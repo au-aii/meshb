@@ -1,0 +1,142 @@
+import math
+import os
+import traceback
+from pathlib import Path
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+
+V = App.Vector
+out = Path(os.environ["ROD_CAD_OUTPUT"])
+center_distance = 145
+big_bore_radius = 27
+small_bore_radius = 12
+section_gap = 0.24
+
+
+def cylinder(radius, length, x, y, z, axis=V(0, 0, 1)):
+    return Part.makeCylinder(radius, length, V(x, y, z), axis)
+
+
+def cheek(z, depth, top):
+    def curve(points):
+        spline = Part.BezierCurve()
+        spline.setPoles([V(x, y, z) for x, y in points])
+        return spline.toShape()
+
+    bottom = [(x, -y) for x, y in reversed(top)]
+    edges = [
+        curve(top),
+        Part.makeLine(V(*top[-1], z), V(*bottom[0], z)),
+        curve(bottom),
+        Part.makeLine(V(*bottom[-1], z), V(*top[0], z)),
+    ]
+    return Part.Face(Part.Wire(edges)).extrude(V(0, 0, depth))
+
+
+def chamfered_bore(radius, x, half_width, chamfer):
+    straight = cylinder(radius, 2 * half_width + 2, x, 0, -half_width - 1)
+    upper = Part.makeCone(
+        radius, radius + chamfer, chamfer, V(x, 0, half_width - chamfer)
+    )
+    lower = Part.makeCone(radius + chamfer, radius, chamfer, V(x, 0, -half_width))
+    return straight.fuse(upper).fuse(lower)
+
+
+def hex_head(x, y, z, radius, length):
+    points = [
+        V(x, y + radius * math.cos(i * math.pi / 3),
+          z + radius * math.sin(i * math.pi / 3))
+        for i in range(6)
+    ]
+    return Part.Face(Part.makePolygon(points + [points[0]])).extrude(V(length, 0, 0))
+
+
+def feature(doc, name, label, shape, color):
+    assert shape.isValid() and len(shape.Solids) == 1, name
+    item = doc.addObject("Part::Feature", name)
+    item.Label = label
+    item.Shape = shape
+    item.ViewObject.ShapeColor = color
+    item.ViewObject.LineColor = (0.12, 0.12, 0.13)
+    item.ViewObject.DisplayMode = "Flat Lines"
+    return item
+
+
+try:
+    doc = App.newDocument("ConnectingRod")
+    doc.Label = "Connecting rod — photo study"
+    x = center_distance
+    steel = (0.70, 0.72, 0.75)
+    outer_web = [(7, 16), (60, 7), (95, 7), (125, 25)]
+    recess = [(19, 9), (60, 4.8), (91, 4.8), (115, 16)]
+
+    small_end = cylinder(19, 24, 0, 0, -12)
+    big_end = cylinder(36, 28, x, 0, -14)
+    forging = small_end.fuse(cheek(-9, 18, outer_web)).fuse(big_end)
+    for side in (-1, 1):
+        y = side * 33
+        boss = cylinder(8, 42, x - 13, y, 0, V(1, 0, 0))
+        forging = forging.fuse(boss)
+        forging = forging.cut(cylinder(4.2, 44, x - 14, y, 0, V(1, 0, 0)))
+
+    forging = forging.cut(cheek(3.6, 7, recess)).cut(cheek(-10.6, 7, recess))
+    forging = forging.cut(chamfered_bore(big_bore_radius, x, 14, 1.25))
+    forging = forging.cut(cylinder(14, 26, 0, 0, -13)).removeSplitter()
+    split = x + 1.5
+    rod = forging.common(
+        Part.makeBox(split - section_gap / 2 + 30, 100, 40, V(-30, -50, -20))
+    ).removeSplitter()
+    cap = forging.common(
+        Part.makeBox(50, 100, 40, V(split + section_gap / 2, -50, -20))
+    ).removeSplitter()
+
+    bush = cylinder(14, 23.8, 0, 0, -11.9)
+    bush = bush.cut(chamfered_bore(small_bore_radius, 0, 11.9, 0.45))
+    bush = bush.cut(cylinder(1, 4, 0, 11, 0, V(0, 1, 0))).removeSplitter()
+    pieces = [
+        feature(doc, "Rod", "Forged rod", rod, steel),
+        feature(doc, "Cap", "Big-end cap", cap, steel),
+        feature(doc, "Bushing", "Small-end bushing", bush, (0.82, 0.63, 0.29)),
+    ]
+    for i, side in enumerate((-1, 1), 1):
+        y = side * 33
+        shank = cylinder(4, 40, x - 10, y, 0, V(1, 0, 0))
+        collar = cylinder(6.1, 1.8, x + 29, y, 0, V(1, 0, 0))
+        bolt = shank.fuse(collar).fuse(hex_head(x + 30.8, y, 0, 5.7, 4.2))
+        pieces.append(feature(doc, "Bolt" + str(i), "Cap bolt " + str(i),
+                              bolt.removeSplitter(), (0.28, 0.30, 0.34)))
+
+    for index, first in enumerate(pieces):
+        for second in pieces[index + 1:]:
+            assert first.Shape.common(second.Shape).Volume < 1e-6, (first.Name, second.Name)
+    for part in pieces:
+        assert not part.Shape.isInside(V(0, 0, 0), 1e-7, False)
+        assert not part.Shape.isInside(V(x, 0, 0), 1e-7, False)
+    assert rod.isInside(V(65, 0, 0), 1e-7, False)
+    assert not rod.isInside(V(65, 0, 6), 1e-7, False)
+
+    doc.recompute()
+    view = Gui.activeDocument().activeView()
+    view.setCameraOrientation(App.Rotation(25, 0, 30).Q)
+    view.fitAll()
+    Gui.updateGui()
+    model = out / "connecting-rod.FCStd"
+    assert not model.exists()
+    doc.saveAs(str(model))
+    App.closeDocument(doc.Name)
+    reopened = App.openDocument(str(model))
+    for name in ("Rod", "Cap", "Bushing", "Bolt1", "Bolt2"):
+        shape = reopened.getObject(name).Shape
+        assert shape.isValid() and len(shape.Solids) == 1, name
+    view = Gui.activeDocument().activeView()
+    view.setCameraOrientation(App.Rotation(25, 0, 30).Q)
+    view.fitAll()
+    Gui.updateGui()
+    view.saveImage(str(out / "preview.png"), 1200, 800, "Current")
+    (out / "verification.txt").write_text(
+        "PASS: 5 valid single solids after reopen; no overlapping volumes; both bores and web recess checked."
+    )
+except Exception:
+    (out / "verification.txt").write_text(traceback.format_exc())

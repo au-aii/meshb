@@ -17,7 +17,18 @@
   </aside>
   <div class="outputs">
    <div id="status" role="status" aria-live="polite"></div>
-   <section class="field-section"><div class="section-heading"><h2>meshbが予測する、細かさの配分</h2><span id="field-time"></span></div><canvas id="field" width="960" height="480" aria-label="穴あき板の予測サイズ場断面"></canvas><div class="legend"><span>黒：細かい　白：粗い</span><label>断面 z <input id="slice" type="range" min="0" max="11" value="5"><output id="slice-value"></output></label></div><p class="help">相対要素寸法の断面です。応力画像や四面体メッシュではありません。ここでは要素数合わせ・FEM解析を行っていません。</p></section>
+   <section class="field-section"><div class="section-heading"><h2>meshbが予測する、細かさの配分</h2><span id="field-time"></span></div>
+    <div class="view-bar">
+     <fieldset class="segmented"><legend>表示の形</legend><input type="radio" name="view-dim" id="view-2d" autocomplete="off" checked><label for="view-2d">断面</label><input type="radio" name="view-dim" id="view-3d" autocomplete="off"><label for="view-3d">3D</label></fieldset>
+     <fieldset class="segmented"><legend>色の付け方</legend><input type="radio" name="view-fill" id="view-smooth" autocomplete="off" checked><label for="view-smooth">なめらか（補間）</label><input type="radio" name="view-fill" id="view-cells" autocomplete="off"><label for="view-cells">セル</label></fieldset>
+     <fieldset class="segmented" id="view-3d-options" hidden><legend>3Dで見せるもの</legend><input type="radio" name="view-solid" id="view-surface" autocomplete="off" checked><label for="view-surface">外面</label><input type="radio" name="view-solid" id="view-slices" autocomplete="off"><label for="view-slices">3断面</label></fieldset>
+     <button type="button" id="view-reset" class="quiet" hidden>視点を戻す</button>
+    </div>
+    <canvas id="field" width="960" height="480" aria-label="穴あき板の予測サイズ場断面"></canvas><canvas id="field3d" tabindex="0" hidden aria-label="穴あき板の予測サイズ場の3D表示。ドラッグまたは矢印キーで回転"></canvas><p id="field3d-fallback" class="unavailable" hidden>この環境では3D表示（WebGL2）を使えません。「断面」で見てください。</p>
+    <div class="legend"><div class="colorbar"><span>細かい</span><canvas id="colorbar" width="256" height="1" aria-hidden="true"></canvas><span>粗い</span></div><label>断面 z <input id="slice" type="range" min="0" max="11" value="5"><output id="slice-value"></output></label></div>
+    <p class="help">相対要素寸法の分布です。応力画像や四面体メッシュではありません。ここでは要素数合わせ・FEM解析を行っていません。</p>
+    <p class="help">色は相対要素寸法の対数（材料部分の平均が0）で、−2〜+1に色を割り当て、範囲外は両端の色で描きます。「なめらか」は12×32×64のモデル出力を表示用に補間したもので、予測そのものの解像度は上がりません。「セル」は出力の1マスをそのまま描きます。</p>
+    <p class="help" id="field3d-note" hidden>3Dはドラッグか矢印キーで回転します。「外面」では選んだ断面zの高さを線で示し、左端の濃い板で固定面を表します。「3断面」ではいちばん下・選んだ断面（黒い枠）・いちばん上を並べ、厚さ方向を3倍に拡大しています。穴の内側のセルは計算対象外のため、補間と3Dでは近くのセルの値で埋めて描いています。</p></section>
    <section><div class="section-heading"><h2>直接予測する応答</h2><span id="direct-time"></span></div><div id="responses"></div><p class="help">数値は無次元。形状と荷重だけから予測し、FEMは解いていません。</p></section>
    <section id="archive"><h2>同じ入力をFEMで確かめた記録</h2><div id="archive-content"></div></section>
   </div>
@@ -27,5 +38,5 @@
  <section class="limits"><h2>使える条件と、まだできないこと</h2><ul><li>幅2・高さ1・厚さ0.4の板、2個の円形貫通穴、圧縮性neo-Hookean材料。E=1、ν=0.3、右面の公称表面力の大きさ0.012、左面固定。</li><li>任意のCAD・材料変更・接触・塑性・破壊・時間発展・ゲームのリアルタイム物理には対応していません。</li><li>範囲外の表示は、入力が訓練値の最小〜最大を超えたという意味だけです。範囲内でも高精度とは限りません。</li><li>ライブのmeshbはseed 0のサイズ場。比較表の全体成績は3シード平均。MLPも選んだ1シードを単独推論し、アンサンブルしていません。</li><li>保存済み48条件以外に対するmeshbの応力・変位や、正解との誤差は、このデモでは計算していません。</li></ul></section>
 </main>
 <footer><span>meshb research demo · MIT</span><nav><a href="MODEL_CARD.md">Model card</a><a href="DATA_CARD.md">Data card</a><a href="manifest.json">配布物の由来</a><a href="https://github.com/au-aii/meshb/pull/30">実験と再現手順</a><a href="LICENSE">ライセンス</a></nav></footer>
-<script src="runtime.js"></script><script src="app.js"></script>
+<script src="runtime.js"></script><script src="view.js"></script><script src="app.js"></script>
 </body></html>

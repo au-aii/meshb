@@ -1,0 +1,24 @@
+{
+  "input_hash": "af13e7763456d578847164faccf2b53caebccc61cb2c2d57c2df1a8c7fa9aba1",
+  "model_hash": "d3651c7544c3b49622ccc3a3a88ef263149392cc6cd915d70cb5f1f5efe564c7",
+  "elements": [
+    [
+      0,
+      0,
+      657
+    ],
+    [
+      1,
+      0,
+      1619
+    ],
+    [
+      2,
+      0,
+      4795
+    ]
+  ],
+  "valid": true,
+  "mesh_hash": "7640043867f544a1ccd7b25585fa5a74f8c848a5883f5721703d51e0f6e73c35",
+  "seconds": 0.46027919999323785
+}

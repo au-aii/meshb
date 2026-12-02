@@ -12,7 +12,7 @@ assert.equal(Object.keys(data.examples).length,48);
 assert.equal(mesh.templates.length,20);
 assert.equal(fs.statSync(path.join(base,'templates.bin')).size,mesh.templates.length*mesh.dims.reduce((a,b)=>a*b,1)*4);
 assert.equal(model.candidates.length,4);
-for(const name of ['index.html','runtime.js','app.js','style.css','README.md','MODEL_CARD.md','DATA_CARD.md','LICENSE']){
+for(const name of ['index.html','runtime.js','view.js','app.js','style.css','README.md','MODEL_CARD.md','DATA_CARD.md','LICENSE']){
  const text=fs.readFileSync(path.join(base,name),'utf8');
  assert.ok(!/[A-Z]:[\\/]+Users[\\/]/i.test(text),`local user path in ${name}`);
 }

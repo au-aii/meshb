@@ -1,5 +1,7 @@
 # コンロッドの3Dメッシュをどう切るか
 
+[Googleスライドで結果を見る（全12枚）](https://docs.google.com/presentation/d/1T07O360nVTjpgPmO5c7NYYf0hLGr_B5yomSLDj23ySA/edit) ・ [PowerPoint版](rod-study.pptx)
+
 写真をもとに作成した [FreeCADモデル](../../cad/connecting-rod/connecting-rod.FCStd) の本体を、Gmshの四面体に分割して解いた。比較したいのは「同じ要素数を使えるとき、どこを細かくすれば、部品の変位と応力の両方がよく合うか」。もう一つの問いは「荷重を変えて何度も解くとき、既存の計算法でどこまで速くできるか」。
 
 **同じ部品の荷重方向を変える4問では、2方向の粗い解析から作ったメッシュを使い回すと、準備から最後のFEMまで3.92秒で済んだ。** 荷重に合わせて学習器が毎回メッシュを切る方法は21.60秒。2種類の参照で比較した4問すべてで、2指標のうち大きい方の誤差の悪化は最大0.13ポイントだった。以下に、個々の応力誤差と比べた場合の違いも示す。
@@ -84,3 +86,5 @@
 4. 学習・直接生成は `python scripts/rod_learned_sizing.py --run`。
    固定メッシュとの4問比較は `python scripts/rod_reusable_mesh.py --run` で実行する。
 5. 要素数±1%追試は配布した参照JSONのハッシュ（計時情報を含む）を照合する。手順2・3とは別の専用コピーで、配布時の `runs/rod1_final/60_50000_uniform.json`、`60_100000_uniform.json`、`results.json` をそのまま保持する。4条件を新しく計測する場合はこのコピーの `runs/rod_seeded/validation.json` だけを退避してから `python scripts/rod_seeded_replay.py prepare`、`python scripts/rod_seeded_replay.py run`、`python scripts/rod_seeded_replay.py check` を順に実行する。配布結果の照合だけなら、退避せず最後の `check` を実行する。
+
+スライドはGoogleスライドまたはPowerPointで編集できる。計測JSONから再生成する場合は、CodexのPresentationsスキルのランタイム（`PRESENTATIONS_SKILL_DIR` と `PRESENTATIONS_PYTHON`）で `node docs/rod-study/make_deck.mjs --rod1 --validate-draft` を実行する。

@@ -73,4 +73,4 @@ Claude Code の `/research-goal` と同じ手順（原本：`.claude/commands/re
 ## 参照
 
 - 研究計画書：https://claude.ai/artifact/Vd3Yo4u11x93B8Z7nHJEfR
-- スライド（Google Drive、meshb フォルダ）：https://drive.google.com/drive/folders/11PjpWEwev9IDLKNAG9vtPvXd8Qu_klT_
+- 発表資料は [Google Drive の meshb フォルダ](https://drive.google.com/drive/folders/11PjpWEwev9IDLKNAG9vtPvXd8Qu_klT_) のGoogleスライドを正本とする。作成・更新した資料への直接リンクをREADMEの「発表資料」に掲載する。

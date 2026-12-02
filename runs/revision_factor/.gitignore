@@ -1,0 +1,3 @@
+# Field arrays are reproducible from the archived training bank and JSON coefficients.
+*.npy
+.writer.lock

@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="739.8pt" height="313.776pt" viewBox="0 0 739.8 313.776" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T15:30:22.790763</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 313.776 
+L 739.8 313.776 
+L 739.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 13.338 104.7744 
+L 129.402 104.7744 
+Q 133.308 104.7744 133.308 100.8936 
+L 133.308 57.6504 
+Q 133.308 53.7696 129.402 53.7696 
+L 13.338 53.7696 
+Q 9.432 53.7696 9.432 57.6504 
+L 9.432 100.8936 
+Q 9.432 104.7744 13.338 104.7744 
+z
+" clip-path="url(#p2640c56981)" style="fill: #f5f5f5; stroke: #333333; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 163.998 104.7744 
+L 291.222 104.7744 
+Q 295.128 104.7744 295.128 100.8936 
+L 295.128 57.6504 
+Q 295.128 53.7696 291.222 53.7696 
+L 163.998 53.7696 
+Q 160.092 53.7696 160.092 57.6504 
+L 160.092 100.8936 
+Q 160.092 104.7744 163.998 104.7744 
+z
+" clip-path="url(#p2640c56981)" style="fill: #f5f5f5; stroke: #333333; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 325.818 104.7744 
+L 453.042 104.7744 
+Q 456.948 104.7744 456.948 100.8936 
+L 456.948 57.6504 
+Q 456.948 53.7696 453.042 53.7696 
+L 325.818 53.7696 
+Q 321.912 53.7696 321.912 57.6504 
+L 321.912 100.8936 
+Q 321.912 104.7744 325.818 104.7744 
+z
+" clip-path="url(#p2640c56981)" style="fill: #f5f5f5; stroke: #333333; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 493.218 104.7744 
+L 704.142 104.7744 
+Q 708.048 104.7744 708.048 100.8936 
+L 708.048 57.6504 
+Q 708.048 53.7696 704.142 53.7696 
+L 493.218 53.7696 
+Q 489.312 53.7696 489.312 57.6504 
+L 489.312 100.8936 
+Q 489.312 104.7744 493.218 104.7744 
+z
+" clip-path="url(#p2640c56981)" style="fill: #f5f5f5; stroke: #333333; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 131.958501 79.272 
+Q 146.69816 79.272 160.207982 79.272 
+" clip-path="url(#p2640c56981)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 155.407982 76.872 
+L 160.207982 79.272 
+L 155.407982 81.672 
+z
+" clip-path="url(#p2640c56981)" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 293.778501 79.272 
+Q 308.51816 79.272 322.027982 79.272 
+" clip-path="url(#p2640c56981)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 317.227982 76.872 
+L 322.027982 79.272 
+L 317.227982 81.672 
+z
+" clip-path="url(#p2640c56981)" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 455.59782 79.272 
+Q 473.126801 79.272 489.425946 79.272 
+" clip-path="url(#p2640c56981)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 484.625946 76.872 
+L 489.425946 79.272 
+L 484.625946 81.672 
+z
+" clip-path="url(#p2640c56981)" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 13.338 248.9184 
+L 129.402 248.9184 
+Q 133.308 248.9184 133.308 245.0376 
+L 133.308 190.7064 
+Q 133.308 186.8256 129.402 186.8256 
+L 13.338 186.8256 
+Q 9.432 186.8256 9.432 190.7064 
+L 9.432 245.0376 
+Q 9.432 248.9184 13.338 248.9184 
+z
+" clip-path="url(#p2640c56981)" style="fill: #f5f5f5; stroke: #333333; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 169.578 201.7944 
+L 302.382 201.7944 
+Q 306.288 201.7944 306.288 197.9136 
+L 306.288 160.2144 
+Q 306.288 156.3336 302.382 156.3336 
+L 169.578 156.3336 
+Q 165.672 156.3336 165.672 160.2144 
+L 165.672 197.9136 
+Q 165.672 201.7944 169.578 201.7944 
+z
+" clip-path="url(#p2640c56981)" style="fill: #f5f5f5; stroke: #333333; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 348.138 201.7944 
+L 469.782 201.7944 
+Q 473.688 201.7944 473.688 197.9136 
+L 473.688 160.2144 
+Q 473.688 156.3336 469.782 156.3336 
+L 348.138 156.3336 
+Q 344.232 156.3336 344.232 160.2144 
+L 344.232 197.9136 
+Q 344.232 201.7944 348.138 201.7944 
+z
+" clip-path="url(#p2640c56981)" style="fill: #f5f5f5; stroke: #333333; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 515.538 201.7944 
+L 704.142 201.7944 
+Q 708.048 201.7944 708.048 197.9136 
+L 708.048 160.2144 
+Q 708.048 156.3336 704.142 156.3336 
+L 515.538 156.3336 
+Q 511.632 156.3336 511.632 160.2144 
+L 511.632 197.9136 
+Q 511.632 201.7944 515.538 201.7944 
+z
+" clip-path="url(#p2640c56981)" style="fill: #f5f5f5; stroke: #333333; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 131.593063 205.625052 
+Q 149.492157 192.922469 166.388311 180.93165 
+" clip-path="url(#p2640c56981)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 161.084884 181.752419 
+L 166.388311 180.93165 
+L 163.862869 185.666853 
+z
+" clip-path="url(#p2640c56981)" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 304.942588 179.064 
+Q 325.260678 179.064 344.348932 179.064 
+" clip-path="url(#p2640c56981)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 339.548932 176.664 
+L 344.348932 179.064 
+L 339.548932 181.464 
+z
+" clip-path="url(#p2640c56981)" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 472.342588 179.064 
+Q 492.660678 179.064 511.748932 179.064 
+" clip-path="url(#p2640c56981)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 506.948932 176.664 
+L 511.748932 179.064 
+L 506.948932 181.464 
+z
+" clip-path="url(#p2640c56981)" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 169.578 273.8664 
+L 302.382 273.8664 
+Q 306.288 273.8664 306.288 269.9856 
+L 306.288 232.2864 
+Q 306.288 228.4056 302.382 228.4056 
+L 169.578 228.4056 
+Q 165.672 228.4056 165.672 232.2864 
+L 165.672 269.9856 
+Q 165.672 273.8664 169.578 273.8664 
+z
+" clip-path="url(#p2640c56981)" style="fill: #f5f5f5; stroke: #333333; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 348.138 273.8664 
+L 469.782 273.8664 
+Q 473.688 273.8664 473.688 269.9856 
+L 473.688 232.2864 
+Q 473.688 228.4056 469.782 228.4056 
+L 348.138 228.4056 
+Q 344.232 228.4056 344.232 232.2864 
+L 344.232 269.9856 
+Q 344.232 273.8664 348.138 273.8664 
+z
+" clip-path="url(#p2640c56981)" style="fill: #f5f5f5; stroke: #333333; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 515.538 273.8664 
+L 704.142 273.8664 
+Q 708.048 273.8664 708.048 269.9856 
+L 708.048 232.2864 
+Q 708.048 228.4056 704.142 228.4056 
+L 515.538 228.4056 
+Q 511.632 228.4056 511.632 232.2864 
+L 511.632 269.9856 
+Q 511.632 273.8664 515.538 273.8664 
+z
+" clip-path="url(#p2640c56981)" style="fill: #f5f5f5; stroke: #333333; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 131.69796 229.946713 
+Q 149.48994 240.047966 166.212427 249.542023 
+" clip-path="url(#p2640c56981)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 163.223176 245.085076 
+L 166.212427 249.542023 
+L 160.853319 249.259256 
+z
+" clip-path="url(#p2640c56981)" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 304.942588 251.136 
+Q 325.260678 251.136 344.348932 251.136 
+" clip-path="url(#p2640c56981)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 339.548932 248.736 
+L 344.348932 251.136 
+L 339.548932 253.536 
+z
+" clip-path="url(#p2640c56981)" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 472.342588 251.136 
+Q 492.660678 251.136 511.748932 251.136 
+" clip-path="url(#p2640c56981)" style="fill: none; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 506.948932 248.736 
+L 511.748932 251.136 
+L 506.948932 253.536 
+z
+" clip-path="url(#p2640c56981)" style="fill: #333333; stroke: #333333; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Yu Gothic'; text-anchor: start" x="9.99" y="26.604" transform="rotate(-0 9.99 26.604)">学習時：計算して、良かった配分を教師にする</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Yu Gothic'" transform="translate(17.37 74.830594)">訓練用の形状・荷重</text>
+    <text style="font-size: 12px; font-family: 'Yu Gothic'" transform="translate(27.938438 92.830594)">10形状 × 2荷重</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 12px; font-family: 'Yu Gothic'" transform="translate(189.516563 74.830594)">AMRと12候補</text>
+    <text style="font-size: 12px; font-family: 'Yu Gothic'" transform="translate(172.733438 92.830594)">FEMで各候補を採点</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Yu Gothic'" transform="translate(347.43 74.830594)">採点で改善した</text>
+    <text style="font-size: 12px; font-family: 'Yu Gothic'" transform="translate(329.67 92.830594)">相対サイズ場（教師）</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'Yu Gothic'" transform="translate(520.92 74.830594)">テンプレートの混ぜ方を学習</text>
+    <text style="font-size: 12px; font-family: 'Yu Gothic'" transform="translate(524.805938 92.830594)">meshb：24係数＋20教師場</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Yu Gothic'; text-anchor: start" x="9.99" y="143.028" transform="rotate(-0 9.99 143.028)">利用時：同じ入力から、二つの経路を比較する</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Yu Gothic'" transform="translate(23.37 204.430594)">未知の形状・荷重</text>
+    <text style="font-size: 12px; font-family: 'Yu Gothic'" transform="translate(20.033438 222.430594)">穴の位置・半径6値</text>
+    <text style="font-size: 12px; font-family: 'Yu Gothic'" transform="translate(38.033438 240.430594)">荷重角度2値</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'Yu Gothic'; text-anchor: middle" x="235.98" y="183.622594" transform="rotate(-0 235.98 183.622594)">meshbの予測サイズ場</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'Yu Gothic'; text-anchor: middle" x="408.96" y="183.622594" transform="rotate(-0 408.96 183.622594)">メッシュ生成 → FEM</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'Yu Gothic'; text-anchor: middle" x="609.84" y="183.622594" transform="rotate(-0 609.84 183.622594)">応力・変位・エネルギー</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'Yu Gothic'; text-anchor: middle" x="235.98" y="255.694594" transform="rotate(-0 235.98 255.694594)">直接予測：線形／MLP</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'Yu Gothic'; text-anchor: middle" x="408.96" y="255.694594" transform="rotate(-0 408.96 255.694594)">5個の応答値を予測</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'Yu Gothic'; text-anchor: middle" x="609.84" y="255.694594" transform="rotate(-0 609.84 255.694594)">同じ独立参照で誤差を比較</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'Yu Gothic'; text-anchor: start; fill: #4c4c4c" x="12.78" y="286.6176" transform="rotate(-0 12.78 286.6176)">直接予測の教師：同じ20条件の高精度解析による5応答値。上段はmeshb側の教師作成。</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'Yu Gothic'; text-anchor: start; fill: #4c4c4c" x="12.78" y="302.1408" transform="rotate(-0 12.78 302.1408)">固定：材料・拘束・荷重振幅。利用時の入力に対象問題のFEM解や参照解は渡さない。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2640c56981">
+   <rect x="7.2" y="7.2" width="725.4" height="299.376"/>
+  </clipPath>
+ </defs>
+</svg>

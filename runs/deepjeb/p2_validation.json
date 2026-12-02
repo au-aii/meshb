@@ -1,0 +1,136 @@
+{
+  "case": "10_30",
+  "reference": "original quadratic solid nodes, absolute published signed VM",
+  "loads": {
+    "vertical": {
+      "n_elements": 96871,
+      "n_nodes": 158221,
+      "volume_mm3": 144063.92236570537,
+      "force_N": [
+        -3.2231162183649076e-15,
+        -9.536815781530095e-14,
+        35585.77000000001
+      ],
+      "moment_about_ref_Nmm": [
+        -7.037215254968032e-11,
+        -4.850164714298444e-11,
+        4.340972026284362e-14
+      ],
+      "reaction_N": [
+        4.820086090262521e-07,
+        -2.480098459045621e-06,
+        -35585.769999178265
+      ],
+      "force_balance_rel": 7.465781867432223e-11,
+      "moment_balance_rel": 4.098499287420129e-11,
+      "free_residual_rel": 8.573471758294295e-09,
+      "strain_energy_Nmm": 7131.285816985555,
+      "max_disp_mm": 0.6598771462987432,
+      "max_vm_MPa": 1570.6553778454318,
+      "arithmetic_max_vm_MPa": 1570.6553778454318,
+      "iterations": 82,
+      "assembly_sec": 7.534458799986169,
+      "solve_sec": 28.654425699991407,
+      "time_sec": 37.105986699985806,
+      "reference_max_disp_mm": 0.6597699603892253,
+      "reference_max_vm_MPa": 1566.630981,
+      "relative_max_disp_error": 0.00016245951763949051,
+      "relative_max_vm_error": 0.0025688224567490536,
+      "reference_peak_id": 101677,
+      "calculated_peak_id": 101677,
+      "reference_peak_xyz_mm": [
+        0.5014045,
+        -1.97508,
+        0.3
+      ],
+      "calculated_peak_xyz_mm": [
+        0.5014045,
+        -1.97508,
+        0.3
+      ],
+      "peak_separation_mm": 0.0,
+      "regions": {
+        "all_solid_nodes": {
+          "count": 158221,
+          "displacement_relative_l2": 0.00016219373855001234,
+          "unsigned_vm_relative_l2": 0.009825994109875646
+        },
+        "rbe_support_or_lug_nodes": {
+          "count": 2571,
+          "displacement_relative_l2": 0.00016214988630516852,
+          "unsigned_vm_relative_l2": 0.021132924451423753
+        },
+        "remaining_nodes": {
+          "count": 155650,
+          "displacement_relative_l2": 0.00016219486210112638,
+          "unsigned_vm_relative_l2": 0.008513075744753889
+        }
+      }
+    },
+    "horizontal": {
+      "n_elements": 96871,
+      "n_nodes": 158221,
+      "volume_mm3": 144063.92236570537,
+      "force_N": [
+        -37809.90000000001,
+        -2.7200464103316335e-15,
+        2.8310687127941492e-14
+      ],
+      "moment_about_ref_Nmm": [
+        1.3322676295501878e-15,
+        -3.814193405560218e-11,
+        -9.174527804134414e-11
+      ],
+      "reaction_N": [
+        37809.900000255904,
+        -4.174322334904446e-06,
+        -8.446299499809129e-07
+      ],
+      "force_balance_rel": 1.1284325450054082e-10,
+      "moment_balance_rel": 4.9822918466302035e-11,
+      "free_residual_rel": 8.847990908100508e-09,
+      "strain_energy_Nmm": 5607.53919583273,
+      "max_disp_mm": 0.5517432624805717,
+      "max_vm_MPa": 951.0062716042936,
+      "arithmetic_max_vm_MPa": 951.0062716042936,
+      "iterations": 81,
+      "assembly_sec": 7.612253800005419,
+      "solve_sec": 28.291183499997715,
+      "time_sec": 36.89210590001312,
+      "reference_max_disp_mm": 0.5515987193803119,
+      "reference_max_vm_MPa": 948.231995,
+      "relative_max_disp_error": 0.0002620439373430816,
+      "relative_max_vm_error": 0.002925736126730971,
+      "reference_peak_id": 101677,
+      "calculated_peak_id": 101677,
+      "reference_peak_xyz_mm": [
+        0.5014045,
+        -1.97508,
+        0.3
+      ],
+      "calculated_peak_xyz_mm": [
+        0.5014045,
+        -1.97508,
+        0.3
+      ],
+      "peak_separation_mm": 0.0,
+      "regions": {
+        "all_solid_nodes": {
+          "count": 158221,
+          "displacement_relative_l2": 0.0002619154262848774,
+          "unsigned_vm_relative_l2": 0.009963841537047255
+        },
+        "rbe_support_or_lug_nodes": {
+          "count": 2571,
+          "displacement_relative_l2": 0.0002618676584777173,
+          "unsigned_vm_relative_l2": 0.02172113210480981
+        },
+        "remaining_nodes": {
+          "count": 155650,
+          "displacement_relative_l2": 0.00026191672033103864,
+          "unsigned_vm_relative_l2": 0.008301502114953799
+        }
+      }
+    }
+  }
+}

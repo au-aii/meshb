@@ -1,0 +1,220 @@
+{
+  "config": {
+    "gate": {
+      "freeze": "b2f3e7e66bd2769c3148b30c9abbdbb50e3268d540b9b05b631d6923fad2518a",
+      "result": "6c5aaffa044c97d4f0fdb816d61e6409d3beb1602c86082f6530737ec56ea30c",
+      "physics": "c23ad28f227aca4d9a93fcfa7aafca370dffc77bd9455336e9854cb530388bfe",
+      "source": "0ee4ca4f02a88be324eca90b34a2e3563f7949a341606786d0310245c58897d8"
+    },
+    "d1": "d54fcbaa2ce5563fb9eb8368a951d4ba1e3f557ca648d16d7f1e7c113e8b04e1",
+    "d1b": "a4fdd338ca68861589bd615e7fb94d211526c931f6ffc18950669fdd5e25fe7e",
+    "source": "e03ed1155a05fb2f3c6981b46e39aa0b6fdaa3f7cdaddb02c9a347af0ac0aa08",
+    "budget": 160000,
+    "host": "MAG-B760-DDR4"
+  },
+  "cases": {
+    "0_geometry": {
+      "700000": {
+        "original_status": "budget_ceiling",
+        "original_seconds": 48.20008750000852,
+        "status": "reached",
+        "warm_seconds": 203.154431700008,
+        "budget": 80000
+      },
+      "700001": {
+        "original_status": "budget_ceiling",
+        "original_seconds": 52.36258850002196,
+        "status": "reached",
+        "warm_seconds": 207.88730210001813,
+        "budget": 80000
+      }
+    },
+    "0_amr10": {
+      "700000": {
+        "original_status": "budget_ceiling",
+        "original_seconds": 337.41033349999634,
+        "status": "reached",
+        "warm_seconds": 2461.7632528999966,
+        "budget": 160000,
+        "d1b_status": "budget_ceiling"
+      },
+      "700001": {
+        "original_status": "budget_ceiling",
+        "original_seconds": 359.45882680000796,
+        "status": "reached",
+        "warm_seconds": 700.6780075999995,
+        "budget": 40000
+      }
+    },
+    "0_learned": {
+      "700000": {
+        "original_status": "reached",
+        "original_seconds": 47.836513500020374,
+        "status": "reached",
+        "warm_seconds": 47.836513500020374,
+        "budget": 20000
+      },
+      "700001": {
+        "original_status": "reached",
+        "original_seconds": 23.589108700005454,
+        "status": "reached",
+        "warm_seconds": 23.589108700005454,
+        "budget": 10000
+      }
+    },
+    "1_geometry": {
+      "701000": {
+        "original_status": "budget_ceiling",
+        "original_seconds": 45.131364400003804,
+        "status": "reached",
+        "warm_seconds": 352.1731147999817,
+        "budget": 160000,
+        "d1b_status": "reference_sensitive"
+      },
+      "701001": {
+        "original_status": "budget_ceiling",
+        "original_seconds": 47.60709819999465,
+        "status": "reached",
+        "warm_seconds": 96.73291739997512,
+        "budget": 40000
+      }
+    },
+    "1_amr10": {
+      "701000": {
+        "original_status": "budget_ceiling",
+        "original_seconds": 328.65888829997857,
+        "status": "reached",
+        "warm_seconds": 1423.73579159996,
+        "budget": 80000
+      },
+      "701001": {
+        "original_status": "budget_ceiling",
+        "original_seconds": 339.8010840999923,
+        "status": "reached",
+        "warm_seconds": 682.0642148999759,
+        "budget": 40000
+      }
+    },
+    "1_learned": {
+      "701000": {
+        "original_status": "reached",
+        "original_seconds": 24.257786700007273,
+        "status": "reached",
+        "warm_seconds": 24.257786700007273,
+        "budget": 10000
+      },
+      "701001": {
+        "original_status": "reached",
+        "original_seconds": 24.02760239999043,
+        "status": "reached",
+        "warm_seconds": 24.02760239999043,
+        "budget": 10000
+      }
+    },
+    "2_geometry": {
+      "702000": {
+        "original_status": "budget_ceiling",
+        "original_seconds": 46.38293919998978,
+        "status": "reached",
+        "warm_seconds": 94.49882090000028,
+        "budget": 40000
+      },
+      "702001": {
+        "original_status": "budget_ceiling",
+        "original_seconds": 47.397604199984926,
+        "status": "reached",
+        "warm_seconds": 201.73020440000982,
+        "budget": 80000
+      }
+    },
+    "2_amr10": {
+      "702000": {
+        "original_status": "budget_ceiling",
+        "original_seconds": 350.39211140001134,
+        "status": "reached",
+        "warm_seconds": 694.093247900033,
+        "budget": 40000
+      },
+      "702001": {
+        "original_status": "budget_ceiling",
+        "original_seconds": 358.0578444999992,
+        "status": "reached",
+        "warm_seconds": 1445.3782866999973,
+        "budget": 80000
+      }
+    },
+    "2_learned": {
+      "702000": {
+        "original_status": "reached",
+        "original_seconds": 7.527775100010331,
+        "status": "reached",
+        "warm_seconds": 7.527775100010331,
+        "budget": 5000
+      },
+      "702001": {
+        "original_status": "reached",
+        "original_seconds": 21.607566799997585,
+        "status": "reached",
+        "warm_seconds": 21.607566799997585,
+        "budget": 10000
+      }
+    }
+  },
+  "recovery": {
+    "geometry": {
+      "matched": 6,
+      "paired_savings": {
+        "700000": 155.31791819998762,
+        "700001": 184.29819340001268,
+        "701000": 327.91532809997443,
+        "701001": 72.7053149999847,
+        "702000": 86.97104579998995,
+        "702001": 180.12263760001224
+      },
+      "mean_seconds": 167.8884063499936,
+      "payback": 84
+    },
+    "amr10": {
+      "matched": 6,
+      "paired_savings": {
+        "700000": 2413.926739399976,
+        "700001": 677.0888988999941,
+        "701000": 1399.4780048999528,
+        "701001": 658.0366124999855,
+        "702000": 686.5654728000227,
+        "702001": 1423.7707198999997
+      },
+      "mean_seconds": 1209.811074733322,
+      "payback": 12
+    }
+  },
+  "preparation_worker_seconds": 14101.299270100346,
+  "original_d1b_recovery": {
+    "geometry": {
+      "n_requested": 6,
+      "n_matched": 5,
+      "paired_warm_savings_seconds": [
+        155.31791819998762,
+        184.29819340001268,
+        72.7053149999847,
+        86.97104579998995,
+        180.12263760001224
+      ],
+      "mean_saving": 135.88302199999742,
+      "payback": null
+    },
+    "amr10": {
+      "n_requested": 6,
+      "n_matched": 5,
+      "paired_warm_savings_seconds": [
+        677.0888988999941,
+        1399.4780048999528,
+        658.0366124999855,
+        686.5654728000227,
+        1423.7707198999997
+      ],
+      "mean_saving": 968.987941799991,
+      "payback": null
+    }
+  }
+}

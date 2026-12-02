@@ -1,0 +1,14 @@
+{
+  "levels": [
+    8000,
+    20000
+  ],
+  "peak": 0.0023080580278097562,
+  "energy": 0.0008881225943891957,
+  "location": 0.005318026787546324,
+  "passed": true,
+  "same_hole": true,
+  "same_face": true,
+  "min_hole_gap": 0.35080192782771624,
+  "certified": true
+}

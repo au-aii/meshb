@@ -1,0 +1,53 @@
+{
+  "settings": {
+    "commit": "92ec0e40a94a10632b77b2c4718daec0828ed3d1",
+    "adapter": "1c0626ce843b6970ff8252122e286650225a44063c0d9b69831d94d04b98e12e",
+    "training": {
+      "1101_0": "5e3190b32a598a2ce02f9795e09caa1fca95b3cfb8b171427fe37369e1da0434",
+      "1101_1": "e85aa71826e7d86de7481994b38f5205e0cd2bb572abe950c09da6a7d8dfdd49",
+      "1102_0": "a626226ab5d273ce5f483f60b2c890e8de3618a71ae4c78dd0bcf3550c8dc45c",
+      "1102_1": "4a8eeefcfb8265669047d7c4dc5069bad0ec65f835aab1d4ebb1790002bdefb4",
+      "1103_0": "834293633774283785932d4e60e2751ffb7b1511d76c7b84c90ff925db910076",
+      "1103_1": "ee001601e4faa5d62f9c292c9ca3906c49bdf06c6e00716c98e1ea5d1795a749",
+      "1104_0": "9b0403a2c1e40fdcad74f26cfdffcf00e74183c7865693170eec96ba4f855d8e",
+      "1104_1": "9de312b00333a75351764ffb61dc4c94f3ec74ad1af749b6687c96a6c83a2c88",
+      "2000_0": "331ba15f95ccf3cf363fe9c8204b610a06f12af0bb4f0bd5e968f29dba41ef55",
+      "2000_1": "39a54f5da25bef8484530086aa40d5969136513373fa4a7bf6f3dbf0690f2def",
+      "2001_0": "a0f6afddffd70c4c1c625e8935e6d20dc95720b70f597ddcf71dcba61f3d267c",
+      "2001_1": "a89425ea3af35c93e15fc9e35c65b01f268cdd67bcdc5fae8f5364ff6736b481",
+      "2002_0": "9ba5e61344fb7fad2cc90611a2a53d09ed0599e57db4575db82a6e5b1e5ef09c",
+      "2002_1": "7bcdcc4ee40f8d578bdc29859c135078a1271ae6bb3199e6e8cd2f439daa2205",
+      "2003_0": "983ec9480249083fb1882df89a574573a3bc817c4ec7fdf52d3dc1bd56f967c8",
+      "2003_1": "f5b5310e0031a6267d9a1a3a3bbcfa4b4e4028c02a7d8bbaf50361c8efab8447",
+      "3000_0": "7131b422d0d6aaa5065eb70894e59189b08406a9b5999e79aca84a13d53d101f",
+      "3000_1": "99b5cca49220a994fae41a8cf8b12e5764c97348b248e296a7c85c2785828205",
+      "3001_0": "a44fe1913aceb599b5e188855c97904550fff2d21ddccc3447c5de91fff3cce1",
+      "3001_1": "efa1514d17f3c7c8b71d8b0a6081a699c47be693d235cd69131ae0114ee09e86"
+    },
+    "seed": 0,
+    "epochs": 24,
+    "steps": 32,
+    "device": "gpu",
+    "torch": "2.1.2+cu118",
+    "overrides": [
+      "hydra/sweeper=basic",
+      "task=beam",
+      "algorithm=amber",
+      "exp_name=meshb",
+      "algorithm.plotting.sample_idxs=[]",
+      "logger.wandb.enabled=false",
+      "algorithm.dataloader.batch_size=42000",
+      "algorithm.dataloader.steps_per_epoch=32",
+      "algorithm.dataloader.new_samples_per_epoch=4",
+      "task.num_data_points.train=20",
+      "task.num_data_points.val=1",
+      "task.features.vertex.x_position=true",
+      "task.features.vertex.y_position=true",
+      "task.features.vertex.z_position=true"
+    ]
+  },
+  "model_hash": "f0e1782bde6f6859a7df91496542375019d0b6502082d9b1233e789de2345e63",
+  "training_seconds": 48.94855679999455,
+  "optimizer_steps": 768,
+  "online_examples": 96
+}

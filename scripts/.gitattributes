@@ -1,0 +1,5 @@
+# D1 archives record byte-level fingerprints of the measurement and certification code.
+design_benchmark3d.py text eol=crlf
+certify_design3d.py text eol=crlf
+extend_design_accuracy3d.py text eol=crlf
+design_payback3d.py text eol=lf

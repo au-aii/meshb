@@ -1,0 +1,35 @@
+{
+  "config": {
+    "problem": {
+      "layout": {
+        "holes": [
+          {
+            "cx": 0.7414366546392032,
+            "cy": 0.3034458147555869,
+            "r": 0.144053546594832
+          },
+          {
+            "cx": 1.3153066603699293,
+            "cy": 0.643815915042323,
+            "r": 0.0992332890773441
+          }
+        ],
+        "notches": [],
+        "load_angle": 0.2527482555578282,
+        "seed": 500100,
+        "family": "holes"
+      },
+      "tilt": 0.5729408270358383,
+      "seed": 500100
+    },
+    "role": "query",
+    "source": "1a1e3d5641e5a740443a90f98c946fd0cea5fc440af8850b0e227de424a2f8b0",
+    "label": null,
+    "initial_edge": 0.18
+  },
+  "geometry_export_seconds": 0.02284910000162199,
+  "files": {
+    "initial.npz": "118f31bbf654ac68b9822c960451e528952b42e17e498975d40ac7504fb8c23a",
+    "part.step": "dd017eda42ada966c3feaf6c032f4abf0a1eed3d9a572ed7d37ac3217defafff"
+  }
+}

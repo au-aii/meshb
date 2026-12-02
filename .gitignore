@@ -6,3 +6,4 @@ logs/
 data/*.npz
 runs/**/model.pt
 runs/deepjeb/labels/
+runs/**/fields.npz

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "config": {
+    "budgets": [
+      20000,
+      80000
+    ],
+    "rtol": 1e-09,
+    "maxiter": 1000,
+    "random_seed": 0,
+    "threads": 1,
+    "source_sha256": "4b715a37fb929cd2b4abe7673bf3d00b1ff0da68b9bbbc37615c632a397ad4e8"
+  },
+  "environment": {
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-fem": "12.0.2",
+      "pyamg": "5.4.1",
+      "gmsh": "4.15.2",
+      "psutil": "7.2.2"
+    }
+  },
+  "revision": "65bbe8d5ce84e8e5cdb38e3872a3eaaf69810df2",
+  "created_at": "2026-11-28T17:40:24.711690+00:00",
+  "cases": {
+    "hole_20000": {
+      "problem": "hole",
+      "budget": 20000,
+      "methods": {
+        "direct": {
+          "status": "failed",
+          "error": "TypeError: Object of type int32 is not JSON serializable",
+          "exit_code": 1,
+          "process_seconds": 2.6871898000026704,
+          "peak_rss_mb": 4.13671875
+        },
+        "amg_cg": {
+          "status": "failed",
+          "error": "TypeError: Object of type int32 is not JSON serializable",
+          "exit_code": 1,
+          "process_seconds": 2.5593465000056312,
+          "peak_rss_mb": 4.13671875
+        }
+      },
+      "n_elem": 19231,
+      "mesh_seconds": 0.25841270000091754,
+      "mesh_sha256": "4d7dbaeeb0a7c707313d9ff22380739da2cccc00ab2a74f49df6f2148f782144",
+      "budget_valid": true,
+      "status": "solver_failed"
+    },
+    "hole_80000": {
+      "problem": "hole",
+      "budget": 80000,
+      "methods": {
+        "direct": {
+          "status": "failed",
+          "error": "TypeError: Object of type int32 is not JSON serializable",
+          "exit_code": 1,
+          "process_seconds": 22.859608499995375,
+          "peak_rss_mb": 4.13671875
+        },
+        "amg_cg": {
+          "status": "failed",
+          "error": "TypeError: Object of type int32 is not JSON serializable",
+          "exit_code": 1,
+          "process_seconds": 11.892124999998487,
+          "peak_rss_mb": 4.13671875
+        }
+      },
+      "n_elem": 78750,
+      "mesh_seconds": 1.5544213999964995,
+      "mesh_sha256": "ba71ecb7cad6830719f6fcd624ba5027188a17aa18aa2c5b30bf8fe8053d4c80",
+      "budget_valid": true,
+      "status": "solver_failed"
+    },
+    "bend_20000": {
+      "problem": "bend",
+      "budget": 20000,
+      "methods": {
+        "direct": {
+          "status": "failed",
+          "error": "TypeError: Object of type int32 is not JSON serializable",
+          "exit_code": 1,
+          "process_seconds": 2.6099800000010873,
+          "peak_rss_mb": 4.13671875
+        },
+        "amg_cg": {
+          "status": "failed",
+          "error": "TypeError: Object of type int32 is not JSON serializable",
+          "exit_code": 1,
+          "process_seconds": 2.64196140000422,
+          "peak_rss_mb": 4.13671875
+        }
+      },
+      "n_elem": 19140,
+      "mesh_seconds": 0.45020759999897564,
+      "mesh_sha256": "5262967ea09bc7e8a3e9c5aea0a7342d0e6800ab1f5278560c4daf379fa46faf",
+      "budget_valid": true,
+      "status": "solver_failed"
+    },
+    "bend_80000": {
+      "problem": "bend",
+      "budget": 80000,
+      "methods": {
+        "direct": {
+          "status": "failed",
+          "error": "TypeError: Object of type int32 is not JSON serializable",
+          "exit_code": 1,
+          "process_seconds": 22.35262650000368,
+          "peak_rss_mb": 4.13671875
+        },
+        "amg_cg": {
+          "status": "failed",
+          "error": "TypeError: Object of type int32 is not JSON serializable",
+          "exit_code": 1,
+          "process_seconds": 11.424174100000528,
+          "peak_rss_mb": 4.13671875
+        }
+      },
+      "n_elem": 79128,
+      "mesh_seconds": 1.5305646999986493,
+      "mesh_sha256": "716069404ec0ae403aa7762addd9c7032314714b1a528f5652d5b644b97aec70",
+      "budget_valid": true,
+      "status": "solver_failed"
+    }
+  }
+}

@@ -10,3 +10,4 @@ spaces/meshb/templates.bin -text
 # ROD experiment receipts hash the exact source and protocol bytes.
 scripts/rod_*.py text eol=lf
 runs/rod*/protocol.md text eol=lf
+docs/rod-study/requirements.txt text eol=lf

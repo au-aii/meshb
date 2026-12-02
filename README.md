@@ -7,6 +7,7 @@
 
 - 研究の概要（動機・嬉しさ・先行研究と位置づけ・これまでの結果）：[docs/research_overview.md](docs/research_overview.md)
 - 先行研究の調査：[docs/related_work.md](docs/related_work.md)
+- [3Dコンロッドでの検証](docs/rod-study/README.md)では、同じCADで荷重を変え、学習で切ったメッシュ、粗いFEMで決めたメッシュ、一度作って使い回すメッシュの精度と総計算時間を比較した。
 - 概要スライド：[docs/slides/meshb_overview.pptx](docs/slides/meshb_overview.pptx)（生成は `docs/slides/build_deck.js`）
   - Google Drive：https://drive.google.com/drive/folders/11PjpWEwev9IDLKNAG9vtPvXd8Qu_klT_
 

@@ -11,6 +11,16 @@
 - 概要スライド：[docs/slides/meshb_overview.pptx](docs/slides/meshb_overview.pptx)（生成は `docs/slides/build_deck.js`）
   - Google Drive：https://drive.google.com/drive/folders/11PjpWEwev9IDLKNAG9vtPvXd8Qu_klT_
 
+## 操作できる研究デモ（公開準備）
+
+3D非線形の2穴厚板について、穴と荷重を動かし、meshbの予測サイズ場と直接予測の応答をブラウザで比較できます。記録済み48条件ではFEM・独立参照・誤差も表示します。新しいFEM解析はブラウザで実行しません。
+
+- [デモの説明・使える条件と限界](spaces/meshb/README.md)
+- [GitHub Pagesの公開手順](docs/github_pages_release.md)：リポジトリをpublic化した後に手動デプロイ。現在は未公開。
+- ローカル確認：`python -m http.server 8765 --bind 127.0.0.1 --directory spaces/meshb`
+
+以下は元の2D試作の説明です。
+
 ## 何をしているか
 
 ```

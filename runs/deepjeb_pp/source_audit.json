@@ -1,0 +1,142 @@
+{
+  "012-015-diag_xz_mm_IS02": {
+    "pair": "012-015",
+    "split_pairgrouped": "train",
+    "split_random": "train",
+    "native_obj_vertices": 49934,
+    "native_obj_raw_extent": [
+      0.98483005,
+      0.58336128,
+      0.34623691
+    ],
+    "field_surface_extent_mm": [
+      105.33007049560547,
+      177.72149658203125,
+      62.99314498901367
+    ],
+    "field_surface_vertices": 24956,
+    "field_surface_triangles": 50040,
+    "clamped_nodes_by_hole": [
+      184,
+      171,
+      155,
+      143
+    ],
+    "loaded_nodes": 652,
+    "bc_frame": "surface_points (mm, 25k FEM mesh); same index as fields/012-015-diag_xz_mm_IS02.npz",
+    "field_keys": [
+      "R",
+      "cov_min",
+      "dXZ",
+      "surface_points",
+      "surface_faces",
+      "ver_U",
+      "ver_vm",
+      "ver_maxu",
+      "ver_p95vm",
+      "hor_U",
+      "hor_vm",
+      "hor_maxu",
+      "hor_p95vm",
+      "dia_U",
+      "dia_vm",
+      "dia_maxu",
+      "dia_p95vm",
+      "tor_U",
+      "tor_vm",
+      "tor_maxu",
+      "tor_p95vm",
+      "tor_maxvm"
+    ],
+    "loads": {
+      "ver": {
+        "surface_peak_vm_mpa": 11666.3505859375,
+        "surface_peak_node": 22233,
+        "surface_peak_xyz_mm": [
+          -2.3081610202789307,
+          -2.215456008911133,
+          -0.1947930008172989
+        ],
+        "peak_is_bolt": true,
+        "peak_is_lug": false,
+        "surface_p95_vm_mpa": 926.790771484375,
+        "surface_max_u_mm": 3.1428003311157227,
+        "surface_max_fixed_u_mm": 0.0,
+        "npz_volume_p95_vm_mpa": 903.2423390488947,
+        "npz_volume_max_u_mm": 3.142800354488391,
+        "csv_max_vm_mpa": 12919.073064592649,
+        "csv_p95_vm_mpa": 912.23909554009,
+        "csv_max_u_mm": 3.1537584253139377
+      },
+      "hor": {
+        "surface_peak_vm_mpa": 6316.69580078125,
+        "surface_peak_node": 22233,
+        "surface_peak_xyz_mm": [
+          -2.3081610202789307,
+          -2.215456008911133,
+          -0.1947930008172989
+        ],
+        "peak_is_bolt": true,
+        "peak_is_lug": false,
+        "surface_p95_vm_mpa": 715.3480224609375,
+        "surface_max_u_mm": 2.6374576091766357,
+        "surface_max_fixed_u_mm": 0.0,
+        "npz_volume_p95_vm_mpa": 705.2631685443176,
+        "npz_volume_max_u_mm": 2.6374576591583465,
+        "csv_max_vm_mpa": 6953.711415172632,
+        "csv_p95_vm_mpa": 713.1471141645,
+        "csv_max_u_mm": 2.643803132463202
+      }
+    }
+  },
+  "039-069-diag_xz_mm_IS00": {
+    "pair": "039-069",
+    "split_pairgrouped": "test",
+    "split_random": "train",
+    "native_obj_vertices": 49958,
+    "native_obj_raw_extent": [
+      0.984796,
+      0.57751094,
+      0.35060537999999997
+    ],
+    "field_surface_extent_mm": [
+      109.1527099609375,
+      178.49105834960938,
+      65.21539306640625
+    ],
+    "field_surface_vertices": 24969,
+    "field_surface_triangles": 50018,
+    "clamped_nodes_by_hole": [
+      195,
+      255,
+      261,
+      192
+    ],
+    "loaded_nodes": 877,
+    "bc_frame": "surface_points (mm, 25k FEM mesh); same index as fields/039-069-diag_xz_mm_IS00.npz",
+    "field_keys": [
+      "R",
+      "cov_min",
+      "dXZ",
+      "surface_points",
+      "surface_faces",
+      "ver_U",
+      "ver_vm",
+      "ver_maxu",
+      "ver_p95vm",
+      "hor_U",
+      "hor_vm",
+      "hor_maxu",
+      "hor_p95vm",
+      "dia_U",
+      "dia_vm",
+      "dia_maxu",
+      "dia_p95vm",
+      "tor_U",
+      "tor_vm",
+      "tor_maxu",
+      "tor_p95vm",
+      "tor_maxvm"
+    ]
+  }
+}

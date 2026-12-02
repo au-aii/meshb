@@ -7,6 +7,7 @@
 - 研究の概要（動機・嬉しさ・先行研究と位置づけ・これまでの結果）：[docs/research_overview.md](docs/research_overview.md)
 - [3D非線形曲げの論文草稿と再現手順](docs/paper_draft.md)。未使用の板での応力精度、設計試験の結果、学習器と比較表を再現する手順を掲載しています。
 - 先行研究の調査：[docs/related_work.md](docs/related_work.md)
+- [3Dコンロッドでの検証](docs/rod-study/README.md)では、同じCADで荷重を変え、学習で切ったメッシュ、粗いFEMで決めたメッシュ、一度作って使い回すメッシュの精度と総計算時間を比較した。
 
 ## 発表資料（Googleスライド）
 
@@ -16,6 +17,16 @@
 - [研究概要「形状を見て、メッシュを一発で」](https://docs.google.com/presentation/d/1vjXgQVE6InAZNXHzAFQ6ie6gp-dCkzP6eEuIS433or4/edit?usp=drivesdk)（12枚）。研究の動機、2D試作の結果と限界。
 
 発表資料とグラフの元データは [Google Drive の meshb フォルダ](https://drive.google.com/drive/folders/11PjpWEwev9IDLKNAG9vtPvXd8Qu_klT_) に保存しています。
+
+## 操作できる研究デモ（公開準備）
+
+3D非線形の2穴厚板について、穴と荷重を動かし、meshbの予測サイズ場と直接予測の応答をブラウザで比較できます。記録済み48条件ではFEM・独立参照・誤差も表示します。新しいFEM解析はブラウザで実行しません。
+
+- [デモの説明・使える条件と限界](spaces/meshb/README.md)
+- [GitHub Pagesの公開手順](docs/github_pages_release.md)：リポジトリをpublic化した後に手動デプロイ。現在は未公開。
+- ローカル確認：`python -m http.server 8765 --bind 127.0.0.1 --directory spaces/meshb`
+
+以下は元の2D試作の説明です。
 
 ## 何をしているか
 

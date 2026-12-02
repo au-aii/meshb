@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "config": {
+    "budgets": [
+      20000,
+      80000
+    ],
+    "rtol": 1e-09,
+    "maxiter": 1000,
+    "random_seed": 0,
+    "threads": 1,
+    "source_sha256": "d24968f8ea3112f609199717844284b8b30eb3701d68366d8e3ece97ead349a7"
+  },
+  "environment": {
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-fem": "12.0.2",
+      "pyamg": "5.4.1",
+      "gmsh": "4.15.2",
+      "psutil": "7.2.2"
+    }
+  },
+  "revision": "65bbe8d5ce84e8e5cdb38e3872a3eaaf69810df2",
+  "created_at": "2026-11-28T17:43:01.000044+00:00",
+  "cases": {
+    "hole_20000": {
+      "problem": "hole",
+      "budget": 20000,
+      "methods": {
+        "direct": {
+          "status": "ok",
+          "n_elem": 19231,
+          "energy": 0.4110400139459448,
+          "worker_peak_rss_mb": 273.6328125,
+          "qoi": 1.9501285198369342,
+          "solver": {
+            "method": "direct",
+            "n_dofs": 13299,
+            "n_free_dofs": 12765,
+            "iterations": 0,
+            "relative_residual": 2.984781770615225e-13,
+            "assembly_seconds": 1.6241875999985496,
+            "preconditioner_seconds": 0.0,
+            "solve_seconds": 0.35711240000091493,
+            "postprocess_seconds": 0.021962599996186327,
+            "total_seconds": 2.00383470000088
+          },
+          "exit_code": 0,
+          "process_seconds": 2.7311464000013075,
+          "peak_rss_mb": 273.6328125,
+          "memory_method": "worker_os_peak_wset"
+        },
+        "amg_cg": {
+          "status": "ok",
+          "n_elem": 19231,
+          "energy": 0.41104001394593637,
+          "worker_peak_rss_mb": 273.5,
+          "qoi": 1.9501285198763438,
+          "solver": {
+            "method": "amg_cg",
+            "n_dofs": 13299,
+            "n_free_dofs": 12765,
+            "iterations": 27,
+            "relative_residual": 4.765822410521987e-10,
+            "assembly_seconds": 1.6418216999954893,
+            "preconditioner_seconds": 0.08327769999596057,
+            "solve_seconds": 0.07855689999996684,
+            "postprocess_seconds": 0.022569900000235066,
+            "total_seconds": 1.9091053000011016
+          },
+          "exit_code": 0,
+          "process_seconds": 2.679937799999607,
+          "peak_rss_mb": 273.5,
+          "memory_method": "worker_os_peak_wset"
+        }
+      },
+      "n_elem": 19231,
+      "mesh_seconds": 0.2583524000001489,
+      "mesh_sha256": "4d7dbaeeb0a7c707313d9ff22380739da2cccc00ab2a74f49df6f2148f782144",
+      "budget_valid": true,
+      "comparison": {
+        "displacement_relative_l2": 7.952512322466017e-11,
+        "energy_relative_difference": 2.0539125955565396e-14,
+        "qoi_relative_difference": 2.020872358343695e-11,
+        "accuracy_passed": true,
+        "solve_speedup": 1.0496197878659306,
+        "peak_rss_ratio": 0.9995146324054247
+      },
+      "status": "ok"
+    },
+    "hole_80000": {
+      "problem": "hole",
+      "budget": 80000,
+      "methods": {
+        "direct": {
+          "status": "ok",
+          "n_elem": 78750,
+          "energy": 0.41314702742431075,
+          "worker_peak_rss_mb": 1215.140625,
+          "qoi": 2.47649960435816,
+          "solver": {
+            "method": "direct",
+            "n_dofs": 48105,
+            "n_free_dofs": 46749,
+            "iterations": 0,
+            "relative_residual": 7.853010015097433e-13,
+            "assembly_seconds": 8.885252600004605,
+            "preconditioner_seconds": 0.0,
+            "solve_seconds": 13.069108600000618,
+            "postprocess_seconds": 0.1524349999963306,
+            "total_seconds": 22.109501000006276
+          },
+          "exit_code": 0,
+          "process_seconds": 22.900259499998356,
+          "peak_rss_mb": 1215.140625,
+          "memory_method": "worker_os_peak_wset"
+        },
+        "amg_cg": {
+          "status": "ok",
+          "n_elem": 78750,
+          "energy": 0.4131470274242999,
+          "worker_peak_rss_mb": 893.25,
+          "qoi": 2.476499604401762,
+          "solver": {
+            "method": "amg_cg",
+            "n_dofs": 48105,
+            "n_free_dofs": 46749,
+            "iterations": 32,
+            "relative_residual": 5.893176117120422e-10,
+            "assembly_seconds": 8.836705100002291,
+            "preconditioner_seconds": 0.6356568000046536,
+            "solve_seconds": 0.8307095999989542,
+            "postprocess_seconds": 0.16278020000027027,
+            "total_seconds": 10.59200370000326
+          },
+          "exit_code": 0,
+          "process_seconds": 11.410092600002827,
+          "peak_rss_mb": 893.25,
+          "memory_method": "worker_os_peak_wset"
+        }
+      },
+      "n_elem": 78750,
+      "mesh_seconds": 1.5788805000047432,
+      "mesh_sha256": "ba71ecb7cad6830719f6fcd624ba5027188a17aa18aa2c5b30bf8fe8053d4c80",
+      "budget_valid": true,
+      "comparison": {
+        "displacement_relative_l2": 5.4298720897987487e-11,
+        "energy_relative_difference": 2.631228568361621e-14,
+        "qoi_relative_difference": 1.7606360813715582e-11,
+        "accuracy_passed": true,
+        "solve_speedup": 2.087376631108944,
+        "peak_rss_ratio": 0.7351001041546117
+      },
+      "status": "ok"
+    },
+    "bend_20000": {
+      "problem": "bend",
+      "budget": 20000,
+      "methods": {
+        "direct": {
+          "status": "ok",
+          "n_elem": 19140,
+          "energy": 37.12973777995144,
+          "worker_peak_rss_mb": 272.6640625,
+          "qoi": null,
+          "solver": {
+            "method": "direct",
+            "n_dofs": 13041,
+            "n_free_dofs": 12510,
+            "iterations": 0,
+            "relative_residual": 2.219960927305207e-11,
+            "assembly_seconds": 1.6253667999990284,
+            "preconditioner_seconds": 0.0,
+            "solve_seconds": 0.370995800003584,
+            "postprocess_seconds": 0.021774799999548122,
+            "total_seconds": 2.018661499998416
+          },
+          "exit_code": 0,
+          "process_seconds": 2.731187299999874,
+          "peak_rss_mb": 272.6640625,
+          "memory_method": "worker_os_peak_wset"
+        },
+        "amg_cg": {
+          "status": "ok",
+          "n_elem": 19140,
+          "energy": 37.12973777996008,
+          "worker_peak_rss_mb": 272.3125,
+          "qoi": null,
+          "solver": {
+            "method": "amg_cg",
+            "n_dofs": 13041,
+            "n_free_dofs": 12510,
+            "iterations": 26,
+            "relative_residual": 3.5164704229682865e-10,
+            "assembly_seconds": 1.5946901999996044,
+            "preconditioner_seconds": 0.08223049999651266,
+            "solve_seconds": 0.07576179999887245,
+            "postprocess_seconds": 0.021706199993786868,
+            "total_seconds": 1.860826600001019
+          },
+          "exit_code": 0,
+          "process_seconds": 2.5944402999957674,
+          "peak_rss_mb": 272.3125,
+          "memory_method": "worker_os_peak_wset"
+        }
+      },
+      "n_elem": 19140,
+      "mesh_seconds": 0.4579118000037852,
+      "mesh_sha256": "5262967ea09bc7e8a3e9c5aea0a7342d0e6800ab1f5278560c4daf379fa46faf",
+      "budget_valid": true,
+      "comparison": {
+        "displacement_relative_l2": 3.983037158713316e-13,
+        "energy_relative_difference": 2.327027459614328e-13,
+        "qoi_relative_difference": null,
+        "accuracy_passed": true,
+        "solve_speedup": 1.0848197784776457,
+        "peak_rss_ratio": 0.9987106386636486
+      },
+      "status": "ok"
+    },
+    "bend_80000": {
+      "problem": "bend",
+      "budget": 80000,
+      "methods": {
+        "direct": {
+          "status": "ok",
+          "n_elem": 79128,
+          "energy": 38.851737121376374,
+          "worker_peak_rss_mb": 1220.75,
+          "qoi": null,
+          "solver": {
+            "method": "direct",
+            "n_dofs": 47880,
+            "n_free_dofs": 46530,
+            "iterations": 0,
+            "relative_residual": 5.921352465543366e-11,
+            "assembly_seconds": 10.361863899997843,
+            "preconditioner_seconds": 0.0,
+            "solve_seconds": 13.111094899999443,
+            "postprocess_seconds": 0.15988040000229375,
+            "total_seconds": 23.635909299999184
+          },
+          "exit_code": 0,
+          "process_seconds": 24.45916009999928,
+          "peak_rss_mb": 1220.75,
+          "memory_method": "worker_os_peak_wset"
+        },
+        "amg_cg": {
+          "status": "ok",
+          "n_elem": 79128,
+          "energy": 38.85173712135072,
+          "worker_peak_rss_mb": 895.6328125,
+          "qoi": null,
+          "solver": {
+            "method": "amg_cg",
+            "n_dofs": 47880,
+            "n_free_dofs": 46530,
+            "iterations": 35,
+            "relative_residual": 4.741651896021703e-10,
+            "assembly_seconds": 8.856997800001409,
+            "preconditioner_seconds": 0.6198538000026019,
+            "solve_seconds": 0.8114314999984344,
+            "postprocess_seconds": 0.16097009999793954,
+            "total_seconds": 10.733459900002345
+          },
+          "exit_code": 0,
+          "process_seconds": 11.511566099994525,
+          "peak_rss_mb": 895.6328125,
+          "memory_method": "worker_os_peak_wset"
+        }
+      },
+      "n_elem": 79128,
+      "mesh_seconds": 1.541899799995008,
+      "mesh_sha256": "716069404ec0ae403aa7762addd9c7032314714b1a528f5652d5b644b97aec70",
+      "budget_valid": true,
+      "comparison": {
+        "displacement_relative_l2": 7.609041128367013e-13,
+        "energy_relative_difference": 6.602496327445806e-13,
+        "qoi_relative_difference": null,
+        "accuracy_passed": true,
+        "solve_speedup": 2.2020773841987356,
+        "peak_rss_ratio": 0.7336742269096866
+      },
+      "status": "ok"
+    }
+  }
+}

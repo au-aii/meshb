@@ -5,3 +5,4 @@ logs/
 # large, regenerable: datasets and checkpoints go to GitHub Releases
 data/*.npz
 runs/**/model.pt
+runs/**/fields.npz

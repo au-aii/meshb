@@ -1,0 +1,56 @@
+{
+  "angle": 30,
+  "budget": 24000,
+  "method": "bore",
+  "elements": 24279,
+  "nodes": 6677,
+  "mesh_trials": [
+    {
+      "h": 3.174802103936399,
+      "elements": 20408,
+      "seconds": 1.1767433999921195
+    },
+    {
+      "h": 2.951425336718544,
+      "elements": 24279,
+      "seconds": 1.289380300033372
+    }
+  ],
+  "solve_seconds": 1.6449697999632917,
+  "total_seconds": 4.111093499988783,
+  "probe": {},
+  "metrics": {
+    "displacement_mm": 0.038082472348748064,
+    "web_p95_mpa": 33.336050969089,
+    "peak_mpa": 43.124493538675274,
+    "web_peak_mpa": 43.124493538675274,
+    "traction_resultant_n": [
+      866.025403784439,
+      500.0000000000002,
+      0.0
+    ],
+    "reaction_resultant_n": [
+      -866.0254037865749,
+      -500.0000000039618,
+      8.318519206795827e-10
+    ],
+    "force_imbalance_n": 4.576893020398203e-09,
+    "relative_residual": 7.398935908888627e-10,
+    "strain_energy_n_mm": 19.041236174389415,
+    "load_work_n_mm": 38.08247234874806,
+    "small_bore_area_mm2": 2109.9281436244464,
+    "big_bore_area_mm2": 2233.0570859452764,
+    "small_bore_facets": 1380,
+    "big_bore_facets": 1478,
+    "clamped_nodes": 800,
+    "n_nodes": 6677,
+    "n_tets": 24279,
+    "volume_mm3": 61045.00974240985,
+    "web_volume_mm3": 18560.854217057935,
+    "min_tet_volume_mm3": 0.009508387850065289,
+    "min_mean_ratio_quality": 0.19873020149591036,
+    "cg_iterations": 62,
+    "solve_seconds": 1.6420073000481352
+  },
+  "source_sha256": "7822e642bd6aacb3c4cdac469dece97ff3e9c49b49db271c7e903ab12074332f"
+}

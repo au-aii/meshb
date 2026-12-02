@@ -1,0 +1,312 @@
+{
+  "source_sha256": "7822e642bd6aacb3c4cdac469dece97ff3e9c49b49db271c7e903ab12074332f",
+  "cad_sha256": "404f3b0520f1a6b81db68a996337a0618dc30adb425f5f0ec0d3b4edaa0acd7e",
+  "dev_scores": {
+    "uniform": 5.378210133455358,
+    "bore": 5.107999797925391,
+    "web": 6.648071006260187,
+    "blend": 5.163063063296958,
+    "adaptive": 3.0141248891456724
+  },
+  "chosen": "adaptive",
+  "reference_change_pct": {
+    "0": 2.141866929878744,
+    "30": 1.223205614254419,
+    "60": 0.9218214589317819
+  },
+  "cases": [
+    {
+      "angle": 0,
+      "budget": 12000,
+      "method": "uniform",
+      "elements": 11431,
+      "errors_pct": {
+        "displacement_mm": 9.013150897746879,
+        "web_p95_mpa": 0.24547324603212406
+      },
+      "score": 9.013150897746879,
+      "total_seconds": 1.7721334000234492
+    },
+    {
+      "angle": 0,
+      "budget": 12000,
+      "method": "bore",
+      "elements": 11625,
+      "errors_pct": {
+        "displacement_mm": 5.87822567298768,
+        "web_p95_mpa": 0.023280971865702327
+      },
+      "score": 5.87822567298768,
+      "total_seconds": 1.4818472000188194
+    },
+    {
+      "angle": 0,
+      "budget": 12000,
+      "method": "web",
+      "elements": 12036,
+      "errors_pct": {
+        "displacement_mm": 9.704609094042915,
+        "web_p95_mpa": 0.20263244674263436
+      },
+      "score": 9.704609094042915,
+      "total_seconds": 2.338300700066611
+    },
+    {
+      "angle": 0,
+      "budget": 12000,
+      "method": "blend",
+      "elements": 12172,
+      "errors_pct": {
+        "displacement_mm": 8.202618022359475,
+        "web_p95_mpa": 0.1354907828226004
+      },
+      "score": 8.202618022359475,
+      "total_seconds": 2.467646200035233
+    },
+    {
+      "angle": 0,
+      "budget": 12000,
+      "method": "adaptive",
+      "elements": 11752,
+      "errors_pct": {
+        "displacement_mm": 3.8911500290776724,
+        "web_p95_mpa": 0.023757699521520514
+      },
+      "score": 3.8911500290776724,
+      "total_seconds": 9.983644399966579
+    },
+    {
+      "angle": 0,
+      "budget": 24000,
+      "method": "uniform",
+      "elements": 23110,
+      "errors_pct": {
+        "displacement_mm": 3.6738482728065236,
+        "web_p95_mpa": 0.13379783584688276
+      },
+      "score": 3.6738482728065236,
+      "total_seconds": 5.281283400079701
+    },
+    {
+      "angle": 0,
+      "budget": 24000,
+      "method": "bore",
+      "elements": 24279,
+      "errors_pct": {
+        "displacement_mm": 3.3176708953796763,
+        "web_p95_mpa": 0.11622029890061558
+      },
+      "score": 3.3176708953796763,
+      "total_seconds": 4.131658600002993
+    },
+    {
+      "angle": 0,
+      "budget": 24000,
+      "method": "web",
+      "elements": 23679,
+      "errors_pct": {
+        "displacement_mm": 8.876259206640169,
+        "web_p95_mpa": 0.0344057210957871
+      },
+      "score": 8.876259206640169,
+      "total_seconds": 6.1693721999181435
+    },
+    {
+      "angle": 0,
+      "budget": 24000,
+      "method": "blend",
+      "elements": 23517,
+      "errors_pct": {
+        "displacement_mm": 3.8436994396736646,
+        "web_p95_mpa": 0.1647545705010911
+      },
+      "score": 3.8436994396736646,
+      "total_seconds": 6.880028699990362
+    },
+    {
+      "angle": 0,
+      "budget": 24000,
+      "method": "adaptive",
+      "elements": 24665,
+      "errors_pct": {
+        "displacement_mm": 1.28724252692215,
+        "web_p95_mpa": 0.2026032347214768
+      },
+      "score": 1.28724252692215,
+      "total_seconds": 15.468526300042868
+    },
+    {
+      "angle": 30,
+      "budget": 12000,
+      "method": "uniform",
+      "elements": 11431,
+      "errors_pct": {
+        "displacement_mm": 5.267054473498134,
+        "web_p95_mpa": 0.6035327572621929
+      },
+      "score": 5.267054473498134,
+      "total_seconds": 1.75862680003047
+    },
+    {
+      "angle": 30,
+      "budget": 12000,
+      "method": "bore",
+      "elements": 11625,
+      "errors_pct": {
+        "displacement_mm": 6.300682081540154,
+        "web_p95_mpa": 0.26755594631255875
+      },
+      "score": 6.300682081540154,
+      "total_seconds": 1.4412544000078924
+    },
+    {
+      "angle": 30,
+      "budget": 12000,
+      "method": "web",
+      "elements": 12036,
+      "errors_pct": {
+        "displacement_mm": 5.198960027588562,
+        "web_p95_mpa": 0.30577268655971324
+      },
+      "score": 5.198960027588562,
+      "total_seconds": 2.4004420999553986
+    },
+    {
+      "angle": 30,
+      "budget": 12000,
+      "method": "blend",
+      "elements": 12172,
+      "errors_pct": {
+        "displacement_mm": 5.020851582592734,
+        "web_p95_mpa": 0.21957944664436901
+      },
+      "score": 5.020851582592734,
+      "total_seconds": 2.4945756000233814
+    },
+    {
+      "angle": 30,
+      "budget": 12000,
+      "method": "adaptive",
+      "elements": 11926,
+      "errors_pct": {
+        "displacement_mm": 4.6643092410808435,
+        "web_p95_mpa": 0.32680708751586796
+      },
+      "score": 4.6643092410808435,
+      "total_seconds": 6.008141900063492
+    },
+    {
+      "angle": 30,
+      "budget": 24000,
+      "method": "uniform",
+      "elements": 23110,
+      "errors_pct": {
+        "displacement_mm": 3.5587868897698938,
+        "web_p95_mpa": 0.4010632815050541
+      },
+      "score": 3.5587868897698938,
+      "total_seconds": 5.030257600010373
+    },
+    {
+      "angle": 30,
+      "budget": 24000,
+      "method": "bore",
+      "elements": 24279,
+      "errors_pct": {
+        "displacement_mm": 4.9354205417940555,
+        "web_p95_mpa": 2.2047539603681443
+      },
+      "score": 4.9354205417940555,
+      "total_seconds": 4.111093499988783
+    },
+    {
+      "angle": 30,
+      "budget": 24000,
+      "method": "web",
+      "elements": 23679,
+      "errors_pct": {
+        "displacement_mm": 2.8124556967691006,
+        "web_p95_mpa": 1.4449835549418477
+      },
+      "score": 2.8124556967691006,
+      "total_seconds": 6.709937200008426
+    },
+    {
+      "angle": 30,
+      "budget": 24000,
+      "method": "blend",
+      "elements": 23517,
+      "errors_pct": {
+        "displacement_mm": 3.5850832085619566,
+        "web_p95_mpa": 0.5520486541826908
+      },
+      "score": 3.5850832085619566,
+      "total_seconds": 6.936369100003503
+    },
+    {
+      "angle": 30,
+      "budget": 24000,
+      "method": "adaptive",
+      "elements": 23663,
+      "errors_pct": {
+        "displacement_mm": 2.213797759502023,
+        "web_p95_mpa": 0.5900718811007066
+      },
+      "score": 2.213797759502023,
+      "total_seconds": 12.909317999961786
+    },
+    {
+      "angle": 60,
+      "budget": 12000,
+      "method": "uniform",
+      "elements": 11431,
+      "errors_pct": {
+        "displacement_mm": 5.123355987104916,
+        "web_p95_mpa": 1.0737252294424682
+      },
+      "score": 5.123355987104916,
+      "total_seconds": 1.669059899984859
+    },
+    {
+      "angle": 60,
+      "budget": 12000,
+      "method": "adaptive",
+      "elements": 11913,
+      "errors_pct": {
+        "displacement_mm": 4.5262046062517935,
+        "web_p95_mpa": 1.6296042420012702
+      },
+      "score": 4.5262046062517935,
+      "total_seconds": 5.731329700152855
+    },
+    {
+      "angle": 60,
+      "budget": 24000,
+      "method": "uniform",
+      "elements": 23110,
+      "errors_pct": {
+        "displacement_mm": 3.5484573916825135,
+        "web_p95_mpa": 1.0340308473759219
+      },
+      "score": 3.5484573916825135,
+      "total_seconds": 5.009799099992961
+    },
+    {
+      "angle": 60,
+      "budget": 24000,
+      "method": "adaptive",
+      "elements": 23021,
+      "errors_pct": {
+        "displacement_mm": 2.282165670499281,
+        "web_p95_mpa": 0.21807021117166148
+      },
+      "score": 2.282165670499281,
+      "total_seconds": 13.024190400028601
+    }
+  ],
+  "confirmation_gain_pp": {
+    "12000": 0.5971513808531226,
+    "24000": 1.2662917211832325
+  },
+  "passed": false
+}

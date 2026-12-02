@@ -6,3 +6,7 @@ runs/amber_fit_s2/**/*.json text eol=crlf
 # Public asset fingerprints must survive Windows/Linux checkouts.
 spaces/meshb/** text eol=lf
 spaces/meshb/templates.bin -text
+
+# ROD experiment receipts hash the exact source and protocol bytes.
+scripts/rod_*.py text eol=lf
+runs/rod*/protocol.md text eol=lf

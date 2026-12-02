@@ -1,0 +1,48 @@
+name: Research demo Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish after the repository is public and Pages uses GitHub Actions
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-demo-pages
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/verify_demo.cjs
+      - run: node --test tests/test_hf_runtime.cjs tests/test_hf_app.cjs
+      - name: Upload only the static demo
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: spaces/meshb
+
+  deploy:
+    if: inputs.publish && github.ref == 'refs/heads/main' && !github.event.repository.private
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Publish verified demo
+        id: deployment
+        uses: actions/deploy-pages@v4

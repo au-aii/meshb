@@ -7,7 +7,8 @@ Codex など Claude Code 以外のエージェント向けの入口。内容は 
 1. GitHub Issue #12（au-aii/meshb）「[Tracking] 研究の進め方と順番」：方針と順番。「← いまここ」が次の作業
 2. `docs/research_overview.md` の 0 章：2026-11-28 に見直した方針と理由
 3. `experiments/LOG.md`：すべての実験の記録（E0〜E10）。不採用も消さない
-4. 作業中の Issue のコメント（いまは #18。途中経過と次の手順がコメントにある）
+4. 作業中の Issue のコメント（いまは #18。途中経過と次の手順がコメントにある）。
+   #18 の 3D のコードはブランチ `18-roadmap-3d-線形弾性評価器参照解教師通過点` にある（まだ main に無い）。続きはそのブランチで作業する
 
 ## 方針（2026-11-28）
 
@@ -26,7 +27,7 @@ meshb/                  2D（板、P1 三角形）。実験 E0〜E10 はすべ�
 ├── evaluator.py        評価器・AMR 教師（重み w）・参照解・GapClosed
 ├── teachers.py         E10：正解から作る教師、採点で探す教師
 ├── raster.py / model.py  入力画像（7ch）と U-Net
-meshb3d/                3D（厚板、P1 四面体、scikit-fem）。#18 で作成中
+meshb3d/                3D（厚板、P1 四面体、scikit-fem）。#18 で作成中（上記ブランチ）
 ├── geometry.py, mesher.py, fem.py, sizing.py, evaluator.py
 scripts/
 ├── make_dataset.py, relabel.py, train.py, evaluate.py, summarize.py   2D の基本の流れ
@@ -60,7 +61,7 @@ Claude Code の `/research-goal` と同じ手順（原本：`.claude/commands/re
 - データのシード範囲：train 0〜、test 500000〜、ood 900000〜。混ぜない
 - 要素数は全手法で予算 ±5% に揃える（`results.json` の `mean_elements`）
 - Issue に紐づくブランチで作業し、PR を作って止まる。**main への直接 push とマージはしない（マージは人間が行う）**
-- 未マージの PR は積み重なっている。マージ順：#13（E8）→ #14（E9）→ #21（E10）→ #18 のブランチ。#16（文書・スライド）は独立
+- 積み重なった PR は、次の PR の向き先を main に付け替えてから、下の PR をマージする（先にブランチを消すと上の PR が自動でクローズされる）
 - コミットの末尾に共同作者を書く
 
 ## ユーザーへの説明

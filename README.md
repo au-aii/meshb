@@ -5,6 +5,12 @@
 
 研究計画：https://claude.ai/artifact/Vd3Yo4u11x93B8Z7nHJEfR
 
+- 研究の概要（動機・嬉しさ・先行研究と位置づけ・これまでの結果）：[docs/research_overview.md](docs/research_overview.md)
+- 先行研究の調査：[docs/related_work.md](docs/related_work.md)
+- [3Dコンロッドでの検証](docs/rod-study/README.md)では、同じCADで荷重を変え、学習で切ったメッシュ、粗いFEMで決めたメッシュ、一度作って使い回すメッシュの精度と総計算時間を比較した。
+- 概要スライド：[docs/slides/meshb_overview.pptx](docs/slides/meshb_overview.pptx)（生成は `docs/slides/build_deck.js`）
+  - Google Drive：https://drive.google.com/drive/folders/11PjpWEwev9IDLKNAG9vtPvXd8Qu_klT_
+
 ## 操作できる研究デモ（公開準備）
 
 3D非線形の2穴厚板について、穴と荷重を動かし、meshbの予測サイズ場と直接予測の応答をブラウザで比較できます。記録済み48条件ではFEM・独立参照・誤差も表示します。新しいFEM解析はブラウザで実行しません。

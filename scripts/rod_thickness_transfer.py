@@ -155,6 +155,10 @@ def main():
     rod_mesh._OPTIONS["Mesh.RandomSeed"] = 0
     np.random.seed(0)
     provenance = reuse.provenance()
+    # The parent study also fitted a six-angle regressor. Here both adaptive
+    # meshes use only the two coarse FEM probes and there is no learned model.
+    del provenance["training_angles"]
+    provenance["coarse_probe_angles_deg"] = [0, 90]
     for path in [Path(__file__), OUT/"protocol.md"]:
         provenance["sha256"][path.relative_to(rod.ROOT).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     data = dict(provenance=provenance, shapes=[], stage="source")

@@ -1,0 +1,1921 @@
+{
+  "provenance": {
+    "sha256": {
+      "scripts/rod_study.py": "95c2531aa28eddc9082cf42e4bcc54d530a1186ce71fde178ca4ca0bcfd507c7",
+      "scripts/rod_mesh.py": "7f9bb79f49f33a55e55f91b23b715343a9787d2ce600f83a237ebd48fb7f62d1",
+      "scripts/rod_learned_sizing.py": "40950ce9e4354633bbaa9ad47dbc35e1219b004ee3bb341cdabcf487583068c8",
+      "scripts/rod_load_sweep.py": "3b99dc5bfddb75f0ea706b0e0c6a68516acdd8caed9ce7b5bfc43539d9fd7d0c",
+      "scripts/rod_quadratic_reference.py": "707ae95ec735dac45b31236b358b1d4a40018ca3c640dd6cbe2fa731d3e1ff52",
+      "scripts/rod_adapt.py": "e67496d39b6bf9e367c30c6afc3f9e469243d495cbb44bcfe092343bc28b77fe",
+      "scripts/rod_solver.py": "8835666aed0b42527ed545edf423451910a39fdde159398fbb9903d08b516ccb",
+      "scripts/rod_reusable_mesh.py": "ac7647ded61de97a2b9cc635d0ec427b884013ddde4dcdf442bc3647d699da0b",
+      "cad/connecting-rod/connecting-rod.FCStd": "404f3b0520f1a6b81db68a996337a0618dc30adb425f5f0ec0d3b4edaa0acd7e",
+      "docs/rod-study/requirements.txt": "85c83934d407dd56d70340dbcbdd3515ee0307a269506d1234b5c10af0f6f967",
+      "runs/rod_reuse/protocol.md": "959286ce252de643d1f5a057a80d5ada4720150ecaa60bc3c947e144f171c0cd",
+      "scripts/rod_thickness_transfer.py": "d670bb16023ced1ac14f70fb236c210d6d3caef5894e0edf2cc7274f05772511",
+      "runs/rod_thickness/protocol.md": "14d62a8a4dea8dc30e41f3c82d51f447542e93ca64f2a8e915f57a7e16f33c89"
+    },
+    "versions": {
+      "gmsh": "4.15.2",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-fem": "12.0.2",
+      "pyamg": "5.4.1",
+      "psutil": "7.2.2",
+      "matplotlib": "3.11.2"
+    },
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "gmsh_options": {
+      "General.Terminal": 0,
+      "General.NumThreads": 1,
+      "Mesh.MaxNumThreads1D": 1,
+      "Mesh.MaxNumThreads2D": 1,
+      "Mesh.MaxNumThreads3D": 1,
+      "Mesh.RandomSeed": 0,
+      "Mesh.MeshSizeFromCurvature": 0,
+      "Mesh.MeshSizeFromPoints": 0,
+      "Mesh.MeshSizeExtendFromBoundary": 0,
+      "Mesh.MeshSizeFactor": 1,
+      "Mesh.MeshSizeMin": 0,
+      "Mesh.MeshSizeMax": 1e+22,
+      "Mesh.MinimumCircleNodes": 12,
+      "Mesh.Algorithm": 6,
+      "Mesh.Algorithm3D": 1,
+      "Mesh.ElementOrder": 1,
+      "Mesh.Optimize": 1
+    },
+    "numpy_seed": 0,
+    "angles": [
+      7.5,
+      37.5,
+      52.5,
+      82.5
+    ],
+    "coarse_probe_angles_deg": [
+      0,
+      90
+    ]
+  },
+  "shapes": [
+    {
+      "factor": 0.8,
+      "common_cad_transform_s": 0.2990593999857083,
+      "methods": {
+        "uniform": {
+          "mesh_or_map_s": 5.8406713999575,
+          "mesh": {
+            "elements": 12318,
+            "nodes": 3841,
+            "min_sicn": 0.06517697953308058,
+            "mesh_sha256": "10f182d2758b4d1d94d0c8ec04bf7a8de2b8fb26b8883eeedb488817a6dcea46",
+            "budget": 12000,
+            "within_budget": true,
+            "calibration": [
+              {
+                "h_mm": 4.0,
+                "error": "PLC Error:  A segment and a facet intersect at point",
+                "seconds": 0.6622072999598458
+              },
+              {
+                "h_mm": 3.924,
+                "error": "PLC Error:  A segment and a facet intersect at point",
+                "seconds": 0.6737886000191793
+              },
+              {
+                "h_mm": 3.849444,
+                "error": "PLC Error:  A segment and a facet intersect at point",
+                "seconds": 0.6759094999870285
+              },
+              {
+                "h_mm": 3.776304564,
+                "error": "PLC Error:  A segment and a facet intersect at point",
+                "seconds": 0.688918600033503
+              },
+              {
+                "h_mm": 3.704554777284,
+                "error": "PLC Error:  A segment and a facet intersect at point",
+                "seconds": 0.717466100002639
+              },
+              {
+                "h_mm": 3.6341682365156043,
+                "error": "PLC Error:  A segment and a facet intersect at point",
+                "seconds": 0.7100976000074297
+              },
+              {
+                "h_mm": 3.565119040021808,
+                "elements": 7618,
+                "min_sicn": 0.012953210291388377,
+                "seconds": 0.7665073999669403
+              },
+              {
+                "h_mm": 2.9058347337723616,
+                "elements": 12318,
+                "min_sicn": 0.06517697953308058,
+                "seconds": 0.9452896000002511
+              }
+            ]
+          },
+          "assembly_factor_s": 0.5249939999775961,
+          "queries": [
+            {
+              "angle": 7.5,
+              "rhs_and_solve_s": 0.004787500016391277,
+              "recovery_s": 0.0063516999944113195,
+              "metrics": {
+                "displacement_mm": 0.005921884263483872,
+                "web_p95_mpa": 14.605951936490646,
+                "peak_mpa": 20.89952738539096
+              },
+              "query_s": 0.01138459995854646
+            },
+            {
+              "angle": 37.5,
+              "rhs_and_solve_s": 0.0045627999934367836,
+              "recovery_s": 0.006251599988900125,
+              "metrics": {
+                "displacement_mm": 0.06902579562033248,
+                "web_p95_mpa": 48.41745205717339,
+                "peak_mpa": 66.46893099779228
+              },
+              "query_s": 0.010862099996302277
+            },
+            {
+              "angle": 52.5,
+              "rhs_and_solve_s": 0.00446849997388199,
+              "recovery_s": 0.006561799964401871,
+              "metrics": {
+                "displacement_mm": 0.11522591905460522,
+                "web_p95_mpa": 63.46410165634972,
+                "peak_mpa": 83.18496397023762
+              },
+              "query_s": 0.01107500004582107
+            },
+            {
+              "angle": 82.5,
+              "rhs_and_solve_s": 0.005525199987459928,
+              "recovery_s": 0.00894910003989935,
+              "metrics": {
+                "displacement_mm": 0.17834309223614334,
+                "web_p95_mpa": 79.91626004693116,
+                "peak_mpa": 98.85828800076597
+              },
+              "query_s": 0.014778800017666072
+            }
+          ],
+          "four_query_total_s": 6.414998999971431
+        },
+        "transport": {
+          "mesh_or_map_s": 0.007630700012668967,
+          "mesh": {
+            "elements": 12204,
+            "nodes": 3662,
+            "min_volume_mm3": 0.020311655351612803,
+            "mesh_sha256": "811f4c03af7acb4abd096d1cddb488305324d735e5fd27d721299cb904bfa935",
+            "within_budget": true
+          },
+          "assembly_factor_s": 0.5322018999722786,
+          "queries": [
+            {
+              "angle": 7.5,
+              "rhs_and_solve_s": 0.005516000033821911,
+              "recovery_s": 0.006408100016415119,
+              "metrics": {
+                "displacement_mm": 0.006013386031282184,
+                "web_p95_mpa": 14.575174820552972,
+                "peak_mpa": 21.214504218049797
+              },
+              "query_s": 0.012001199997030199
+            },
+            {
+              "angle": 37.5,
+              "rhs_and_solve_s": 0.0052137000020593405,
+              "recovery_s": 0.0061283999821171165,
+              "metrics": {
+                "displacement_mm": 0.06893737694344197,
+                "web_p95_mpa": 49.0663786680895,
+                "peak_mpa": 67.90287125819067
+              },
+              "query_s": 0.01174309995258227
+            },
+            {
+              "angle": 52.5,
+              "rhs_and_solve_s": 0.005054100009147078,
+              "recovery_s": 0.00619460002053529,
+              "metrics": {
+                "displacement_mm": 0.11500378824107269,
+                "web_p95_mpa": 64.0053787003988,
+                "peak_mpa": 85.05041115427112
+              },
+              "query_s": 0.011628800013568252
+            },
+            {
+              "angle": 82.5,
+              "rhs_and_solve_s": 0.0058099000016227365,
+              "recovery_s": 0.006091399991419166,
+              "metrics": {
+                "displacement_mm": 0.17793557351640474,
+                "web_p95_mpa": 80.30557098518949,
+                "peak_mpa": 101.18485787016235
+              },
+              "query_s": 0.01229440001770854
+            }
+          ],
+          "four_query_total_s": 0.5890594000229612
+        },
+        "rebuild": {
+          "coarse_mesh_attempts": [
+            {
+              "h_mm": 4.0,
+              "error": "PLC Error:  A segment and a facet intersect at point"
+            },
+            {
+              "h_mm": 3.924,
+              "error": "PLC Error:  A segment and a facet intersect at point"
+            },
+            {
+              "h_mm": 3.849444,
+              "error": "PLC Error:  A segment and a facet intersect at point"
+            },
+            {
+              "h_mm": 3.776304564,
+              "error": "PLC Error:  A segment and a facet intersect at point"
+            },
+            {
+              "h_mm": 3.704554777284,
+              "error": "PLC Error:  A segment and a facet intersect at point"
+            },
+            {
+              "h_mm": 3.6341682365156043,
+              "error": "PLC Error:  A segment and a facet intersect at point"
+            },
+            {
+              "h_mm": 3.565119040021808
+            }
+          ],
+          "training": {
+            "elements": 7618,
+            "nodes": 2543,
+            "min_sicn": 0.012953210291388377,
+            "mesh_sha256": "b4fb726af6bac53cb318c1108475f8a21633c7e406ccfc79ada71cf40b9142c2",
+            "mesh_s": 4.840971999976318,
+            "assembly_factor_s": 0.2462410000152886,
+            "teachers": [
+              {
+                "angle": 0,
+                "solve_s": 0.002488899976015091,
+                "rule_s": 0.10481879999861121
+              },
+              {
+                "angle": 90,
+                "solve_s": 0.0026019999640993774,
+                "rule_s": 0.0874453000142239
+              }
+            ],
+            "teacher_generation_s": 5.284908500034362
+          },
+          "mesh_or_map_s": 8.122036699962337,
+          "mesh": {
+            "elements": 12319,
+            "nodes": 3756,
+            "min_sicn": 0.03433758988809238,
+            "mesh_sha256": "4110c0f14876a6972cb789adccd304486b8501f63fd4956c95cbfa3ecfe339ef",
+            "budget": 12000,
+            "within_budget": true,
+            "calibration": [
+              {
+                "h_mm": 4.0,
+                "elements": 9807,
+                "min_sicn": 0.04790788695580196,
+                "seconds": 3.98529330000747
+              },
+              {
+                "h_mm": 3.6527479819650934,
+                "elements": 12319,
+                "min_sicn": 0.03433758988809238,
+                "seconds": 4.136388799990527
+              }
+            ]
+          },
+          "assembly_factor_s": 0.49929409998003393,
+          "queries": [
+            {
+              "angle": 7.5,
+              "rhs_and_solve_s": 0.006746299972292036,
+              "recovery_s": 0.006578399974387139,
+              "metrics": {
+                "displacement_mm": 0.006070901964559679,
+                "web_p95_mpa": 14.595755515419226,
+                "peak_mpa": 20.61415906188112
+              },
+              "query_s": 0.013693600019905716
+            },
+            {
+              "angle": 37.5,
+              "rhs_and_solve_s": 0.005418999993707985,
+              "recovery_s": 0.006088999973144382,
+              "metrics": {
+                "displacement_mm": 0.06962483679438147,
+                "web_p95_mpa": 49.013319566920195,
+                "peak_mpa": 65.80754848678394
+              },
+              "query_s": 0.011884600040502846
+            },
+            {
+              "angle": 52.5,
+              "rhs_and_solve_s": 0.0052266999846324325,
+              "recovery_s": 0.006515799963381141,
+              "metrics": {
+                "displacement_mm": 0.11615161844032404,
+                "web_p95_mpa": 63.59137426101951,
+                "peak_mpa": 82.39753846294572
+              },
+              "query_s": 0.012189900036901236
+            },
+            {
+              "angle": 82.5,
+              "rhs_and_solve_s": 0.005017700023017824,
+              "recovery_s": 0.006134599971119314,
+              "metrics": {
+                "displacement_mm": 0.17971121497988046,
+                "web_p95_mpa": 79.7922615634935,
+                "peak_mpa": 97.98476871461537
+              },
+              "query_s": 0.011523200024385005
+            }
+          ],
+          "four_query_total_s": 13.957909299992025
+        }
+      },
+      "references": {
+        "P1": {
+          "mesh": {
+            "elements": 97804,
+            "nodes": 23274,
+            "min_sicn": 0.062392045570243526,
+            "mesh_sha256": "5f5af966e7e725d42e57f6bd92edde79da087f73ad9b20be60f66960b7d0e6d0",
+            "budget": 100000,
+            "within_budget": true,
+            "calibration": [
+              {
+                "h_mm": 1.9729696594643762,
+                "elements": 34956,
+                "min_sicn": 0.08424567198810483,
+                "seconds": 1.648965899948962
+              },
+              {
+                "h_mm": 1.2824302786518447,
+                "elements": 114503,
+                "min_sicn": 0.06021506614485693,
+                "seconds": 3.9264960000291467
+              },
+              {
+                "h_mm": 1.590658992417462,
+                "elements": 62827,
+                "min_sicn": 0.07274359300451747,
+                "seconds": 2.3797170000034384
+              },
+              {
+                "h_mm": 1.42825391821132,
+                "elements": 84456,
+                "min_sicn": 0.06897779252052996,
+                "seconds": 3.0073877000249922
+              },
+              {
+                "h_mm": 1.3533794997403101,
+                "elements": 97804,
+                "min_sicn": 0.062392045570243526,
+                "seconds": 3.423637200030498
+              }
+            ]
+          },
+          "assembly_factor_s": 8.486651300045196,
+          "queries": [
+            {
+              "angle": 7.5,
+              "rhs_and_solve_s": 0.06472339999163523,
+              "recovery_s": 0.05218840000452474,
+              "metrics": {
+                "displacement_mm": 0.006345624755187225,
+                "web_p95_mpa": 14.657814179660702,
+                "peak_mpa": 21.388951372622017
+              },
+              "query_s": 0.11752810003235936
+            },
+            {
+              "angle": 37.5,
+              "rhs_and_solve_s": 0.06686790002277121,
+              "recovery_s": 0.05389619997004047,
+              "metrics": {
+                "displacement_mm": 0.07254215395262431,
+                "web_p95_mpa": 48.83253689402863,
+                "peak_mpa": 68.69431804496732
+              },
+              "query_s": 0.12105900002643466
+            },
+            {
+              "angle": 52.5,
+              "rhs_and_solve_s": 0.06596470001386479,
+              "recovery_s": 0.051244900038000196,
+              "metrics": {
+                "displacement_mm": 0.12100109308286586,
+                "web_p95_mpa": 62.9111557490319,
+                "peak_mpa": 86.07737089218801
+              },
+              "query_s": 0.11750849999953061
+            },
+            {
+              "angle": 82.5,
+              "rhs_and_solve_s": 0.06421419995604083,
+              "recovery_s": 0.054929899983108044,
+              "metrics": {
+                "displacement_mm": 0.1871968476701358,
+                "web_p95_mpa": 77.66662548592066,
+                "peak_mpa": 102.46078925054812
+              },
+              "query_s": 0.11985149997053668
+            }
+          ]
+        },
+        "P2": {
+          "levels": {
+            "24000": {
+              "mesh_sha256": "15c6362276b2e634b7f7e113c45074962e7fdb96c11b3105f0d889f06c9d082c",
+              "mesh_trials": [
+                {
+                  "h_mm": 3.174802103936399,
+                  "elements": 10108,
+                  "min_sicn": 0.061814956853249704,
+                  "seconds": 0.866283800045494
+                },
+                {
+                  "h_mm": 2.151398966354902,
+                  "elements": 26447,
+                  "min_sicn": 0.005418674859991511,
+                  "seconds": 1.3564618000527844
+                },
+                {
+                  "h_mm": 2.613477752878363,
+                  "elements": 16675,
+                  "min_sicn": 0.0676988302246937,
+                  "seconds": 1.1047535000252537
+                },
+                {
+                  "h_mm": 2.3712092560830733,
+                  "elements": 20466,
+                  "min_sicn": 0.07291725047716581,
+                  "seconds": 1.2008009999990463
+                },
+                {
+                  "h_mm": 2.2586316969679454,
+                  "elements": 23263,
+                  "min_sicn": 0.07048863906409965,
+                  "seconds": 1.3075789000140503
+                }
+              ],
+              "n_tets": 23263,
+              "p1_dofs": 19992,
+              "p2_dofs": 126324,
+              "p2_free_dofs": 120915,
+              "clamped_vertices": 476,
+              "clamped_edge_midpoints": 1327,
+              "small_bore_facets": 788,
+              "big_bore_facets": 852,
+              "small_bore_area_mm2": 1687.5663239167015,
+              "big_bore_area_mm2": 1786.333703054504,
+              "assembly_and_preconditioner_seconds": 9.241444599989336
+            }
+          },
+          "cases": [
+            {
+              "budget": 24000,
+              "angle": 7.5,
+              "p1": {
+                "displacement_mm": 0.006115147723013262,
+                "web_p95_mpa": 14.618036559514053,
+                "peak_mpa": 21.073864053638008,
+                "web_peak_mpa": 18.21646895262165,
+                "traction_resultant_n": [
+                  991.44486137381,
+                  130.52619222005146,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -991.4448613672805,
+                  -130.52619222213363,
+                  -2.121088145401462e-09
+                ],
+                "force_imbalance_n": 7.174169138662437e-09,
+                "relative_residual": 5.195313848969609e-10,
+                "strain_energy_n_mm": 3.0575738615111505,
+                "load_work_n_mm": 6.115147723013262,
+                "small_bore_area_mm2": 1687.5663239167015,
+                "big_bore_area_mm2": 1786.333703054504,
+                "small_bore_facets": 788,
+                "big_bore_facets": 852,
+                "clamped_nodes": 476,
+                "n_nodes": 6664,
+                "n_tets": 23263,
+                "volume_mm3": 48870.025318998996,
+                "web_volume_mm3": 14841.65545836333,
+                "min_tet_volume_mm3": 0.004958330408462772,
+                "min_mean_ratio_quality": 0.12468569070182504,
+                "cg_iterations": 47,
+                "solve_seconds": 1.5763452000101097
+              },
+              "p2": {
+                "displacement_mm": 0.006519207453691225,
+                "web_p95_mpa": 14.758172293927466,
+                "web_p95_four_point_mpa": 14.784611519047726,
+                "four_vs_fourteen_pct": 0.1791497252755292,
+                "web_volume_mm3": 14841.655458363333,
+                "load_work_n_mm": 6.519207453691225,
+                "strain_energy_n_mm": 3.2596037268585296,
+                "nested_difference_energy_norm_squared_n_mm": 0.4040597306641385,
+                "cg_iterations": 114,
+                "traction_resultant_n": [
+                  991.4448613738106,
+                  130.52619222005174,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -991.4448613738144,
+                  -130.5261922210954,
+                  2.9223711124626295e-11
+                ],
+                "target_error_n": 2.8421709430404007e-13,
+                "force_imbalance_n": 1.044089810728506e-09,
+                "relative_residual": 1.1548617864113908e-10,
+                "energy_relative_error": 3.962820001868461e-12,
+                "nested_work_relative_error": 2.1205453509843615e-12,
+                "solve_and_postprocess_seconds": 17.054092600010335
+              },
+              "p1_over_p2_pct": {
+                "displacement_mm": -6.197988536922261,
+                "web_p95_mpa": -0.9495466757158955
+              }
+            },
+            {
+              "budget": 24000,
+              "angle": 37.5,
+              "p1": {
+                "displacement_mm": 0.07020309166143791,
+                "web_p95_mpa": 48.70648311963145,
+                "peak_mpa": 67.45104930332825,
+                "web_peak_mpa": 63.158831238309816,
+                "traction_resultant_n": [
+                  793.3533402912353,
+                  608.7614290087212,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -793.353340295596,
+                  -608.7614290077237,
+                  5.140978198703294e-10
+                ],
+                "force_imbalance_n": 4.502761618904443e-09,
+                "relative_residual": 4.923529431112481e-10,
+                "strain_energy_n_mm": 35.10154583077842,
+                "load_work_n_mm": 70.20309166143791,
+                "small_bore_area_mm2": 1687.5663239167015,
+                "big_bore_area_mm2": 1786.333703054504,
+                "small_bore_facets": 788,
+                "big_bore_facets": 852,
+                "clamped_nodes": 476,
+                "n_nodes": 6664,
+                "n_tets": 23263,
+                "volume_mm3": 48870.025318998996,
+                "web_volume_mm3": 14841.655458363351,
+                "min_tet_volume_mm3": 0.004958330408462772,
+                "min_mean_ratio_quality": 0.12468569070182504,
+                "cg_iterations": 48,
+                "solve_seconds": 1.554352300008759
+              },
+              "p2": {
+                "displacement_mm": 0.07402487061628255,
+                "web_p95_mpa": 49.0586495380475,
+                "web_p95_four_point_mpa": 49.18332675256653,
+                "four_vs_fourteen_pct": 0.25413910837952525,
+                "web_volume_mm3": 14841.655458363333,
+                "load_work_n_mm": 74.02487061628254,
+                "strain_energy_n_mm": 37.012435308164406,
+                "nested_difference_energy_norm_squared_n_mm": 3.8217789549257843,
+                "cg_iterations": 118,
+                "traction_resultant_n": [
+                  793.3533402912357,
+                  608.7614290087209,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -793.3533402912385,
+                  -608.7614290091727,
+                  7.473555246884089e-10
+                ],
+                "target_error_n": 5.084229945850415e-13,
+                "force_imbalance_n": 8.733063102145983e-10,
+                "relative_residual": 3.305025891639451e-10,
+                "energy_relative_error": 6.250675288923779e-13,
+                "nested_work_relative_error": 1.096285848839299e-12,
+                "solve_and_postprocess_seconds": 17.68074100004742
+              },
+              "p1_over_p2_pct": {
+                "displacement_mm": -5.162830982380662,
+                "web_p95_mpa": -0.717847763304047
+              }
+            },
+            {
+              "budget": 24000,
+              "angle": 52.5,
+              "p1": {
+                "displacement_mm": 0.11711656745276851,
+                "web_p95_mpa": 63.680264817444744,
+                "peak_mpa": 84.48307778532666,
+                "web_peak_mpa": 79.89419970166688,
+                "traction_resultant_n": [
+                  608.7614290087212,
+                  793.3533402912353,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -608.7614290122445,
+                  -793.3533402894577,
+                  2.1426861396278696e-09
+                ],
+                "force_imbalance_n": 4.490569674901378e-09,
+                "relative_residual": 6.582042456538605e-10,
+                "strain_energy_n_mm": 58.55828372648003,
+                "load_work_n_mm": 117.1165674527685,
+                "small_bore_area_mm2": 1687.5663239167015,
+                "big_bore_area_mm2": 1786.333703054504,
+                "small_bore_facets": 788,
+                "big_bore_facets": 852,
+                "clamped_nodes": 476,
+                "n_nodes": 6664,
+                "n_tets": 23263,
+                "volume_mm3": 48870.025318998996,
+                "web_volume_mm3": 14841.655458363351,
+                "min_tet_volume_mm3": 0.004958330408462772,
+                "min_mean_ratio_quality": 0.12468569070182504,
+                "cg_iterations": 48,
+                "solve_seconds": 1.5752546999719925
+              },
+              "p2": {
+                "displacement_mm": 0.12344278876111946,
+                "web_p95_mpa": 63.487338440547006,
+                "web_p95_four_point_mpa": 63.82400579923874,
+                "four_vs_fourteen_pct": 0.5302905539299019,
+                "web_volume_mm3": 14841.655458363333,
+                "load_work_n_mm": 123.44278876111946,
+                "strain_energy_n_mm": 61.7213943813471,
+                "nested_difference_energy_norm_squared_n_mm": 6.326221307143054,
+                "cg_iterations": 118,
+                "traction_resultant_n": [
+                  608.7614290087209,
+                  793.3533402912357,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -608.7614290090447,
+                  -793.3533402996027,
+                  9.05270053364049e-10
+                ],
+                "target_error_n": 5.084229945850415e-13,
+                "force_imbalance_n": 8.42206667322304e-09,
+                "relative_residual": 3.954979108123912e-10,
+                "energy_relative_error": 1.2756901066153447e-11,
+                "nested_work_relative_error": 9.785081768801289e-12,
+                "solve_and_postprocess_seconds": 17.497213600028772
+              },
+              "p1_over_p2_pct": {
+                "displacement_mm": -5.124820470957725,
+                "web_p95_mpa": 0.3038816583536663
+              }
+            },
+            {
+              "budget": 24000,
+              "angle": 82.5,
+              "p1": {
+                "displacement_mm": 0.18119862293547995,
+                "web_p95_mpa": 79.69717796600106,
+                "peak_mpa": 100.50725701713951,
+                "web_peak_mpa": 96.2628588712646,
+                "traction_resultant_n": [
+                  130.52619222005163,
+                  991.44486137381,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -130.52619221938215,
+                  -991.4448613687158,
+                  5.026074001435177e-09
+                ],
+                "force_imbalance_n": 7.187518486061541e-09,
+                "relative_residual": 8.684160256162535e-10,
+                "strain_energy_n_mm": 90.59931146766442,
+                "load_work_n_mm": 181.19862293547996,
+                "small_bore_area_mm2": 1687.5663239167015,
+                "big_bore_area_mm2": 1786.333703054504,
+                "small_bore_facets": 788,
+                "big_bore_facets": 852,
+                "clamped_nodes": 476,
+                "n_nodes": 6664,
+                "n_tets": 23263,
+                "volume_mm3": 48870.025318998996,
+                "web_volume_mm3": 14841.655458363337,
+                "min_tet_volume_mm3": 0.004958330408462772,
+                "min_mean_ratio_quality": 0.12468569070182504,
+                "cg_iterations": 48,
+                "solve_seconds": 1.5482647000462748
+              },
+              "p2": {
+                "displacement_mm": 0.19094938877045314,
+                "web_p95_mpa": 78.88092531959522,
+                "web_p95_four_point_mpa": 79.48209606968686,
+                "four_vs_fourteen_pct": 0.7621243635973274,
+                "web_volume_mm3": 14841.655458363333,
+                "load_work_n_mm": 190.94938877045314,
+                "strain_energy_n_mm": 95.47469438606703,
+                "nested_difference_energy_norm_squared_n_mm": 9.750765833317141,
+                "cg_iterations": 117,
+                "traction_resultant_n": [
+                  130.52619222005185,
+                  991.4448613738106,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -130.52619222158364,
+                  -991.4448613822863,
+                  2.8575834754018814e-09
+                ],
+                "target_error_n": 2.6812987050722663e-13,
+                "force_imbalance_n": 9.074665858549602e-09,
+                "relative_residual": 4.723768986121279e-10,
+                "energy_relative_error": 8.802943805982233e-12,
+                "nested_work_relative_error": 8.672658615251891e-12,
+                "solve_and_postprocess_seconds": 17.40790620003827
+              },
+              "p1_over_p2_pct": {
+                "displacement_mm": -5.106466115319663,
+                "web_p95_mpa": 1.034790911869643
+              }
+            }
+          ],
+          "mesh": {
+            "elements": 23263,
+            "nodes": 6664,
+            "min_sicn": 0.07048863906409965,
+            "mesh_sha256": "15c6362276b2e634b7f7e113c45074962e7fdb96c11b3105f0d889f06c9d082c",
+            "budget": 24000,
+            "within_budget": true,
+            "calibration": [
+              {
+                "h_mm": 3.174802103936399,
+                "elements": 10108,
+                "min_sicn": 0.061814956853249704,
+                "seconds": 0.866283800045494
+              },
+              {
+                "h_mm": 2.151398966354902,
+                "elements": 26447,
+                "min_sicn": 0.005418674859991511,
+                "seconds": 1.3564618000527844
+              },
+              {
+                "h_mm": 2.613477752878363,
+                "elements": 16675,
+                "min_sicn": 0.0676988302246937,
+                "seconds": 1.1047535000252537
+              },
+              {
+                "h_mm": 2.3712092560830733,
+                "elements": 20466,
+                "min_sicn": 0.07291725047716581,
+                "seconds": 1.2008009999990463
+              },
+              {
+                "h_mm": 2.2586316969679454,
+                "elements": 23263,
+                "min_sicn": 0.07048863906409965,
+                "seconds": 1.3075789000140503
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "factor": 1.2,
+      "common_cad_transform_s": 0.2977242000051774,
+      "methods": {
+        "uniform": {
+          "mesh_or_map_s": 1.6818588000023738,
+          "mesh": {
+            "elements": 11752,
+            "nodes": 3685,
+            "min_sicn": 0.04488480828539039,
+            "mesh_sha256": "6698671ea590348a2bf4d4388b5f2e7fce6b393625555676ef6397df800a418e",
+            "budget": 12000,
+            "within_budget": true,
+            "calibration": [
+              {
+                "h_mm": 4.0,
+                "elements": 8156,
+                "min_sicn": 0.04381523970583483,
+                "seconds": 0.7634558000136167
+              },
+              {
+                "h_mm": 3.3619649259477065,
+                "elements": 11752,
+                "min_sicn": 0.04488480828539039,
+                "seconds": 0.9180268999771215
+              }
+            ]
+          },
+          "assembly_factor_s": 0.4182356999954209,
+          "queries": [
+            {
+              "angle": 7.5,
+              "rhs_and_solve_s": 0.004294399986974895,
+              "recovery_s": 0.005828999972436577,
+              "metrics": {
+                "displacement_mm": 0.003908548107295875,
+                "web_p95_mpa": 9.802724627559408,
+                "peak_mpa": 12.29500509018035
+              },
+              "query_s": 0.010560000024270266
+            },
+            {
+              "angle": 37.5,
+              "rhs_and_solve_s": 0.004505400022026151,
+              "recovery_s": 0.0059624999994412065,
+              "metrics": {
+                "displacement_mm": 0.04567743315994377,
+                "web_p95_mpa": 32.6806252650597,
+                "peak_mpa": 42.612785061227655
+              },
+              "query_s": 0.010816099995281547
+            },
+            {
+              "angle": 52.5,
+              "rhs_and_solve_s": 0.004099300014786422,
+              "recovery_s": 0.006856599997263402,
+              "metrics": {
+                "displacement_mm": 0.0762540211120938,
+                "web_p95_mpa": 42.66508627363667,
+                "peak_mpa": 53.904727101959715
+              },
+              "query_s": 0.011316400021314621
+            },
+            {
+              "angle": 82.5,
+              "rhs_and_solve_s": 0.0042483999859541655,
+              "recovery_s": 0.006075499986764044,
+              "metrics": {
+                "displacement_mm": 0.1180219278668181,
+                "web_p95_mpa": 53.34720873954683,
+                "peak_mpa": 64.95088864515617
+              },
+              "query_s": 0.010663399996701628
+            }
+          ],
+          "four_query_total_s": 2.1446095000137575
+        },
+        "transport": {
+          "mesh_or_map_s": 0.007477400009520352,
+          "mesh": {
+            "elements": 12204,
+            "nodes": 3662,
+            "min_volume_mm3": 0.030467483027419154,
+            "mesh_sha256": "3dc502c1c19ae756fa6e3e39a67541a82375eec49666436db7e60c8bff467ad5",
+            "within_budget": true
+          },
+          "assembly_factor_s": 0.49652320001041517,
+          "queries": [
+            {
+              "angle": 7.5,
+              "rhs_and_solve_s": 0.0055905000190250576,
+              "recovery_s": 0.006136000039987266,
+              "metrics": {
+                "displacement_mm": 0.004052076968141171,
+                "web_p95_mpa": 9.750669702711486,
+                "peak_mpa": 12.223515021324989
+              },
+              "query_s": 0.012249700026586652
+            },
+            {
+              "angle": 37.5,
+              "rhs_and_solve_s": 0.0049338000244461,
+              "recovery_s": 0.008475400041788816,
+              "metrics": {
+                "displacement_mm": 0.04646660930125023,
+                "web_p95_mpa": 32.90438856962546,
+                "peak_mpa": 42.27174016657867
+              },
+              "query_s": 0.01394060003804043
+            },
+            {
+              "angle": 52.5,
+              "rhs_and_solve_s": 0.005802200001198798,
+              "recovery_s": 0.006110900023486465,
+              "metrics": {
+                "displacement_mm": 0.0775177273572967,
+                "web_p95_mpa": 42.96069739738682,
+                "peak_mpa": 53.45604312574309
+              },
+              "query_s": 0.012336300045717508
+            },
+            {
+              "angle": 82.5,
+              "rhs_and_solve_s": 0.004975299991201609,
+              "recovery_s": 0.006404499989002943,
+              "metrics": {
+                "displacement_mm": 0.1199364271851262,
+                "web_p95_mpa": 53.54074253101101,
+                "peak_mpa": 64.38267647668081
+              },
+              "query_s": 0.011745500029064715
+            }
+          ],
+          "four_query_total_s": 0.5556144000147469
+        },
+        "rebuild": {
+          "coarse_mesh_attempts": [
+            {
+              "h_mm": 4.0
+            }
+          ],
+          "training": {
+            "elements": 8156,
+            "nodes": 2631,
+            "min_sicn": 0.04381523970583483,
+            "mesh_sha256": "5971657b3cb7532e2e1ff3143433a8c690fc912bc1e6ae81804699a7410126a6",
+            "mesh_s": 0.7645214999793097,
+            "assembly_factor_s": 0.30635159998200834,
+            "teachers": [
+              {
+                "angle": 0,
+                "solve_s": 0.0028891999972984195,
+                "rule_s": 0.11581660003867
+              },
+              {
+                "angle": 90,
+                "solve_s": 0.0033881000126712024,
+                "rule_s": 0.11989219998940825
+              }
+            ],
+            "teacher_generation_s": 1.313228600018192
+          },
+          "mesh_or_map_s": 7.675333600025624,
+          "mesh": {
+            "elements": 11503,
+            "nodes": 3468,
+            "min_sicn": 0.032847725417776294,
+            "mesh_sha256": "ac21c69b5462d902ed2f801ea13d96b1a4c8d9aad2fe56d83b746ce1181b8db9",
+            "budget": 12000,
+            "within_budget": true,
+            "calibration": [
+              {
+                "h_mm": 4.0,
+                "elements": 14174,
+                "min_sicn": 0.03267474601137157,
+                "seconds": 3.9314137999899685
+              },
+              {
+                "h_mm": 4.311218392708174,
+                "elements": 11503,
+                "min_sicn": 0.032847725417776294,
+                "seconds": 3.7436066000373103
+              }
+            ]
+          },
+          "assembly_factor_s": 0.46107600000686944,
+          "queries": [
+            {
+              "angle": 7.5,
+              "rhs_and_solve_s": 0.005042399978265166,
+              "recovery_s": 0.005933600012212992,
+              "metrics": {
+                "displacement_mm": 0.003992527648539893,
+                "web_p95_mpa": 9.726991970238565,
+                "peak_mpa": 12.772491772537647
+              },
+              "query_s": 0.011041500023566186
+            },
+            {
+              "angle": 37.5,
+              "rhs_and_solve_s": 0.004806999990250915,
+              "recovery_s": 0.005606600025203079,
+              "metrics": {
+                "displacement_mm": 0.04616703626673242,
+                "web_p95_mpa": 32.88626139675696,
+                "peak_mpa": 44.438366545250034
+              },
+              "query_s": 0.010871000005863607
+            },
+            {
+              "angle": 52.5,
+              "rhs_and_solve_s": 0.005590400018263608,
+              "recovery_s": 0.005899000039789826,
+              "metrics": {
+                "displacement_mm": 0.07704322779068855,
+                "web_p95_mpa": 42.75297505837835,
+                "peak_mpa": 56.235803395297594
+              },
+              "query_s": 0.011544399952981621
+            },
+            {
+              "angle": 82.5,
+              "rhs_and_solve_s": 0.004878600011579692,
+              "recovery_s": 0.0058237999910488725,
+              "metrics": {
+                "displacement_mm": 0.11922404316017163,
+                "web_p95_mpa": 53.25272310507729,
+                "peak_mpa": 67.79146480056086
+              },
+              "query_s": 0.010746299987658858
+            }
+          ],
+          "four_query_total_s": 9.496673299989197
+        }
+      },
+      "references": {
+        "P1": {
+          "mesh": {
+            "elements": 97849,
+            "nodes": 23189,
+            "min_sicn": 0.07327352115334806,
+            "mesh_sha256": "f46f81cf4e4bf8f1e35facb7e6fe9338628a3a1c73acae96b9717002b25f9e55",
+            "budget": 100000,
+            "within_budget": true,
+            "calibration": [
+              {
+                "h_mm": 1.9729696594643762,
+                "elements": 49663,
+                "min_sicn": 0.09722067723064594,
+                "seconds": 2.2255501999752596
+              },
+              {
+                "h_mm": 1.4399096238894955,
+                "elements": 121467,
+                "min_sicn": 0.06421114585955809,
+                "seconds": 4.078805600001942
+              },
+              {
+                "h_mm": 1.6854963661499647,
+                "elements": 78220,
+                "min_sicn": 0.0852996240234299,
+                "seconds": 2.815268600010313
+              },
+              {
+                "h_mm": 1.5578711238899408,
+                "elements": 97849,
+                "min_sicn": 0.07327352115334806,
+                "seconds": 3.351742100028787
+              }
+            ]
+          },
+          "assembly_factor_s": 9.056256100011524,
+          "queries": [
+            {
+              "angle": 7.5,
+              "rhs_and_solve_s": 0.06631359999300912,
+              "recovery_s": 0.05356480000773445,
+              "metrics": {
+                "displacement_mm": 0.004237055396212659,
+                "web_p95_mpa": 9.774702669146064,
+                "peak_mpa": 13.251614658718388
+              },
+              "query_s": 0.12020379997557029
+            },
+            {
+              "angle": 37.5,
+              "rhs_and_solve_s": 0.0630966000026092,
+              "recovery_s": 0.052692600002046674,
+              "metrics": {
+                "displacement_mm": 0.04864128033911501,
+                "web_p95_mpa": 32.71346015351841,
+                "peak_mpa": 43.67094121191013
+              },
+              "query_s": 0.11620889999903738
+            },
+            {
+              "angle": 52.5,
+              "rhs_and_solve_s": 0.0665838000131771,
+              "recovery_s": 0.05638000002363697,
+              "metrics": {
+                "displacement_mm": 0.08114733237046456,
+                "web_p95_mpa": 42.306642822525674,
+                "peak_mpa": 55.2837558690768
+              },
+              "query_s": 0.12326259998371825
+            },
+            {
+              "angle": 82.5,
+              "rhs_and_solve_s": 0.06902579998131841,
+              "recovery_s": 0.05418469995493069,
+              "metrics": {
+                "displacement_mm": 0.12555129313068672,
+                "web_p95_mpa": 52.62676326021634,
+                "peak_mpa": 66.67248279437683
+              },
+              "query_s": 0.1235541999922134
+            }
+          ]
+        },
+        "P2": {
+          "levels": {
+            "24000": {
+              "mesh_sha256": "b8a592f5d62b80f78ccf33904a4e8206688eb443d6064626a5f4e344cf84a3b3",
+              "mesh_trials": [
+                {
+                  "h_mm": 3.174802103936399,
+                  "elements": 13241,
+                  "min_sicn": 0.05596441101615751,
+                  "seconds": 1.0018011999782175
+                },
+                {
+                  "h_mm": 2.4293268721607837,
+                  "elements": 28023,
+                  "min_sicn": 0.0786817337860843,
+                  "seconds": 1.4075317999813706
+                },
+                {
+                  "h_mm": 2.777162592446702,
+                  "elements": 20425,
+                  "min_sicn": 0.06975583436225115,
+                  "seconds": 1.1605347000295296
+                },
+                {
+                  "h_mm": 2.5974286735520726,
+                  "elements": 24102,
+                  "min_sicn": 0.06861928377011163,
+                  "seconds": 1.3130590000073425
+                }
+              ],
+              "n_tets": 24102,
+              "p1_dofs": 20232,
+              "p2_dofs": 129189,
+              "p2_free_dofs": 123162,
+              "clamped_vertices": 526,
+              "clamped_edge_midpoints": 1483,
+              "small_bore_facets": 898,
+              "big_bore_facets": 958,
+              "small_bore_area_mm2": 2530.657176251599,
+              "big_bore_area_mm2": 2679.322462563193,
+              "assembly_and_preconditioner_seconds": 9.46713499998441
+            }
+          },
+          "cases": [
+            {
+              "budget": 24000,
+              "angle": 7.5,
+              "p1": {
+                "displacement_mm": 0.004084549865540596,
+                "web_p95_mpa": 9.677934773032064,
+                "peak_mpa": 12.57970198664162,
+                "web_peak_mpa": 12.57970198664162,
+                "traction_resultant_n": [
+                  991.4448613738108,
+                  130.5261922200516,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -991.4448613675554,
+                  -130.52619222235558,
+                  7.0545602137706e-09
+                ],
+                "force_imbalance_n": 9.705928439661548e-09,
+                "relative_residual": 8.581856797744739e-10,
+                "strain_energy_n_mm": 2.042274932769798,
+                "load_work_n_mm": 4.084549865540596,
+                "small_bore_area_mm2": 2530.657176251599,
+                "big_bore_area_mm2": 2679.322462563193,
+                "small_bore_facets": 898,
+                "big_bore_facets": 958,
+                "clamped_nodes": 526,
+                "n_nodes": 6744,
+                "n_tets": 24102,
+                "volume_mm3": 73312.21230157866,
+                "web_volume_mm3": 22264.097956043242,
+                "min_tet_volume_mm3": 0.00922353999755006,
+                "min_mean_ratio_quality": 0.13338851804860136,
+                "cg_iterations": 56,
+                "solve_seconds": 1.696555399976205
+              },
+              "p2": {
+                "displacement_mm": 0.004378406788510885,
+                "web_p95_mpa": 9.913026737394821,
+                "web_p95_four_point_mpa": 9.921301830157663,
+                "four_vs_fourteen_pct": 0.0834769539320046,
+                "web_volume_mm3": 22264.097956043315,
+                "load_work_n_mm": 4.378406788510885,
+                "strain_energy_n_mm": 2.189203394252634,
+                "nested_difference_energy_norm_squared_n_mm": 0.29385692297427274,
+                "cg_iterations": 143,
+                "traction_resultant_n": [
+                  991.4448613738114,
+                  130.5261922200516,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -991.4448613734062,
+                  -130.52619221971298,
+                  2.9442338411039826e-10
+                ],
+                "target_error_n": 1.0235762093412351e-12,
+                "force_imbalance_n": 6.045798824298449e-10,
+                "relative_residual": 1.058437871886218e-10,
+                "energy_relative_error": 1.2828502689431247e-12,
+                "nested_work_relative_error": 9.097632703644035e-13,
+                "solve_and_postprocess_seconds": 21.465171599993482
+              },
+              "p1_over_p2_pct": {
+                "displacement_mm": -6.7115034569510845,
+                "web_p95_mpa": -2.371545750763715
+              }
+            },
+            {
+              "budget": 24000,
+              "angle": 37.5,
+              "p1": {
+                "displacement_mm": 0.046935893278705745,
+                "web_p95_mpa": 32.69529703219181,
+                "peak_mpa": 43.654064026190895,
+                "web_peak_mpa": 43.654064026190895,
+                "traction_resultant_n": [
+                  793.3533402912353,
+                  608.7614290087205,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -793.3533402868884,
+                  -608.7614290099369,
+                  5.039888811841919e-09
+                ],
+                "force_imbalance_n": 6.765798370830159e-09,
+                "relative_residual": 6.889773638368051e-10,
+                "strain_energy_n_mm": 23.467946639349734,
+                "load_work_n_mm": 46.93589327870575,
+                "small_bore_area_mm2": 2530.657176251599,
+                "big_bore_area_mm2": 2679.322462563193,
+                "small_bore_facets": 898,
+                "big_bore_facets": 958,
+                "clamped_nodes": 526,
+                "n_nodes": 6744,
+                "n_tets": 24102,
+                "volume_mm3": 73312.21230157866,
+                "web_volume_mm3": 22264.097956043304,
+                "min_tet_volume_mm3": 0.00922353999755006,
+                "min_mean_ratio_quality": 0.13338851804860136,
+                "cg_iterations": 56,
+                "solve_seconds": 1.6466736000147648
+              },
+              "p2": {
+                "displacement_mm": 0.04988907277292057,
+                "web_p95_mpa": 33.19518978012758,
+                "web_p95_four_point_mpa": 33.23069533594021,
+                "four_vs_fourteen_pct": 0.1069599422320211,
+                "web_volume_mm3": 22264.097956043315,
+                "load_work_n_mm": 49.88907277292057,
+                "strain_energy_n_mm": 24.94453638658003,
+                "nested_difference_energy_norm_squared_n_mm": 2.9531794940020144,
+                "cg_iterations": 147,
+                "traction_resultant_n": [
+                  793.3533402912345,
+                  608.7614290087208,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -793.3533402896095,
+                  -608.7614290110032,
+                  3.284329405661701e-10
+                ],
+                "target_error_n": 6.915300366811402e-13,
+                "force_imbalance_n": 2.820969097385017e-09,
+                "relative_residual": 2.7666985529504195e-10,
+                "energy_relative_error": 4.800418524072758e-12,
+                "nested_work_relative_error": 4.265623344374331e-12,
+                "solve_and_postprocess_seconds": 21.888952899957076
+              },
+              "p1_over_p2_pct": {
+                "displacement_mm": -5.919491644306096,
+                "web_p95_mpa": -1.5059192348254924
+              }
+            },
+            {
+              "budget": 24000,
+              "angle": 52.5,
+              "p1": {
+                "displacement_mm": 0.07830452387736975,
+                "web_p95_mpa": 42.702513854119786,
+                "peak_mpa": 55.22635294583581,
+                "web_peak_mpa": 55.22635294583581,
+                "traction_resultant_n": [
+                  608.7614290087205,
+                  793.3533402912353,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -608.7614290079144,
+                  -793.3533402911221,
+                  9.003984169364543e-09
+                ],
+                "force_imbalance_n": 9.040699773430088e-09,
+                "relative_residual": 7.110211823669737e-10,
+                "strain_energy_n_mm": 39.152261938676936,
+                "load_work_n_mm": 78.30452387736975,
+                "small_bore_area_mm2": 2530.657176251599,
+                "big_bore_area_mm2": 2679.322462563193,
+                "small_bore_facets": 898,
+                "big_bore_facets": 958,
+                "clamped_nodes": 526,
+                "n_nodes": 6744,
+                "n_tets": 24102,
+                "volume_mm3": 73312.21230157866,
+                "web_volume_mm3": 22264.097956043322,
+                "min_tet_volume_mm3": 0.00922353999755006,
+                "min_mean_ratio_quality": 0.13338851804860136,
+                "cg_iterations": 56,
+                "solve_seconds": 1.6056432999903336
+              },
+              "p2": {
+                "displacement_mm": 0.08320525261855474,
+                "web_p95_mpa": 42.85367084106898,
+                "web_p95_four_point_mpa": 42.994771969119476,
+                "four_vs_fourteen_pct": 0.32926264023867,
+                "web_volume_mm3": 22264.097956043315,
+                "load_work_n_mm": 83.20525261855474,
+                "strain_energy_n_mm": 41.60262630935068,
+                "nested_difference_energy_norm_squared_n_mm": 4.90072874104057,
+                "cg_iterations": 147,
+                "traction_resultant_n": [
+                  608.7614290087208,
+                  793.3533402912345,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -608.7614290093859,
+                  -793.3533402935635,
+                  -2.5296258143736594e-10
+                ],
+                "target_error_n": 6.915300366811402e-13,
+                "force_imbalance_n": 2.4352603997095263e-09,
+                "relative_residual": 3.717318004531564e-10,
+                "energy_relative_error": 1.7622396944535732e-12,
+                "nested_work_relative_error": 1.7357241185121197e-12,
+                "solve_and_postprocess_seconds": 21.966603500011843
+              },
+              "p1_over_p2_pct": {
+                "displacement_mm": -5.889927122331862,
+                "web_p95_mpa": -0.3527282120353026
+              }
+            },
+            {
+              "budget": 24000,
+              "angle": 82.5,
+              "p1": {
+                "displacement_mm": 0.12115387302360948,
+                "web_p95_mpa": 53.354236978665426,
+                "peak_mpa": 66.54872618304341,
+                "web_peak_mpa": 66.54872618304341,
+                "traction_resultant_n": [
+                  130.52619222005174,
+                  991.4448613738108,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -130.52619222227045,
+                  -991.4448613782654,
+                  -1.8049329808533798e-09
+                ],
+                "force_imbalance_n": 5.293755911708409e-09,
+                "relative_residual": 6.20039593473377e-10,
+                "strain_energy_n_mm": 60.57693651178376,
+                "load_work_n_mm": 121.15387302360948,
+                "small_bore_area_mm2": 2530.657176251599,
+                "big_bore_area_mm2": 2679.322462563193,
+                "small_bore_facets": 898,
+                "big_bore_facets": 958,
+                "clamped_nodes": 526,
+                "n_nodes": 6744,
+                "n_tets": 24102,
+                "volume_mm3": 73312.21230157866,
+                "web_volume_mm3": 22264.09795604331,
+                "min_tet_volume_mm3": 0.00922353999755006,
+                "min_mean_ratio_quality": 0.13338851804860136,
+                "cg_iterations": 57,
+                "solve_seconds": 1.7111513999989256
+              },
+              "p2": {
+                "displacement_mm": 0.1287160826874046,
+                "web_p95_mpa": 53.14825155173101,
+                "web_p95_four_point_mpa": 53.64046936689286,
+                "four_vs_fourteen_pct": 0.9261223103129934,
+                "web_volume_mm3": 22264.097956043315,
+                "load_work_n_mm": 128.7160826874046,
+                "strain_energy_n_mm": 64.35804134396857,
+                "nested_difference_energy_norm_squared_n_mm": 7.562209663269712,
+                "cg_iterations": 147,
+                "traction_resultant_n": [
+                  130.5261922200517,
+                  991.4448613738114,
+                  0.0
+                ],
+                "reaction_resultant_n": [
+                  -130.52619221829096,
+                  -991.4448613795062,
+                  1.5585230189740784e-09
+                ],
+                "target_error_n": 1.0231815394945443e-12,
+                "force_imbalance_n": 6.161169170162142e-09,
+                "relative_residual": 4.648157705287278e-10,
+                "energy_relative_error": 4.137304045297759e-12,
+                "nested_work_relative_error": 4.081880908436483e-12,
+                "solve_and_postprocess_seconds": 22.10072470002342
+              },
+              "p1_over_p2_pct": {
+                "displacement_mm": -5.875108615727864,
+                "web_p95_mpa": 0.3875676450690424
+              }
+            }
+          ],
+          "mesh": {
+            "elements": 24102,
+            "nodes": 6744,
+            "min_sicn": 0.06861928377011163,
+            "mesh_sha256": "b8a592f5d62b80f78ccf33904a4e8206688eb443d6064626a5f4e344cf84a3b3",
+            "budget": 24000,
+            "within_budget": true,
+            "calibration": [
+              {
+                "h_mm": 3.174802103936399,
+                "elements": 13241,
+                "min_sicn": 0.05596441101615751,
+                "seconds": 1.0018011999782175
+              },
+              {
+                "h_mm": 2.4293268721607837,
+                "elements": 28023,
+                "min_sicn": 0.0786817337860843,
+                "seconds": 1.4075317999813706
+              },
+              {
+                "h_mm": 2.777162592446702,
+                "elements": 20425,
+                "min_sicn": 0.06975583436225115,
+                "seconds": 1.1605347000295296
+              },
+              {
+                "h_mm": 2.5974286735520726,
+                "elements": 24102,
+                "min_sicn": 0.06861928377011163,
+                "seconds": 1.3130590000073425
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "stage": "complete",
+  "source": {
+    "training": {
+      "elements": 7475,
+      "nodes": 2447,
+      "min_sicn": 0.08387717744749236,
+      "mesh_sha256": "1da1b6f5049a6d40a82ea30dcab4347a564593da1a5c33252c096bc95f16208a",
+      "mesh_s": 0.2523108000168577,
+      "assembly_factor_s": 0.1512405999819748,
+      "teachers": [
+        {
+          "angle": 0,
+          "solve_s": 0.0014418999780900776,
+          "rule_s": 0.05899759999010712
+        },
+        {
+          "angle": 90,
+          "solve_s": 0.0014844000106677413,
+          "rule_s": 0.058883999998215586
+        }
+      ],
+      "teacher_generation_s": 0.5246839000028558
+    },
+    "mesh": {
+      "elements": 12204,
+      "nodes": 3662,
+      "min_sicn": 0.05432210504487359,
+      "mesh_sha256": "5ad0cb597b44f3db19cdd744d07ea91ecf086719ba97500e4573d4b0e22c152a",
+      "budget": 12000,
+      "within_budget": true,
+      "calibration": [
+        {
+          "h_mm": 4.0,
+          "elements": 12204,
+          "min_sicn": 0.05432210504487359,
+          "seconds": 2.0374693000339903
+        }
+      ]
+    },
+    "total_s": 2.5630272999987938
+  },
+  "assessment": {
+    "rows": [
+      {
+        "factor": 0.8,
+        "reference": "P1",
+        "angle": 7.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 6.677679630472411,
+          "transport": 5.235713372957518,
+          "rebuild": 4.329326129834166
+        },
+        "gap_pp": 0.9063872431233522
+      },
+      {
+        "factor": 0.8,
+        "reference": "P1",
+        "angle": 7.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 0.35381976148954886,
+          "transport": 0.5637904676292105,
+          "rebuild": 0.4233828010153706
+        },
+        "gap_pp": 0.14040766661383985
+      },
+      {
+        "factor": 0.8,
+        "reference": "P1",
+        "angle": 37.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 4.8473310216130105,
+          "transport": 4.969216948722721,
+          "rebuild": 4.021547471761144
+        },
+        "gap_pp": 0.9476694769615772
+      },
+      {
+        "factor": 0.8,
+        "reference": "P1",
+        "angle": 37.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 0.8500169420974646,
+          "transport": 0.4788646851756395,
+          "rebuild": 0.37020946358752305
+        },
+        "gap_pp": 0.10865522158811647
+      },
+      {
+        "factor": 0.8,
+        "reference": "P1",
+        "angle": 52.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 4.77282798123616,
+          "transport": 4.956405507581662,
+          "rebuild": 4.007794077711946
+        },
+        "gap_pp": 0.9486114298697164
+      },
+      {
+        "factor": 0.8,
+        "reference": "P1",
+        "angle": 52.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 0.8789314084828748,
+          "transport": 1.739314654672719,
+          "rebuild": 1.0812367121360245
+        },
+        "gap_pp": 0.6580779425366945
+      },
+      {
+        "factor": 0.8,
+        "reference": "P1",
+        "angle": 82.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 4.72964985478489,
+          "transport": 4.947345144428173,
+          "rebuild": 3.9988027487759648
+        },
+        "gap_pp": 0.9485423956522081
+      },
+      {
+        "factor": 0.8,
+        "reference": "P1",
+        "angle": 82.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 2.8965267216589874,
+          "transport": 3.397785706226175,
+          "rebuild": 2.736871937301011
+        },
+        "gap_pp": 0.6609137689251643
+      },
+      {
+        "factor": 0.8,
+        "reference": "P2",
+        "angle": 7.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 9.162512382837939,
+          "transport": 7.75894042338906,
+          "rebuild": 6.876686964114209
+        },
+        "gap_pp": 0.8822534592748505
+      },
+      {
+        "factor": 0.8,
+        "reference": "P2",
+        "angle": 7.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 1.0314309550339962,
+          "transport": 1.2399738241963165,
+          "rebuild": 1.1005209539061256
+        },
+        "gap_pp": 0.13945287029019093
+      },
+      {
+        "factor": 0.8,
+        "reference": "P2",
+        "angle": 37.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 6.753237059830086,
+          "transport": 6.872681614281029,
+          "rebuild": 5.943993937806679
+        },
+        "gap_pp": 0.9286876764743495
+      },
+      {
+        "factor": 0.8,
+        "reference": "P2",
+        "angle": 37.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 1.3070018985680054,
+          "transport": 0.01575487730458569,
+          "rebuild": 0.09239954942531492
+        },
+        "gap_pp": -0.07664467212072923
+      },
+      {
+        "factor": 0.8,
+        "reference": "P2",
+        "angle": 52.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 6.656419373686651,
+          "transport": 6.836365740551697,
+          "rebuild": 5.906517824143576
+        },
+        "gap_pp": 0.9298479164081215
+      },
+      {
+        "factor": 0.8,
+        "reference": "P2",
+        "angle": 52.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 0.03660065891570863,
+          "transport": 0.8159741337036897,
+          "rebuild": 0.1638686122744426
+        },
+        "gap_pp": 0.652105521429247
+      },
+      {
+        "factor": 0.8,
+        "reference": "P2",
+        "angle": 82.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 6.601904627966249,
+          "transport": 6.815321765545301,
+          "rebuild": 5.8854201434928255
+        },
+        "gap_pp": 0.9299016220524754
+      },
+      {
+        "factor": 0.8,
+        "reference": "P2",
+        "angle": 82.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 1.3125286286147952,
+          "transport": 1.8060711887216696,
+          "rebuild": 1.1553315839106792
+        },
+        "gap_pp": 0.6507396048109904
+      },
+      {
+        "factor": 1.2,
+        "reference": "P1",
+        "angle": 7.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 7.753197874411177,
+          "transport": 4.365730696767212,
+          "rebuild": 5.7711718353113834
+        },
+        "gap_pp": -1.4054411385441714
+      },
+      {
+        "factor": 1.2,
+        "reference": "P1",
+        "angle": 7.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 0.2866783713206589,
+          "transport": 0.24586902791876586,
+          "rebuild": 0.4881038382691494
+        },
+        "gap_pp": -0.24223481035038352
+      },
+      {
+        "factor": 1.2,
+        "reference": "P1",
+        "angle": 37.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 6.093275420605759,
+          "transport": 4.470834284590186,
+          "rebuild": 5.086716581333317
+        },
+        "gap_pp": -0.6158822967431306
+      },
+      {
+        "factor": 1.2,
+        "reference": "P1",
+        "angle": 37.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 0.10037118759257391,
+          "transport": 0.5836387077706062,
+          "rebuild": 0.5282267373357019
+        },
+        "gap_pp": 0.05541197043490431
+      },
+      {
+        "factor": 1.2,
+        "reference": "P1",
+        "angle": 52.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 6.030156648934771,
+          "transport": 4.472858080654474,
+          "rebuild": 5.057596423551436
+        },
+        "gap_pp": -0.5847383428969621
+      },
+      {
+        "factor": 1.2,
+        "reference": "P1",
+        "angle": 52.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 0.8472509922724081,
+          "transport": 1.545985526681637,
+          "rebuild": 1.0549932731013678
+        },
+        "gap_pp": 0.4909922535802691
+      },
+      {
+        "factor": 1.2,
+        "reference": "P1",
+        "angle": 82.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 5.997043181412143,
+          "transport": 4.472168948284738,
+          "rebuild": 5.0395737174359745
+        },
+        "gap_pp": -0.5674047691512367
+      },
+      {
+        "factor": 1.2,
+        "reference": "P1",
+        "angle": 82.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 1.368971668974206,
+          "transport": 1.7367195209696762,
+          "rebuild": 1.1894325360004565
+        },
+        "gap_pp": 0.5472869849692197
+      },
+      {
+        "factor": 1.2,
+        "reference": "P2",
+        "angle": 7.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 10.731270617612276,
+          "transport": 7.45316358511996,
+          "rebuild": 8.813231812620836
+        },
+        "gap_pp": -1.3600682275008769
+      },
+      {
+        "factor": 1.2,
+        "reference": "P2",
+        "angle": 7.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 1.1126986011176676,
+          "transport": 1.6378149578763601,
+          "rebuild": 1.8766696800532001
+        },
+        "gap_pp": -0.23885472217684
+      },
+      {
+        "factor": 1.2,
+        "reference": "P2",
+        "angle": 37.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 8.442008197159446,
+          "transport": 6.860146483876973,
+          "rebuild": 7.460624740671551
+        },
+        "gap_pp": -0.6004782567945783
+      },
+      {
+        "factor": 1.2,
+        "reference": "P2",
+        "angle": 37.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 1.5501177082467565,
+          "transport": 0.8760341857608767,
+          "rebuild": 0.9306420159572726
+        },
+        "gap_pp": -0.05460783019639592
+      },
+      {
+        "factor": 1.2,
+        "reference": "P2",
+        "angle": 52.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 8.35431813220746,
+          "transport": 6.83553631803977,
+          "rebuild": 7.405812294225356
+        },
+        "gap_pp": -0.5702759761855862
+      },
+      {
+        "factor": 1.2,
+        "reference": "P2",
+        "angle": 52.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 0.4400663087456791,
+          "transport": 0.24974886448996259,
+          "rebuild": 0.23497586254416225
+        },
+        "gap_pp": 0.014773001945800335
+      },
+      {
+        "factor": 1.2,
+        "reference": "P2",
+        "angle": 82.5,
+        "metric": "displacement_mm",
+        "errors_pct": {
+          "uniform": 8.308328374596307,
+          "transport": 6.82094678378331,
+          "rebuild": 7.3744005636692584
+        },
+        "gap_pp": -0.553453779885948
+      },
+      {
+        "factor": 1.2,
+        "reference": "P2",
+        "angle": 82.5,
+        "metric": "web_p95_mpa",
+        "errors_pct": {
+          "uniform": 0.37434380625329666,
+          "transport": 0.7384833326040452,
+          "rebuild": 0.19656630330462388
+        },
+        "gap_pp": 0.5419170292994213
+      }
+    ],
+    "failures": 0,
+    "all_within_budget": true,
+    "passes": true
+  }
+}

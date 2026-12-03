@@ -1,0 +1,2 @@
+case.json text eol=lf
+example/prediction.npz -text

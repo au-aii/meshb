@@ -1,4 +1,6 @@
 protocol.md text eol=lf
+seed_protocol.md text eol=lf
+budget_protocol.md text eol=lf
 # Preserve byte receipts from the Windows solver on other checkouts.
 operation.json text eol=crlf
 refs/*/reference.json text eol=crlf

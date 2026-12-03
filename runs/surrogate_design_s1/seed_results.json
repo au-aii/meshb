@@ -1,0 +1,149 @@
+{
+  "improved_0": {
+    "cases": [
+      {
+        "seed": 520290,
+        "valid": true,
+        "certified": true,
+        "high": {
+          "peak": 0.099966273818342,
+          "energy": 0.017594035930937446,
+          "tip": 0.06922483812296447
+        },
+        "pass_d1": true
+      },
+      {
+        "seed": 520291,
+        "valid": true,
+        "certified": true,
+        "high": {
+          "peak": 0.10953230021506799,
+          "energy": 0.018474411001738966,
+          "tip": 0.06830601456165512
+        },
+        "pass_d1": false
+      },
+      {
+        "seed": 520292,
+        "valid": true,
+        "certified": true,
+        "high": {
+          "peak": 0.088350771886882,
+          "energy": 0.019452870915834142,
+          "tip": 0.07042603699458685
+        },
+        "pass_d1": true
+      },
+      {
+        "seed": 520293,
+        "valid": true,
+        "certified": true,
+        "high": {
+          "peak": 0.1252218596431548,
+          "energy": 0.018152886949553526,
+          "tip": 0.07111077326549507
+        },
+        "pass_d1": false
+      }
+    ],
+    "passes": 2
+  },
+  "improved_1": {
+    "cases": [
+      {
+        "seed": 520290,
+        "valid": true,
+        "certified": true,
+        "high": {
+          "peak": 0.08810259879853088,
+          "energy": 0.017070340313015242,
+          "tip": 0.0685302876341411
+        },
+        "pass_d1": true
+      },
+      {
+        "seed": 520291,
+        "valid": true,
+        "certified": true,
+        "high": {
+          "peak": 0.11820181374833927,
+          "energy": 0.018893056266192865,
+          "tip": 0.07242863691365624
+        },
+        "pass_d1": false
+      },
+      {
+        "seed": 520292,
+        "valid": true,
+        "certified": true,
+        "high": {
+          "peak": 0.12352168321523216,
+          "energy": 0.01938727877071522,
+          "tip": 0.07282659895013288
+        },
+        "pass_d1": false
+      },
+      {
+        "seed": 520293,
+        "valid": true,
+        "certified": true,
+        "high": {
+          "peak": 0.08260683676378744,
+          "energy": 0.017634264324065896,
+          "tip": 0.07119710641351694
+        },
+        "pass_d1": true
+      }
+    ],
+    "passes": 2
+  },
+  "improved_2": {
+    "cases": [
+      {
+        "seed": 520290,
+        "valid": true,
+        "certified": true,
+        "high": {
+          "peak": 0.1194198606270116,
+          "energy": 0.016746239378515826,
+          "tip": 0.06820629253285608
+        },
+        "pass_d1": false
+      },
+      {
+        "seed": 520291,
+        "valid": true,
+        "certified": true,
+        "high": {
+          "peak": 0.09057489397152496,
+          "energy": 0.019159908047304608,
+          "tip": 0.07160218044671487
+        },
+        "pass_d1": true
+      },
+      {
+        "seed": 520292,
+        "valid": true,
+        "certified": true,
+        "high": {
+          "peak": 0.10265497990520334,
+          "energy": 0.01921384675582405,
+          "tip": 0.07324545296030094
+        },
+        "pass_d1": false
+      },
+      {
+        "seed": 520293,
+        "valid": true,
+        "certified": true,
+        "high": {
+          "peak": 0.07592414143336934,
+          "energy": 0.017284342591787016,
+          "tip": 0.06864737446573263
+        },
+        "pass_d1": true
+      }
+    ],
+    "passes": 2
+  }
+}

@@ -1,5 +1,7 @@
 # S0：直接予測と meshb の最初の比較
 
+後続のS1では、未使用の4設計に対し、応力上限の判定、候補の絞り込み、最終推薦と同精度までの費用を測定した。[新規設計での比較](surrogate_design_results.md)
+
 2026-11-30、[Issue #29](https://github.com/au-aii/meshb/issues/29)。実験条件は [surrogate_pilot_protocol.md](surrogate_pilot_protocol.md)。既存の10訓練形状・20荷重条件と、検証2形状・4条件、過去に採点済みの24評価形状・48条件を使用した。新しいFEMデータは生成していない。
 
 ## 分かったこと

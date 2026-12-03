@@ -1,0 +1,120 @@
+{
+  "provenance": {
+    "sha256": {
+      "scripts/rod_study.py": "95c2531aa28eddc9082cf42e4bcc54d530a1186ce71fde178ca4ca0bcfd507c7",
+      "scripts/rod_mesh.py": "7f9bb79f49f33a55e55f91b23b715343a9787d2ce600f83a237ebd48fb7f62d1",
+      "scripts/rod_learned_sizing.py": "40950ce9e4354633bbaa9ad47dbc35e1219b004ee3bb341cdabcf487583068c8",
+      "scripts/rod_load_sweep.py": "3b99dc5bfddb75f0ea706b0e0c6a68516acdd8caed9ce7b5bfc43539d9fd7d0c",
+      "scripts/rod_quadratic_reference.py": "707ae95ec735dac45b31236b358b1d4a40018ca3c640dd6cbe2fa731d3e1ff52",
+      "scripts/rod_adapt.py": "e67496d39b6bf9e367c30c6afc3f9e469243d495cbb44bcfe092343bc28b77fe",
+      "scripts/rod_solver.py": "8835666aed0b42527ed545edf423451910a39fdde159398fbb9903d08b516ccb",
+      "scripts/rod_reusable_mesh.py": "ac7647ded61de97a2b9cc635d0ec427b884013ddde4dcdf442bc3647d699da0b",
+      "cad/connecting-rod/connecting-rod.FCStd": "404f3b0520f1a6b81db68a996337a0618dc30adb425f5f0ec0d3b4edaa0acd7e",
+      "docs/rod-study/requirements.txt": "85c83934d407dd56d70340dbcbdd3515ee0307a269506d1234b5c10af0f6f967",
+      "runs/rod_reuse/protocol.md": "959286ce252de643d1f5a057a80d5ada4720150ecaa60bc3c947e144f171c0cd",
+      "scripts/rod_thickness_transfer.py": "2ebcc90372e001c3d1c5d799feba355e086178715982cfa02b77572848c44491",
+      "runs/rod_thickness/protocol.md": "14d62a8a4dea8dc30e41f3c82d51f447542e93ca64f2a8e915f57a7e16f33c89"
+    },
+    "versions": {
+      "gmsh": "4.15.2",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-fem": "12.0.2",
+      "pyamg": "5.4.1",
+      "psutil": "7.2.2",
+      "matplotlib": "3.11.2"
+    },
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "gmsh_options": {
+      "General.Terminal": 0,
+      "General.NumThreads": 1,
+      "Mesh.MaxNumThreads1D": 1,
+      "Mesh.MaxNumThreads2D": 1,
+      "Mesh.MaxNumThreads3D": 1,
+      "Mesh.RandomSeed": 0,
+      "Mesh.MeshSizeFromCurvature": 0,
+      "Mesh.MeshSizeFromPoints": 0,
+      "Mesh.MeshSizeExtendFromBoundary": 0,
+      "Mesh.MeshSizeFactor": 1,
+      "Mesh.MeshSizeMin": 0,
+      "Mesh.MeshSizeMax": 1e+22,
+      "Mesh.MinimumCircleNodes": 12,
+      "Mesh.Algorithm": 6,
+      "Mesh.Algorithm3D": 1,
+      "Mesh.ElementOrder": 1,
+      "Mesh.Optimize": 1
+    },
+    "numpy_seed": 0,
+    "angles": [
+      7.5,
+      37.5,
+      52.5,
+      82.5
+    ],
+    "training_angles": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150
+    ]
+  },
+  "shapes": [
+    {
+      "factor": 0.8
+    }
+  ],
+  "stage": "thickness 0.8",
+  "source": {
+    "training": {
+      "elements": 7475,
+      "nodes": 2447,
+      "min_sicn": 0.08387717744749236,
+      "mesh_sha256": "1da1b6f5049a6d40a82ea30dcab4347a564593da1a5c33252c096bc95f16208a",
+      "mesh_s": 0.5842086999909952,
+      "assembly_factor_s": 0.24329120002221316,
+      "teachers": [
+        {
+          "angle": 0,
+          "solve_s": 0.002318300015758723,
+          "rule_s": 0.11425410001538694
+        },
+        {
+          "angle": 90,
+          "solve_s": 0.0024892000365071,
+          "rule_s": 0.10799669998232275
+        }
+      ],
+      "teacher_generation_s": 1.054969999997411
+    },
+    "mesh": {
+      "elements": 12204,
+      "nodes": 3662,
+      "min_sicn": 0.05432210504487359,
+      "mesh_sha256": "5ad0cb597b44f3db19cdd744d07ea91ecf086719ba97500e4573d4b0e22c152a",
+      "budget": 12000,
+      "within_budget": true,
+      "calibration": [
+        {
+          "h_mm": 4.0,
+          "elements": 12204,
+          "min_sicn": 0.05432210504487359,
+          "seconds": 3.3829603000194766
+        }
+      ]
+    },
+    "total_s": 4.4392793999868445
+  },
+  "error": "AssertionError: \nNot equal to tolerance rtol=1e-05, atol=0\n\nMismatched elements: 1 / 1 (100%)\nMax absolute difference among violations: 510.58286121\nMax relative difference among violations: 0.0104596\n ACTUAL: array(48304.188354)\n DESIRED: array(48814.771215)"
+}

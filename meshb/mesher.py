@@ -20,8 +20,7 @@ def _init() -> None:
         _initialized = True
 
 
-def mesh_problem(prob: Problem, size_fn: Callable[[float, float], float]) -> tuple[np.ndarray, np.ndarray]:
-    """Return node coordinates p (n, 2) and linear triangles t (m, 3)."""
+def build_plate(prob: Problem) -> None:
     _init()
     gmsh.clear()
     gmsh.model.add("plate")
@@ -32,12 +31,19 @@ def mesh_problem(prob: Problem, size_fn: Callable[[float, float], float]) -> tup
         occ.cut([(2, rect)], tools)
     occ.synchronize()
 
+
+def mesh_problem(prob: Problem, size_fn: Callable[[float, float], float]) -> tuple[np.ndarray, np.ndarray]:
+    """Return node coordinates p (n, 2) and linear triangles t (m, 3)."""
+    build_plate(prob)
     for name in ("Mesh.MeshSizeExtendFromBoundary", "Mesh.MeshSizeFromPoints", "Mesh.MeshSizeFromCurvature"):
         gmsh.option.setNumber(name, 0)
     gmsh.option.setNumber("Mesh.Algorithm", 6)  # Frontal-Delaunay: good element quality
     gmsh.model.mesh.setSizeCallback(lambda dim, tag, x, y, z, lc: float(size_fn(x, y)))
     gmsh.model.mesh.generate(2)
+    return current_triangles()
 
+
+def current_triangles() -> tuple[np.ndarray, np.ndarray]:
     tags, coords, _ = gmsh.model.mesh.getNodes()
     etypes, _, enodes = gmsh.model.mesh.getElements(2)
     tri = np.asarray(enodes[list(etypes).index(2)], dtype=np.int64).reshape(-1, 3)

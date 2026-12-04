@@ -62,6 +62,17 @@ def boundary_edges(t: np.ndarray) -> np.ndarray:
 
 
 def solve(prob: Problem, p: np.ndarray, t: np.ndarray) -> Solution:
+    edges = boundary_edges(t)
+    loaded = edges[(p[edges[:, 0], 0] > W - TOL) & (p[edges[:, 1], 0] > W - TOL)]
+    fixed_nodes = np.where(p[:, 0] < TOL)[0]
+    region = near_features(prob, p[:, 0], p[:, 1])
+    return solve_boundaries(p, t, fixed_nodes, loaded, prob.traction, region)
+
+
+def solve_boundaries(p, t, fixed_nodes, loaded, traction, region) -> Solution:
+    """Solve the same unit-modulus, unit-thickness material on explicit boundary facets."""
+    if len(fixed_nodes) < 2 or not len(loaded) or not np.any(region):
+        raise ValueError("A clamped edge, a loaded edge and a stress sampling region are required")
     n, m = p.shape[0], t.shape[0]
     B, area = _b_matrices(p, t)
     if np.any(area <= 0):
@@ -76,15 +87,12 @@ def solve(prob: Problem, p: np.ndarray, t: np.ndarray) -> Solution:
     K = sp.csr_matrix((Ke.ravel(), (rows, cols)), shape=(2 * n, 2 * n))
 
     f = np.zeros(2 * n)
-    tx, ty = prob.traction
-    edges = boundary_edges(t)
-    right = edges[(p[edges[:, 0], 0] > W - TOL) & (p[edges[:, 1], 0] > W - TOL)]
-    length = np.linalg.norm(p[right[:, 0]] - p[right[:, 1]], axis=1)
+    tx, ty = traction
+    length = np.linalg.norm(p[loaded[:, 0]] - p[loaded[:, 1]], axis=1)
     for k in (0, 1):
-        np.add.at(f, 2 * right[:, k], 0.5 * length * tx)
-        np.add.at(f, 2 * right[:, k] + 1, 0.5 * length * ty)
+        np.add.at(f, 2 * loaded[:, k], 0.5 * length * tx)
+        np.add.at(f, 2 * loaded[:, k] + 1, 0.5 * length * ty)
 
-    fixed_nodes = np.where(p[:, 0] < TOL)[0]
     fixed = np.concatenate([2 * fixed_nodes, 2 * fixed_nodes + 1])
     free = np.setdiff1d(np.arange(2 * n), fixed)
     u = np.zeros(2 * n)
@@ -103,7 +111,6 @@ def solve(prob: Problem, p: np.ndarray, t: np.ndarray) -> Solution:
     eta2 = area / 3 * np.einsum("mvi,ij,mvj->m", diff, D_INV, diff)
 
     vm = von_mises(s_nodal)
-    region = near_features(prob, p[:, 0], p[:, 1])
     return Solution(
         p=p, t=t, u=u.reshape(n, 2), sigma=sigma, sigma_nodal=s_nodal,
         energy=0.5 * float(f @ u), eta=np.sqrt(eta2), qoi=float(vm[region].max()),

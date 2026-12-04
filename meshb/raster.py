@@ -15,7 +15,12 @@ def encode(prob: Problem) -> np.ndarray:
     cell = W / NX
     fixed = (GX < 2 * cell).astype(np.float32) * mask
     loaded = (GX > W - 2 * cell).astype(np.float32) * mask
-    tx, ty = prob.traction
+    return encode_channels(mask, sdf, fixed, loaded, prob.traction)
+
+
+def encode_channels(mask, sdf, fixed, loaded, traction):
+    """Construct model B's seven channels for either analytic or extracted geometry."""
+    tx, ty = traction
     x = np.stack([
         mask,
         sdf.astype(np.float32),

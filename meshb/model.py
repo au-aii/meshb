@@ -14,12 +14,12 @@ def block(cin: int, cout: int) -> nn.Sequential:
 
 
 class UNet(nn.Module):
-    def __init__(self, cin: int = 7, base: int = 16, depth: int = 3):
+    def __init__(self, cin: int = 7, base: int = 16, depth: int = 3, *, outputs: int = 1):
         super().__init__()
         chans = [base * 2**i for i in range(depth + 1)]
         self.down = nn.ModuleList([block(cin, chans[0])] + [block(chans[i], chans[i + 1]) for i in range(depth)])
         self.up = nn.ModuleList([block(chans[i + 1] + chans[i], chans[i]) for i in reversed(range(depth))])
-        self.head = nn.Conv2d(chans[0], 1, 1)
+        self.head = nn.Conv2d(chans[0], outputs, 1)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         skips = []
@@ -30,7 +30,8 @@ class UNet(nn.Module):
         for u in self.up:
             s = skips.pop()
             x = u(torch.cat([F.interpolate(x, size=s.shape[-2:], mode="bilinear", align_corners=False), s], 1))
-        return self.head(x)[:, 0]
+        field = self.head(x)
+        return field[:, 0] if self.head.out_channels == 1 else field
 
 
 def masked_centered_mse(pred: torch.Tensor, label: torch.Tensor, mask: torch.Tensor,

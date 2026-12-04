@@ -1,0 +1,18 @@
+{
+  "image": "washers.jpg",
+  "photo_credit": "Arnold Reinhold / Wikimedia Commons, CC BY-SA 3.0 (cropped)",
+  "crop_xyxy": [320, 6, 525, 210],
+  "contrast": "red_excess",
+  "threshold": 50,
+  "foreground": "below",
+  "simplify_px": 1,
+  "mm_per_pixel": 0.1652892561983471,
+  "fixed_side": "left",
+  "load_side": "right",
+  "grip_fraction": 0.08,
+  "traction_angle_deg": 0,
+  "traction_mpa": 1.0,
+  "young_mpa": 210000,
+  "budget": 2000,
+  "reference_budgets": [16000, 32000]
+}

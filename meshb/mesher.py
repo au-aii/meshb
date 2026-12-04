@@ -31,7 +31,11 @@ def mesh_problem(prob: Problem, size_fn: Callable[[float, float], float]) -> tup
     if tools:
         occ.cut([(2, rect)], tools)
     occ.synchronize()
+    return mesh_surface(size_fn)
 
+
+def mesh_surface(size_fn) -> tuple[np.ndarray, np.ndarray]:
+    """Triangulate the already synchronized planar surface."""
     for name in ("Mesh.MeshSizeExtendFromBoundary", "Mesh.MeshSizeFromPoints", "Mesh.MeshSizeFromCurvature"):
         gmsh.option.setNumber(name, 0)
     gmsh.option.setNumber("Mesh.Algorithm", 6)  # Frontal-Delaunay: good element quality

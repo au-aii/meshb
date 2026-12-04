@@ -3,3 +3,4 @@ design_benchmark3d.py text eol=crlf
 certify_design3d.py text eol=crlf
 extend_design_accuracy3d.py text eol=crlf
 design_payback3d.py text eol=lf
+surrogate_design_*.py text eol=lf

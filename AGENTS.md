@@ -6,9 +6,8 @@ Codex など Claude Code 以外のエージェント向けの入口。内容は 
 
 1. GitHub Issue #12（au-aii/meshb）「[Tracking] 研究の進め方と順番」：方針と順番。「← いまここ」が次の作業
 2. `docs/research_overview.md` の 0 章：2026-11-28 に見直した方針と理由
-3. `experiments/LOG.md`：すべての実験の記録（E0〜E10）。不採用も消さない
-4. 作業中の Issue のコメント（いまは #18。途中経過と次の手順がコメントにある）。
-   #18 の 3D のコードはブランチ `18-roadmap-3d-線形弾性評価器参照解教師通過点` にある（まだ main に無い）。続きはそのブランチで作業する
+3. `experiments/LOG.md`：2D・3Dとコンロッドを含む実験の記録。不採用も消さない
+4. 作業中の Issue の事前条件・最新コメント。#18〜#23 の研究成果は main の `docs/paper_draft.md`、コンロッドの実験と再現手順は `docs/rod-study/README.md` にある
 
 ## 方針（2026-11-28）
 
@@ -27,7 +26,7 @@ meshb/                  2D（板、P1 三角形）。実験 E0〜E10 はすべ�
 ├── evaluator.py        評価器・AMR 教師（重み w）・参照解・GapClosed
 ├── teachers.py         E10：正解から作る教師、採点で探す教師
 ├── raster.py / model.py  入力画像（7ch）と U-Net
-meshb3d/                3D（厚板、P1 四面体、scikit-fem）。#18 で作成中（上記ブランチ）
+meshb3d/                3D（厚板、P1 四面体、scikit-fem）。#18 以降の線形・非線形評価器
 ├── geometry.py, mesher.py, fem.py, sizing.py, evaluator.py
 scripts/
 ├── make_dataset.py, relabel.py, train.py, evaluate.py, summarize.py   2D の基本の流れ

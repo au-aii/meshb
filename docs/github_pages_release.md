@@ -35,6 +35,8 @@ Nodeの全サイズ場比較は `runs/hf_demo_checks/meshb_cpu.json` がある�
 
 ## 使える条件と限界
 
+2026-12-04、Chrome 158のヘッドレス実ブラウザでPC（1,440×960）とスマートフォン幅（390×844）を検証した。48例の読込み、2D・WebGLの3D表示、穴位置を編集すると記録済みの参照値が消えること、例を選び直すと参照が戻ること、予測JSONの保存を確認した。両幅でページ全体の横方向へのはみ出しとJavaScript例外は0。Pythonから48件の比較用出力を再生成した状態でNodeテスト13件がすべて通過した。[PCでの表示](demo-browser/desktop.png)・[スマートフォンでの入力](demo-browser/mobile.png)・[スマートフォンでのサイズ場](demo-browser/mobile-field.png)
+
 デモ内と [モデルカード](../spaces/meshb/MODEL_CARD.md)・[データカード](../spaces/meshb/DATA_CARD.md) に表示する。直接予測は近い条件・応力単独で強く、meshbは今回の未知荷重の共同精度で強い。ブラウザで新しいFEMを解かず、48保存例だけで参照誤差を表示する。範囲内表示は精度保証ではない。
 
 元のHugging Face配布手順は [huggingface_release.md](huggingface_release.md)。同じ配布物を後からStatic Spaceにも置ける。

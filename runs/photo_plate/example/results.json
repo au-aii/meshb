@@ -1,0 +1,68 @@
+{
+  "image_sha256": "7b66edf2ab94f58ba654f7fe046aee0cb4de69125f5982050159618c76c50678",
+  "case_sha256": "be6908ca5eda049204ad45511f3352676baa14efabff19c5f2cec45ce27a4711",
+  "checkpoint_sha256": "7c30b14d2aed540c8c2896c469b5362a362e388f0ffae98ec66b805d17dfc862",
+  "input_sha256": "f29410b80545c7b22a26d2f60e560c227e9d239b1f27d18fa9d915130c7a8729",
+  "crop_outline_vertices": [
+    30,
+    16
+  ],
+  "holes": 1,
+  "projected_width_height_mm": [
+    27.933884297520663,
+    28.59504132231405
+  ],
+  "area_mm2": 595.737996038522,
+  "comparisons": {
+    "model": {
+      "budget": 2000,
+      "triangles": 2048,
+      "min_angle_deg": 15.96771957767817,
+      "mean_load_displacement_mm": 0.0001397677816692568,
+      "hole_peak_stress_mpa": 2.740746061906302
+    },
+    "uniform": {
+      "budget": 2000,
+      "triangles": 2026,
+      "min_angle_deg": 39.06715383672291,
+      "mean_load_displacement_mm": 0.00014493005494377277,
+      "hole_peak_stress_mpa": 2.805179611944429
+    },
+    "uniform_16000": {
+      "budget": 16000,
+      "triangles": 16327,
+      "min_angle_deg": 39.59267893133157,
+      "mean_load_displacement_mm": 0.00014724699568509098,
+      "hole_peak_stress_mpa": 3.2608891349471163
+    },
+    "uniform_32000": {
+      "budget": 32000,
+      "triangles": 32412,
+      "min_angle_deg": 37.37835166845706,
+      "mean_load_displacement_mm": 0.00014755587767581376,
+      "hole_peak_stress_mpa": 3.5566925700044396
+    }
+  },
+  "absolute_relative_errors_pct": {
+    "16000": {
+      "model": {
+        "mean_load_displacement_mm": 5.079366122911977,
+        "hole_peak_stress_mpa": 15.950958512094582
+      },
+      "uniform": {
+        "mean_load_displacement_mm": 1.5735062916144793,
+        "hole_peak_stress_mpa": 13.97500816936168
+      }
+    },
+    "32000": {
+      "model": {
+        "mean_load_displacement_mm": 5.278065590628467,
+        "hole_peak_stress_mpa": 22.941159294437398
+      },
+      "uniform": {
+        "mean_load_displacement_mm": 1.779544653456655,
+        "hole_peak_stress_mpa": 21.129545027251883
+      }
+    }
+  }
+}

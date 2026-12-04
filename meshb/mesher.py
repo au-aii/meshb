@@ -35,6 +35,11 @@ def build_plate(prob: Problem) -> None:
 def mesh_problem(prob: Problem, size_fn: Callable[[float, float], float]) -> tuple[np.ndarray, np.ndarray]:
     """Return node coordinates p (n, 2) and linear triangles t (m, 3)."""
     build_plate(prob)
+    return mesh_surface(size_fn)
+
+
+def mesh_surface(size_fn: Callable[[float, float], float]) -> tuple[np.ndarray, np.ndarray]:
+    """Triangulate the already synchronized planar surface."""
     for name in ("Mesh.MeshSizeExtendFromBoundary", "Mesh.MeshSizeFromPoints", "Mesh.MeshSizeFromCurvature"):
         gmsh.option.setNumber(name, 0)
     gmsh.option.setNumber("Mesh.Algorithm", 6)  # Frontal-Delaunay: good element quality

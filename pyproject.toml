@@ -9,6 +9,8 @@ dependencies = [
     "scipy",
     "pyamg",
     "matplotlib",
+    "contourpy",
+    "pillow",
     "torch",
     "scikit-fem>=12.0.2",
     "pyamg>=5.3",
